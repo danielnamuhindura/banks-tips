@@ -24,6 +24,9 @@ th{background:#0b3d91;color:white;padding:8px}
 td{padding:8px;border-bottom:1px solid #ddd}
 .win{color:#0b3d91;font-weight:bold}
 .pending{color:#ff6600;font-weight:bold}
+.wonRow{color:#00A651;font-weight:bold}
+.lostRow{color:#CC0000;font-weight:bold}
+.liveRow2{color:#CC0000;font-weight:bold}
 .note{text-align:center;font-size:12px;color:#666;margin-top:8px}
 .bigScoreBox{background:#111;color:white;border:3px solid #FFD700;border-radius:12px;padding:14px;text-align:center;margin-top:12px}
 .bigScore{font-size:42px;font-weight:bold;color:#FFD700}
@@ -48,7 +51,7 @@ td{padding:8px;border-bottom:1px solid #ddd}
 <p style="font-size:13px;">✅ One Code = One Person Only &nbsp; | &nbsp; ⏰ 30 Seconds Only &nbsp; | &nbsp; 🔒 Auto-Lock</p>
 <a href="index.html" class="backBtn">⬅️ BACK TO MAIN WEBSITE</a>
 <a href="history.html" class="histBtn">📜 VIEW HISTORY - FOREVER</a>
-<a href="livescore.html" class="btn-live">🔴 LIVE SCORES - ALL WORLD - CLICK HERE 🌍</a>
+<a href="livescore.html" class="btn-live">🔴 LIVE SCORES - YOUR TICKETS ONLY 🌍</a>
 </div>
 
 <!-- BANKER - 8 TEAMS - YOUR FILE - SAME - NOT REMOVED! -->
@@ -63,17 +66,17 @@ td{padding:8px;border-bottom:1px solid #ddd}
 <div id="teams3" class="teams">
 <div class="hot">🦁 BANKER - 8 TEAMS - SCREENSHOT FAST! 🦁</div>
 <div class="liveInside"><h3>🔴 LIVE INSIDE BANKER - WHILE PLAYING</h3><div id="live-BANKER"><p>⏳ Loading BANKER live...</p></div></div>
-<div class="bigScoreBox"><div>🏆 LIVE RESULT - BANKER - SHOWS SAME TIME WHILE PLAYING</div><div class="bigScore" id="bigScore-BANKER">0 - 0</div><div>WON Games: <input class="scoreInput" id="scoreWon-BANKER" type="number" value="0" min="0" max="8" oninput="updateBigScore('BANKER',8)"> / 8</div><div style="font-size:12px;margin-top:6px">Type how many games WON while they are playing - it shows LIVE here</div></div>
+<div class="bigScoreBox"><div>🏆 LIVE RESULT - BANKER - SHOWS SAME TIME WHILE PLAYING</div><div class="bigScore" id="bigScore-BANKER">0 - 0</div><div>WON Games: <input class="scoreInput" id="scoreWon-BANKER" type="number" value="0" min="0" max="8" oninput="updateBigScore('BANKER',8)"> / 8</div><div style="font-size:12px;margin-top:6px">AUTOMATIC counts WON games - you can also type</div></div>
 <table>
 <tr><th>#</th><th>TEAMS</th><th>PICK</th><th>STATUS</th><th>ODDS</th></tr>
-<tr><td>1</td><td>KAISERSLAUTERN vs FREIBURG<br><small>02 Dec - 19:00</small></td><td class="win">Freiburg & YES - BTTS</td><td class="pending">⏳ PENDING</td><td>1.9</td></tr>
-<tr><td>2</td><td>LEVERKUSEN vs LEIPZIG<br><small>02 Dec - 19:00</small></td><td class="win">Leverkusen & YES - BTTS</td><td class="pending">⏳ PENDING</td><td>1.5</td></tr>
-<tr><td>3</td><td>MAN CITY vs LEEDS<br><small>02 Dec - 21:30</small></td><td class="win">Man City & YES - BTTS</td><td class="pending">⏳ PENDING</td><td>1.9</td></tr>
-<tr><td>4</td><td>EINTRACHT FRANKFURT vs DORTMUND<br><small>02 Dec - 21:45</small></td><td class="win">Dortmund & YES - BTTS</td><td class="pending">⏳ PENDING</td><td>1.8</td></tr>
-<tr><td>5</td><td>BOCHUM vs AUGSBURG<br><small>02 Dec - 21:45</small></td><td class="win">Augsburg & YES - BTTS</td><td class="pending">⏳ PENDING</td><td>2.1</td></tr>
-<tr><td>6</td><td>BOURNEMOUTH vs BRIGHTON<br><small>02 Dec - 22:15</small></td><td class="win">Bournemouth & YES - BTTS</td><td class="pending">⏳ PENDING</td><td>2.65</td></tr>
-<tr><td>7</td><td>ASTON VILLA vs EVERTON<br><small>02 Dec - 22:15</small></td><td class="win">Aston Villa & YES - BTTS</td><td class="pending">⏳ PENDING</td><td>2.6</td></tr>
-<tr><td>8</td><td>BRENTFORD vs ARSENAL<br><small>02 Dec - 22:15</small></td><td class="win">Arsenal & YES - BTTS</td><td class="pending">⏳ PENDING</td><td>2.45</td></tr>
+<tr data-home="kaiserslautern" data-away="freiburg" data-pick="freiburg" data-btts="yes"><td>1</td><td>KAISERSLAUTERN vs FREIBURG<br><small>02 Dec - 19:00</small></td><td class="win">Freiburg & YES - BTTS</td><td class="pending statusCell">⏳ PENDING</td><td>1.9</td></tr>
+<tr data-home="leverkusen" data-away="leipzig" data-pick="leverkusen" data-btts="yes"><td>2</td><td>LEVERKUSEN vs LEIPZIG<br><small>02 Dec - 19:00</small></td><td class="win">Leverkusen & YES - BTTS</td><td class="pending statusCell">⏳ PENDING</td><td>1.5</td></tr>
+<tr data-home="man city" data-away="leeds" data-pick="man city" data-btts="yes"><td>3</td><td>MAN CITY vs LEEDS<br><small>02 Dec - 21:30</small></td><td class="win">Man City & YES - BTTS</td><td class="pending statusCell">⏳ PENDING</td><td>1.9</td></tr>
+<tr data-home="frankfurt" data-away="dortmund" data-pick="dortmund" data-btts="yes"><td>4</td><td>EINTRACHT FRANKFURT vs DORTMUND<br><small>02 Dec - 21:45</small></td><td class="win">Dortmund & YES - BTTS</td><td class="pending statusCell">⏳ PENDING</td><td>1.8</td></tr>
+<tr data-home="bochum" data-away="augsburg" data-pick="augsburg" data-btts="yes"><td>5</td><td>BOCHUM vs AUGSBURG<br><small>02 Dec - 21:45</small></td><td class="win">Augsburg & YES - BTTS</td><td class="pending statusCell">⏳ PENDING</td><td>2.1</td></tr>
+<tr data-home="bournemouth" data-away="brighton" data-pick="bournemouth" data-btts="yes"><td>6</td><td>BOURNEMOUTH vs BRIGHTON<br><small>02 Dec - 22:15</small></td><td class="win">Bournemouth & YES - BTTS</td><td class="pending statusCell">⏳ PENDING</td><td>2.65</td></tr>
+<tr data-home="aston villa" data-away="everton" data-pick="aston villa" data-btts="yes"><td>7</td><td>ASTON VILLA vs EVERTON<br><small>02 Dec - 22:15</small></td><td class="win">Aston Villa & YES - BTTS</td><td class="pending statusCell">⏳ PENDING</td><td>2.6</td></tr>
+<tr data-home="brentford" data-away="arsenal" data-pick="arsenal" data-btts="yes"><td>8</td><td>BRENTFORD vs ARSENAL<br><small>02 Dec - 22:15</small></td><td class="win">Arsenal & YES - BTTS</td><td class="pending statusCell">⏳ PENDING</td><td>2.45</td></tr>
 </table>
 <p style="text-align:center;font-weight:bold;">Total Odds: 8272.13 - R5 = R45,496.75</p>
 <div class="finishRow"><button class="wonBtn" onclick="finishTicket('BANKER','WON',8,8272.13)">✅ FINISH - WON - MOVE TO HISTORY</button><button class="lostBtn" onclick="finishTicket('BANKER','LOST',8,8272.13)">❌ FINISH - LOST - MOVE TO HISTORY</button></div>
@@ -96,20 +99,20 @@ td{padding:8px;border-bottom:1px solid #ddd}
 <div class="bigScoreBox"><div>🏆 LIVE RESULT - STANDARD - SHOWS SAME TIME WHILE PLAYING</div><div class="bigScore" id="bigScore-STANDARD">0 - 0</div><div>WON Games: <input class="scoreInput" id="scoreWon-STANDARD" type="number" value="0" min="0" max="14" oninput="updateBigScore('STANDARD',14)"> / 14</div></div>
 <table>
 <tr><th>#</th><th>TEAMS</th><th>PICK</th><th>STATUS</th><th>ODDS</th></tr>
-<tr><td>1</td><td>LEVERKUSEN vs LEIPZIG<br><small>02 Dec - 19:00</small></td><td class="win">Total Corners - OVER 9.5</td><td class="pending">⏳ PENDING</td><td>0.6</td></tr>
-<tr><td>2</td><td>KAISERSLAUTERN vs FREIBURG<br><small>02 Dec - 19:00</small></td><td class="win">Total Corners - OVER 9.5</td><td class="pending">⏳ PENDING</td><td>0.7</td></tr>
-<tr><td>3</td><td>REAL SOCIEDAD vs REAL MADRID<br><small>02 Dec - 20:00</small></td><td class="win">Total Corners - OVER 9.5</td><td class="pending">⏳ PENDING</td><td>0.5</td></tr>
-<tr><td>4</td><td>CHELSEA vs CRYSTAL PALACE<br><small>02 Dec - 21:30</small></td><td class="win">Total Corners - OVER 9.5</td><td class="pending">⏳ PENDING</td><td>0.6</td></tr>
-<tr><td>5</td><td>LIVERPOOL vs SUNDERLAND<br><small>02 Dec - 21:30</small></td><td class="win">Total Corners - OVER 9.5</td><td class="pending">⏳ PENDING</td><td>0.55</td></tr>
-<tr><td>6</td><td>HULL vs NOTTINGHAM<br><small>02 Dec - 21:30</small></td><td class="win">Total Corners - OVER 9.5</td><td class="pending">⏳ PENDING</td><td>0.75</td></tr>
-<tr><td>7</td><td>MAN CITY vs LEEDS<br><small>02 Dec - 21:30</small></td><td class="win">Total Corners - OVER 9.5</td><td class="pending">⏳ PENDING</td><td>0.65</td></tr>
-<tr><td>8</td><td>EINTRACHT FRANKFURT vs DORTMUND<br><small>02 Dec - 21:45</small></td><td class="win">Total Corners - OVER 9.5</td><td class="pending">⏳ PENDING</td><td>0.7</td></tr>
-<tr><td>9</td><td>BOCHUM vs AUGSBURG<br><small>02 Dec - 21:45</small></td><td class="win">Total Corners - OVER 9.5</td><td class="pending">⏳ PENDING</td><td>0.6</td></tr>
-<tr><td>10</td><td>ASTON VILLA vs EVERTON<br><small>02 Dec - 22:15</small></td><td class="win">Total Corners - OVER 9.5</td><td class="pending">⏳ PENDING</td><td>0.6</td></tr>
-<tr><td>11</td><td>BRENTFORD vs ARSENAL<br><small>02 Dec - 22:15</small></td><td class="win">Total Corners - OVER 9.5</td><td class="pending">⏳ PENDING</td><td>0.8</td></tr>
-<tr><td>12</td><td>NEWCASTLE vs MAN UTD<br><small>02 Dec - 22:15</small></td><td class="win">Total Corners - OVER 9.5</td><td class="pending">⏳ PENDING</td><td>0.55</td></tr>
-<tr><td>13</td><td>BOURNEMOUTH vs BRIGHTON<br><small>02 Dec - 22:15</small></td><td class="win">Total Corners - OVER 9.5</td><td class="pending">⏳ PENDING</td><td>0.75</td></tr>
-<tr><td>14</td><td>BARCELONA vs ATL MADRID<br><small>02 Dec - 22:30</small></td><td class="win">Total Corners - OVER 9.5</td><td class="pending">⏳ PENDING</td><td>0.7</td></tr>
+<tr data-home="leverkusen" data-away="leipzig" data-pick="corners"><td>1</td><td>LEVERKUSEN vs LEIPZIG<br><small>02 Dec - 19:00</small></td><td class="win">Total Corners - OVER 9.5</td><td class="pending statusCell">⏳ PENDING</td><td>0.6</td></tr>
+<tr data-home="kaiserslautern" data-away="freiburg" data-pick="corners"><td>2</td><td>KAISERSLAUTERN vs FREIBURG<br><small>02 Dec - 19:00</small></td><td class="win">Total Corners - OVER 9.5</td><td class="pending statusCell">⏳ PENDING</td><td>0.7</td></tr>
+<tr data-home="sociedad" data-away="madrid" data-pick="corners"><td>3</td><td>REAL SOCIEDAD vs REAL MADRID<br><small>02 Dec - 20:00</small></td><td class="win">Total Corners - OVER 9.5</td><td class="pending statusCell">⏳ PENDING</td><td>0.5</td></tr>
+<tr data-home="chelsea" data-away="palace" data-pick="corners"><td>4</td><td>CHELSEA vs CRYSTAL PALACE<br><small>02 Dec - 21:30</small></td><td class="win">Total Corners - OVER 9.5</td><td class="pending statusCell">⏳ PENDING</td><td>0.6</td></tr>
+<tr data-home="liverpool" data-away="sunderland" data-pick="corners"><td>5</td><td>LIVERPOOL vs SUNDERLAND<br><small>02 Dec - 21:30</small></td><td class="win">Total Corners - OVER 9.5</td><td class="pending statusCell">⏳ PENDING</td><td>0.55</td></tr>
+<tr data-home="hull" data-away="nottingham" data-pick="corners"><td>6</td><td>HULL vs NOTTINGHAM<br><small>02 Dec - 21:30</small></td><td class="win">Total Corners - OVER 9.5</td><td class="pending statusCell">⏳ PENDING</td><td>0.75</td></tr>
+<tr data-home="man city" data-away="leeds" data-pick="corners"><td>7</td><td>MAN CITY vs LEEDS<br><small>02 Dec - 21:30</small></td><td class="win">Total Corners - OVER 9.5</td><td class="pending statusCell">⏳ PENDING</td><td>0.65</td></tr>
+<tr data-home="frankfurt" data-away="dortmund" data-pick="corners"><td>8</td><td>EINTRACHT FRANKFURT vs DORTMUND<br><small>02 Dec - 21:45</small></td><td class="win">Total Corners - OVER 9.5</td><td class="pending statusCell">⏳ PENDING</td><td>0.7</td></tr>
+<tr data-home="bochum" data-away="augsburg" data-pick="corners"><td>9</td><td>BOCHUM vs AUGSBURG<br><small>02 Dec - 21:45</small></td><td class="win">Total Corners - OVER 9.5</td><td class="pending statusCell">⏳ PENDING</td><td>0.6</td></tr>
+<tr data-home="aston villa" data-away="everton" data-pick="corners"><td>10</td><td>ASTON VILLA vs EVERTON<br><small>02 Dec - 22:15</small></td><td class="win">Total Corners - OVER 9.5</td><td class="pending statusCell">⏳ PENDING</td><td>0.6</td></tr>
+<tr data-home="brentford" data-away="arsenal" data-pick="corners"><td>11</td><td>BRENTFORD vs ARSENAL<br><small>02 Dec - 22:15</small></td><td class="win">Total Corners - OVER 9.5</td><td class="pending statusCell">⏳ PENDING</td><td>0.8</td></tr>
+<tr data-home="newcastle" data-away="man utd" data-pick="corners"><td>12</td><td>NEWCASTLE vs MAN UTD<br><small>02 Dec - 22:15</small></td><td class="win">Total Corners - OVER 9.5</td><td class="pending statusCell">⏳ PENDING</td><td>0.55</td></tr>
+<tr data-home="bournemouth" data-away="brighton" data-pick="corners"><td>13</td><td>BOURNEMOUTH vs BRIGHTON<br><small>02 Dec - 22:15</small></td><td class="win">Total Corners - OVER 9.5</td><td class="pending statusCell">⏳ PENDING</td><td>0.75</td></tr>
+<tr data-home="barcelona" data-away="atletico" data-pick="corners"><td>14</td><td>BARCELONA vs ATL MADRID<br><small>02 Dec - 22:30</small></td><td class="win">Total Corners - OVER 9.5</td><td class="pending statusCell">⏳ PENDING</td><td>0.7</td></tr>
 </table>
 <p style="text-align:center;font-weight:bold;">Total Odds: 1054.39 - R10 = R12,125.51</p>
 <div class="finishRow"><button class="wonBtn" onclick="finishTicket('STANDARD','WON',14,1054.39)">✅ FINISH - WON - MOVE TO HISTORY</button><button class="lostBtn" onclick="finishTicket('STANDARD','LOST',14,1054.39)">❌ FINISH - LOST - MOVE TO HISTORY</button></div>
@@ -132,34 +135,34 @@ td{padding:8px;border-bottom:1px solid #ddd}
 <div class="bigScoreBox"><div>🏆 LIVE RESULT - TRADE - SHOWS SAME TIME WHILE PLAYING</div><div class="bigScore" id="bigScore-TRADE">0 - 0</div><div>WON Games: <input class="scoreInput" id="scoreWon-TRADE" type="number" value="0" min="0" max="28" oninput="updateBigScore('TRADE',28)"> / 28</div></div>
 <table>
 <tr><th>#</th><th>TEAMS</th><th>PICK</th><th>STATUS</th><th>ODDS</th></tr>
-<tr><td>1</td><td>DYNAMO KYIV vs LIVYI BEREH<br><small>02 Dec - 13:00</small></td><td class="win">Dynamo Kyiv & Over 1.5</td><td class="pending">⏳ PENDING</td><td>1.4</td></tr>
-<tr><td>2</td><td>LEVERKUSEN vs LEIPZIG<br><small>02 Dec - 19:00</small></td><td class="win">Leverkusen & Over 2.5</td><td class="pending">⏳ PENDING</td><td>1.75</td></tr>
-<tr><td>3</td><td>REAL SOCIEDAD vs REAL MADRID<br><small>02 Dec - 20:00</small></td><td class="win">Real Madrid</td><td class="pending">⏳ PENDING</td><td>1.35</td></tr>
-<tr><td>4</td><td>CHELSEA vs CRYSTAL PALACE<br><small>02 Dec - 21:30</small></td><td class="win">Chelsea</td><td class="pending">⏳ PENDING</td><td>0.3</td></tr>
-<tr><td>5</td><td>LIVERPOOL vs SUNDERLAND<br><small>02 Dec - 21:30</small></td><td class="win">Liverpool & Over 2.5</td><td class="pending">⏳ PENDING</td><td>0.55</td></tr>
-<tr><td>6</td><td>HULL vs NOTTINGHAM<br><small>02 Dec - 21:30</small></td><td class="win">Nottingham</td><td class="pending">⏳ PENDING</td><td>0.85</td></tr>
-<tr><td>7</td><td>MAN CITY vs LEEDS<br><small>02 Dec - 21:30</small></td><td class="win">Man City</td><td class="pending">⏳ PENDING</td><td>0.35</td></tr>
-<tr><td>8</td><td>EINTRACHT FRANKFURT vs DORTMUND<br><small>02 Dec - 21:45</small></td><td class="win">Dortmund</td><td class="pending">⏳ PENDING</td><td>0.75</td></tr>
-<tr><td>9</td><td>BOCHUM vs AUGSBURG<br><small>02 Dec - 21:45</small></td><td class="win">Augsburg</td><td class="pending">⏳ PENDING</td><td>0.5</td></tr>
-<tr><td>10</td><td>ASTON VILLA vs EVERTON<br><small>02 Dec - 22:15</small></td><td class="win">Aston Villa</td><td class="pending">⏳ PENDING</td><td>0.75</td></tr>
-<tr><td>11</td><td>BRENTFORD vs ARSENAL<br><small>02 Dec - 22:15</small></td><td class="win">Arsenal</td><td class="pending">⏳ PENDING</td><td>1.05</td></tr>
-<tr><td>12</td><td>NEWCASTLE vs MAN UTD<br><small>02 Dec - 22:15</small></td><td class="win">Man Utd</td><td class="pending">⏳ PENDING</td><td>1.15</td></tr>
-<tr><td>13</td><td>BOURNEMOUTH vs BRIGHTON<br><small>02 Dec - 22:15</small></td><td class="win">Brighton</td><td class="pending">⏳ PENDING</td><td>0.85</td></tr>
-<tr><td>14</td><td>BARCELONA vs ATL MADRID<br><small>02 Dec - 22:30</small></td><td class="win">Barcelona</td><td class="pending">⏳ PENDING</td><td>0.65</td></tr>
-<tr><td>15</td><td>GALATASARAY vs RIZESPOR<br><small>04 Dec - 19:00</small></td><td class="win">Galatasaray</td><td class="pending">⏳ PENDING</td><td>0.35</td></tr>
-<tr><td>16</td><td>BAYERN MUNICH vs PADERBORN<br><small>04 Dec - 21:30</small></td><td class="win">Bayern Munich</td><td class="pending">⏳ PENDING</td><td>0.18</td></tr>
-<tr><td>17</td><td>TOULOUSE vs PSG<br><small>04 Dec - 21:45</small></td><td class="win">PSG & Over 2.5 & YES BTTS</td><td class="pending">⏳ PENDING</td><td>0.75</td></tr>
-<tr><td>18</td><td>MONZA vs COMO 1907<br><small>05 Dec - 16:00</small></td><td class="win">Como 1907</td><td class="pending">⏳ PENDING</td><td>0.4</td></tr>
-<tr><td>19</td><td>LILLE vs AUXERRE<br><small>05 Dec - 18:15</small></td><td class="win">Lille</td><td class="pending">⏳ PENDING</td><td>0.55</td></tr>
-<tr><td>20</td><td>SANTA CLARA vs PORTO<br><small>05 Dec - 20:00</small></td><td class="win">Porto</td><td class="pending">⏳ PENDING</td><td>0.45</td></tr>
-<tr><td>21</td><td>ATH BILBAO vs REAL MADRID<br><small>06 Dec - 17:15</small></td><td class="win">Real Madrid</td><td class="pending">⏳ PENDING</td><td>0.65</td></tr>
-<tr><td>22</td><td>ASTON VILLA vs CHELSEA<br><small>07 Dec - 22:00</small></td><td class="win">Aston Villa</td><td class="pending">⏳ PENDING</td><td>0.85</td></tr>
-<tr><td>23</td><td>MAN CITY vs LEEDS<br><small>08 Dec - 22:00</small></td><td class="win">Man City</td><td class="pending">⏳ PENDING</td><td>0.95</td></tr>
-<tr><td>24</td><td>ARSENAL vs BRENTFORD<br><small>08 Dec - 22:00</small></td><td class="win">Arsenal</td><td class="pending">⏳ PENDING</td><td>0.7</td></tr>
-<tr><td>25</td><td>FENERBAHCE vs ERZURUMSPOR<br><small>09 Dec - 20:00</small></td><td class="win">Fenerbahce</td><td class="pending">⏳ PENDING</td><td>0.9</td></tr>
-<tr><td>26</td><td>NAPOLI vs ATLETICO MADRID<br><small>09 Dec - 22:00</small></td><td class="win">Napoli</td><td class="pending">⏳ PENDING</td><td>0.55</td></tr>
-<tr><td>27</td><td>AJAX vs CHELSEA<br><small>09 Dec - 22:00</small></td><td class="win">Chelsea</td><td class="pending">⏳ PENDING</td><td>0.55</td></tr>
-<tr><td>28</td><td>LASK LINZ vs FENERBAHCE<br><small>09 Dec - 22:00</small></td><td class="win">Fenerbahce</td><td class="pending">⏳ PENDING</td><td>0.4</td></tr>
+<tr data-home="dynamo" data-away="livyi" data-pick="dynamo" data-over="1.5"><td>1</td><td>DYNAMO KYIV vs LIVYI BEREH<br><small>02 Dec - 13:00</small></td><td class="win">Dynamo Kyiv & Over 1.5</td><td class="pending statusCell">⏳ PENDING</td><td>1.4</td></tr>
+<tr data-home="leverkusen" data-away="leipzig" data-pick="leverkusen" data-over="2.5"><td>2</td><td>LEVERKUSEN vs LEIPZIG<br><small>02 Dec - 19:00</small></td><td class="win">Leverkusen & Over 2.5</td><td class="pending statusCell">⏳ PENDING</td><td>1.75</td></tr>
+<tr data-home="sociedad" data-away="madrid" data-pick="madrid"><td>3</td><td>REAL SOCIEDAD vs REAL MADRID<br><small>02 Dec - 20:00</small></td><td class="win">Real Madrid</td><td class="pending statusCell">⏳ PENDING</td><td>1.35</td></tr>
+<tr data-home="chelsea" data-away="palace" data-pick="chelsea"><td>4</td><td>CHELSEA vs CRYSTAL PALACE<br><small>02 Dec - 21:30</small></td><td class="win">Chelsea</td><td class="pending statusCell">⏳ PENDING</td><td>0.3</td></tr>
+<tr data-home="liverpool" data-away="sunderland" data-pick="liverpool" data-over="2.5"><td>5</td><td>LIVERPOOL vs SUNDERLAND<br><small>02 Dec - 21:30</small></td><td class="win">Liverpool & Over 2.5</td><td class="pending statusCell">⏳ PENDING</td><td>0.55</td></tr>
+<tr data-home="hull" data-away="nottingham" data-pick="nottingham"><td>6</td><td>HULL vs NOTTINGHAM<br><small>02 Dec - 21:30</small></td><td class="win">Nottingham</td><td class="pending statusCell">⏳ PENDING</td><td>0.85</td></tr>
+<tr data-home="man city" data-away="leeds" data-pick="man city"><td>7</td><td>MAN CITY vs LEEDS<br><small>02 Dec - 21:30</small></td><td class="win">Man City</td><td class="pending statusCell">⏳ PENDING</td><td>0.35</td></tr>
+<tr data-home="frankfurt" data-away="dortmund" data-pick="dortmund"><td>8</td><td>EINTRACHT FRANKFURT vs DORTMUND<br><small>02 Dec - 21:45</small></td><td class="win">Dortmund</td><td class="pending statusCell">⏳ PENDING</td><td>0.75</td></tr>
+<tr data-home="bochum" data-away="augsburg" data-pick="augsburg"><td>9</td><td>BOCHUM vs AUGSBURG<br><small>02 Dec - 21:45</small></td><td class="win">Augsburg</td><td class="pending statusCell">⏳ PENDING</td><td>0.5</td></tr>
+<tr data-home="aston villa" data-away="everton" data-pick="aston villa"><td>10</td><td>ASTON VILLA vs EVERTON<br><small>02 Dec - 22:15</small></td><td class="win">Aston Villa</td><td class="pending statusCell">⏳ PENDING</td><td>0.75</td></tr>
+<tr data-home="brentford" data-away="arsenal" data-pick="arsenal"><td>11</td><td>BRENTFORD vs ARSENAL<br><small>02 Dec - 22:15</small></td><td class="win">Arsenal</td><td class="pending statusCell">⏳ PENDING</td><td>1.05</td></tr>
+<tr data-home="newcastle" data-away="man utd" data-pick="man utd"><td>12</td><td>NEWCASTLE vs MAN UTD<br><small>02 Dec - 22:15</small></td><td class="win">Man Utd</td><td class="pending statusCell">⏳ PENDING</td><td>1.15</td></tr>
+<tr data-home="bournemouth" data-away="brighton" data-pick="brighton"><td>13</td><td>BOURNEMOUTH vs BRIGHTON<br><small>02 Dec - 22:15</small></td><td class="win">Brighton</td><td class="pending statusCell">⏳ PENDING</td><td>0.85</td></tr>
+<tr data-home="barcelona" data-away="atletico" data-pick="barcelona"><td>14</td><td>BARCELONA vs ATL MADRID<br><small>02 Dec - 22:30</small></td><td class="win">Barcelona</td><td class="pending statusCell">⏳ PENDING</td><td>0.65</td></tr>
+<tr data-home="galatasaray" data-away="rizespor" data-pick="galatasaray"><td>15</td><td>GALATASARAY vs RIZESPOR<br><small>04 Dec - 19:00</small></td><td class="win">Galatasaray</td><td class="pending statusCell">⏳ PENDING</td><td>0.35</td></tr>
+<tr data-home="bayern" data-away="paderborn" data-pick="bayern"><td>16</td><td>BAYERN MUNICH vs PADERBORN<br><small>04 Dec - 21:30</small></td><td class="win">Bayern Munich</td><td class="pending statusCell">⏳ PENDING</td><td>0.18</td></tr>
+<tr data-home="toulouse" data-away="psg" data-pick="psg" data-over="2.5" data-btts="yes"><td>17</td><td>TOULOUSE vs PSG<br><small>04 Dec - 21:45</small></td><td class="win">PSG & Over 2.5 & YES BTTS</td><td class="pending statusCell">⏳ PENDING</td><td>0.75</td></tr>
+<tr data-home="monza" data-away="como" data-pick="como"><td>18</td><td>MONZA vs COMO 1907<br><small>05 Dec - 16:00</small></td><td class="win">Como 1907</td><td class="pending statusCell">⏳ PENDING</td><td>0.4</td></tr>
+<tr data-home="lille" data-away="auxerre" data-pick="lille"><td>19</td><td>LILLE vs AUXERRE<br><small>05 Dec - 18:15</small></td><td class="win">Lille</td><td class="pending statusCell">⏳ PENDING</td><td>0.55</td></tr>
+<tr data-home="santa clara" data-away="porto" data-pick="porto"><td>20</td><td>SANTA CLARA vs PORTO<br><small>05 Dec - 20:00</small></td><td class="win">Porto</td><td class="pending statusCell">⏳ PENDING</td><td>0.45</td></tr>
+<tr data-home="bilbao" data-away="madrid" data-pick="madrid"><td>21</td><td>ATH BILBAO vs REAL MADRID<br><small>06 Dec - 17:15</small></td><td class="win">Real Madrid</td><td class="pending statusCell">⏳ PENDING</td><td>0.65</td></tr>
+<tr data-home="aston villa" data-away="chelsea" data-pick="aston villa"><td>22</td><td>ASTON VILLA vs CHELSEA<br><small>07 Dec - 22:00</small></td><td class="win">Aston Villa</td><td class="pending statusCell">⏳ PENDING</td><td>0.85</td></tr>
+<tr data-home="man city" data-away="leeds" data-pick="man city"><td>23</td><td>MAN CITY vs LEEDS<br><small>08 Dec - 22:00</small></td><td class="win">Man City</td><td class="pending statusCell">⏳ PENDING</td><td>0.95</td></tr>
+<tr data-home="arsenal" data-away="brentford" data-pick="arsenal"><td>24</td><td>ARSENAL vs BRENTFORD<br><small>08 Dec - 22:00</small></td><td class="win">Arsenal</td><td class="pending statusCell">⏳ PENDING</td><td>0.7</td></tr>
+<tr data-home="fenerbahce" data-away="erzurumspor" data-pick="fenerbahce"><td>25</td><td>FENERBAHCE vs ERZURUMSPOR<br><small>09 Dec - 20:00</small></td><td class="win">Fenerbahce</td><td class="pending statusCell">⏳ PENDING</td><td>0.9</td></tr>
+<tr data-home="napoli" data-away="atletico" data-pick="napoli"><td>26</td><td>NAPOLI vs ATLETICO MADRID<br><small>09 Dec - 22:00</small></td><td class="win">Napoli</td><td class="pending statusCell">⏳ PENDING</td><td>0.55</td></tr>
+<tr data-home="ajax" data-away="chelsea" data-pick="chelsea"><td>27</td><td>AJAX vs CHELSEA<br><small>09 Dec - 22:00</small></td><td class="win">Chelsea</td><td class="pending statusCell">⏳ PENDING</td><td>0.55</td></tr>
+<tr data-home="lask" data-away="fenerbahce" data-pick="fenerbahce"><td>28</td><td>LASK LINZ vs FENERBAHCE<br><small>09 Dec - 22:00</small></td><td class="win">Fenerbahce</td><td class="pending statusCell">⏳ PENDING</td><td>0.4</td></tr>
 </table>
 <p style="text-align:center;font-weight:bold;">Total Odds: 12946.61 - R10 = R168,306</p>
 <div class="finishRow"><button class="wonBtn" onclick="finishTicket('TRADE','WON',28,12946.61)">✅ FINISH - WON - MOVE TO HISTORY</button><button class="lostBtn" onclick="finishTicket('TRADE','LOST',28,12946.61)">❌ FINISH - LOST - MOVE TO HISTORY</button></div>
@@ -240,40 +243,7 @@ async function doUnlock(num, codeId, teamsId, countdownId, lockedId, inputId){
 window.unlock1 = function(){ doUnlock(1,'code1','teams1','countdown1','locked1','code1'); };
 window.unlock2 = function(){ doUnlock(2,'code2','teams2','countdown2','locked2','code2'); };
 window.unlock3 = function(){ doUnlock(3,'code3','teams3','countdown3','locked3','code3'); };
-// LIVE INSIDE EACH TICKET - YOUR WAY!
+// AUTOMATIC LIVE - UPDATES EVERY ROW - NOT PENDING FOREVER!
 async function loadLiveInside(){
   try{
-    const leagues=['eng.1','esp.1','ger.1','ita.1','fra.1','ned.1','por.1','uefa.champions','uefa.europa','rsa.1','egy.1','tur.1'];
-    let all=[];
-    await Promise.all(leagues.map(async lg=>{
-      try{
-        const r=await fetch('https://site.api.espn.com/apis/site/v2/sports/soccer/'+lg+'/scoreboard');
-        const d=await r.json();
-        for(let e of (d.events||[])){
-          if(e.status.type.state==='pre') continue;
-          let comp=e.competitions[0];
-          let home=comp.competitors.find(c=>c.homeAway==='home');
-          let away=comp.competitors.find(c=>c.homeAway==='away');
-          let hs=parseInt(home.score||0), as=parseInt(away.score||0);
-          let isFT=e.status.type.state==='post';
-          let txt=home.team.displayName+' '+hs+' - '+as+' '+away.team.displayName+(isFT?' ✅ FINISHED':' 🔴 LIVE - '+(e.status.displayClock||''));
-          all.push({home:home.team.displayName.toLowerCase(),away:away.team.displayName.toLowerCase(),txt:txt});
-        }
-      }catch(e){}
-    }));
-    function fill(id, keywords){
-      let el=document.getElementById(id); if(!el) return;
-      let found=all.filter(a=>keywords.some(k=>a.home.includes(k)||a.away.includes(k)));
-      if(!found.length){ el.innerHTML='<p>⏳ No game LIVE now for this ticket. When game starts, score shows HERE inside!</p>'; return; }
-      el.innerHTML=found.map(f=>'<div class="liveRow">'+f.txt+'</div>').join('');
-    }
-    fill('live-BANKER',['kaiserslautern','freiburg','leverkusen','leipzig','man city','leeds','frankfurt','dortmund','bochum','augsburg','bournemouth','brighton','aston villa','everton','brentford','arsenal']);
-    fill('live-STANDARD',['leverkusen','leipzig','kaiserslautern','freiburg','sociedad','madrid','chelsea','palace','liverpool','sunderland','hull','nottingham','man city','leeds','frankfurt','dortmund','bochum','augsburg','aston villa','everton','brentford','arsenal','newcastle','man utd','bournemouth','brighton','barcelona','atletico']);
-    fill('live-TRADE',['dynamo','kyiv','leverkusen','leipzig','sociedad','madrid','chelsea','palace','liverpool','sunderland','hull','nottingham','man city','leeds','frankfurt','dortmund','bochum','augsburg','aston villa','everton','brentford','arsenal','newcastle','man utd','bournemouth','brighton','barcelona','atletico','galatasaray','rizespor','bayern','paderborn','toulouse','psg','monza','como','lille','auxerre','santa clara','porto','bilbao','fenerbahce','erzurumspor','napoli','ajax','lask']);
-  }catch(e){}
-}
-loadLiveInside();
-setInterval(loadLiveInside,30000);
-</script>
-</body>
-</html>
+    const leagues=['eng.1','esp.1','ger.1','ita.1','fra.1','ned.1','por
