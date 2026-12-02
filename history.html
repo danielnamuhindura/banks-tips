@@ -14,9 +14,6 @@ body{font-family:Arial;background:#0b3d91;margin:0;padding:12px;text-align:cente
 .backBtn{display:block;background:#FFD700 !important;color:#0b3d91 !important;padding:16px;border-radius:12px;text-decoration:none;font-weight:bold;font-size:19px;margin-top:12px;border:3px solid #0b3d91}
 .histBtn{display:block;background:#111;color:#FFD700;padding:14px;border-radius:10px;text-decoration:none;font-weight:bold;margin-top:12px;border:3px solid #FFD700}
 .btn-live{display:block;background:#CC0000 !important;color:white !important;padding:16px;border-radius:12px;text-decoration:none;font-weight:bold;font-size:19px;margin-top:12px;border:3px solid #FFD700}
-.livePreview{background:white;color:#333;max-width:650px;margin:15px auto;padding:16px;border-radius:15px;text-align:left;border:3px solid #CC0000}
-.livePreview h2{margin:0 0 10px;color:#CC0000;text-align:center}
-.liveRow{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid #eee;font-size:15px}
 </style>
 </head>
 <body>
@@ -25,13 +22,7 @@ body{font-family:Arial;background:#0b3d91;margin:0;padding:12px;text-align:cente
 <p>All teams you played stay here FOREVER. Never deleted. Never removed.</p>
 <a href="index.html" class="backBtn">⬅️ BACK TO MAIN WEBSITE</a>
 <a href="teams.html" class="histBtn">⬅ BACK TO TEAMS</a>
-<a href="livescore.html" class="btn-live">🔴 LIVE SCORES - ALL WORLD - CLICK HERE 🌍</a>
-</div>
-
-<div class="livePreview">
-<h2>🔴 LIVE NOW - ALL WORLD</h2>
-<div id="livePreviewList"><p style="text-align:center">⏳ Loading LIVE games...</p></div>
-<p style="text-align:center;font-size:13px"><a href="livescore.html" style="color:#CC0000;font-weight:bold">SEE ALL LIVE GAMES →</a></p>
+<a href="livescore.html" class="btn-live">🔴 LIVE SCORES - YOUR TICKETS ONLY - CLICK TO OPEN 🌍</a>
 </div>
 
 <!-- BOX 1 - BANKER - EMPTY - WILL FILL AUTOMATIC -->
@@ -55,7 +46,7 @@ body{font-family:Arial;background:#0b3d91;margin:0;padding:12px;text-align:cente
 <div id="content-TRADE"><p style="text-align:center;color:#888">⏳ No finished TRADE yet.<br>Finish TRADE in TEAMS, it will come here DIRECT.</p></div>
 </div>
 
-<a href="livescore.html" class="btn-live" style="max-width:650px;margin:15px auto">🔴 LIVE SCORES - ALL WORLD 🌍</a>
+<a href="livescore.html" class="btn-live" style="max-width:650px;margin:15px auto">🔴 LIVE SCORES - YOUR TICKETS ONLY 🌍</a>
 
 <script type="module">
 import { db } from "./lib/firebase.js";
@@ -74,40 +65,6 @@ async function load(){
   }catch(e){ console.log(e); }
 }
 load();
-async function loadPreview(){
-  try{
-    const leagues=['eng.1','esp.1','ger.1','ita.1','fra.1','uefa.champions','rsa.1','egy.1'];
-    let all=[];
-    await Promise.all(leagues.map(async lg=>{
-      try{
-        const r=await fetch('https://site.api.espn.com/apis/site/v2/sports/soccer/'+lg+'/scoreboard');
-        const d=await r.json();
-        for(let e of (d.events||[])){
-          if(e.status.type.state==='pre') continue;
-          let comp=e.competitions[0];
-          let home=comp.competitors.find(c=>c.homeAway==='home');
-          let away=comp.competitors.find(c=>c.homeAway==='away');
-          let hs=parseInt(home.score||0), as=parseInt(away.score||0);
-          let lead=hs>as?home.team.displayName+' LEADING':as>hs?away.team.displayName+' LEADING':'DRAW';
-          all.push({home:home.team.displayName,away:away.team.displayName,score:hs+' - '+as,lead:lead});
-        }
-      }catch(e){}
-    }));
-    if(!all.length){
-      document.getElementById('livePreviewList').innerHTML = '<p style="text-align:center">⏳ No live games right now. Games appear AUTOMATIC when they start.</p>';
-      return;
-    }
-    let html = '';
-    for(let m of all.slice(0,6)){
-      html += '<div class="liveRow"><span>'+m.home+' vs '+m.away+'</span><span><b>'+m.score+'</b> - '+m.lead+'</span></div>';
-    }
-    document.getElementById('livePreviewList').innerHTML = html;
-  }catch(e){
-    document.getElementById('livePreviewList').innerHTML = '<p style="text-align:center">⏳ No live games right now.</p>';
-  }
-}
-loadPreview();
-setInterval(loadPreview, 30000);
 </script>
 </body>
 </html>
