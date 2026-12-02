@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>🔴 LIVE SCORES - ALL WORLD</title>
+<style>
+body{font-family:Arial;background:#0b3d91;color:white;margin:0;padding:10px;text-align:center}
+.top{background:white;color:#0b3d91;padding:16px;border-radius:18px;max-width:700px;margin:10px auto}
+.top h1{margin:0;font-size:28px}
+.top p{margin:5px 0 0 0;font-size:14px}
+.backBtn{display:block;background:#FFD700;color:#0b3d91;padding:14px;border-radius:12px;text-decoration:none;font-weight:bold;font-size:18px;margin-top:12px;border:3px solid #0b3d91}
+.countBar{background:#111;color:white;padding:12px;border-radius:10px;max-width:700px;margin:12px auto;font-weight:bold;font-size:18px;border:3px solid #FFD700}
+.countBar span{color:#00FF00}
+.searchBox{max-width:700px;margin:12px auto}
+.searchBox input{width:95%;padding:14px;font-size:18px;border-radius:12px;border:3px solid #FFD700;text-align:center}
+.filterBtns{max-width:700px;margin:10px auto;display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
+.filterBtns button{padding:10px 14px;border-radius:20px;border:none;font-weight:bold;cursor:pointer;background:white;color:#0b3d91}
+.filterBtns button.active{background:#FFD700}
+.card{background:white;color:#333;max-width:700px;margin:12px auto;padding:14px;border-radius:14px;text-align:left}
+.row{display:flex;justify-content:space-between;align-items:center;padding:6px 0}
+.team{font-weight:bold;font-size:16px;flex:1}
+.score{font-weight:bold;font-size:24px;color:#0b3d91;min-width:90px;text-align:center;background:#FFF3CD;padding:4px 8px;border-radius:8px}
+.center{text-align:center;margin-top:8px}
+.red{color:#ff0000;font-weight:bold}
+.green{color:#008000;font-weight:bold}
+.lead{font-weight:bold;font-size:16px;color:#0b3d91}
+.small{font-size:12px;color:#666}
+.refresh{font-size:12px;color:#666;text-align:center;margin-top:6px}
+.league{font-size:12px;font-weight:bold;color:#0b3d91;text-align:center;background:#E8F0FF;padding:4px;border-radius:6px;margin-bottom:6px}
+</style>
+</head>
+<body>
+
+<div class="top">
+<h1>🦁 BANKS TIPS ⭐</h1>
+<h1>🔴 LIVE SCORES - ALL WORLD 🌍</h1>
+<p><b>ALL Matches in the World - Africa, Europe, Asia, America!</b><br>Teams put themselves AUTOMATIC - No typing!</p>
+<p id="lastUpdate" class="refresh">Connecting to Football Website...</p>
+<a href="index.html" class="backBtn">⬅️ BACK TO MAIN WEBSITE</a>
+<a href="teams.html" class="backBtn" style="background:#0b3d91;color:white">🎟️ GO TO TICKETS</a>
+</div>
+
+<div class="countBar">🏆 <span id="wonCount">0 FINISHED</span> - <span id="liveCount" style="color:#FFD700">0 STILL PLAYING</span> - <span id="totalCount" style="color:white">0 TOTAL LIVE</span></div>
+
+<div class="searchBox"><input id="searchInput" placeholder="🔍 SEARCH ANY TEAM - e.g. Kaizer Chiefs, Real Madrid, Al Ahly..." onkeyup="filterGames()"></div>
+
+<div class="filterBtns">
+<button id="btnAll" class="active" onclick="setFilter('ALL')">🌍 ALL WORLD</button>
+<button id="btnLive" onclick="setFilter('LIVE')">🔴 LIVE NOW</button>
+<button id="btnFT" onclick="setFilter('FT')">✅ FINISHED</button>
+<button id="btnAfrica" onclick="setFilter('AFRICA')">🌍 AFRICA</button>
+</div>
+
+<div id="liveList">
+<div class="card"><p style="text-align:center">⏳ Loading ALL WORLD LIVE games...<br>Games will appear here AUTOMATIC when they start.</p></div>
+</div>
+
+<p class="refresh">Auto refresh every 30 seconds - From Football Website - ALL WORLD</p>
+
+<script>
+let ALL_GAMES = [];
+let CURRENT_FILTER = 'ALL';
+
+function setFilter(f){
+  CURRENT_FILTER = f;
+  document.getElementById('btnAll').className = f==='ALL' ? 'active' : '';
+  document.getElementById('btnLive').className = f==='LIVE' ? 'active' : '';
+  document.getElementById('btnFT').className = f==='FT' ? 'active' : '';
+  document.getElementById('btnAfrica').className = f==='AFRICA' ? 'active' : '';
+  renderGames();
+}
+function filterGames(){ renderGames(); }
+
+function isAfrica(league, home, away){
+  let t = (league+' '+home+' '+away).toLowerCase();
+  return t.includes('africa') || t.includes('south africa') || t.includes('egypt') || t.includes('nigeria') || t.includes('morocco') || t.includes('kenya') || t.includes('ghana') || t.includes('algeria') || t.includes('tunisia') || t.includes('kaizer') || t.includes('pirates') || t.includes('sundowns') || t.includes('al ahly') || t.includes('zamalek') || t.includes('caf') || t.includes('psl');
+}
+
+function renderGames(){
+  let search = document.getElementById('searchInput').value.toLowerCase();
+  let list = ALL_GAMES.filter(m => {
+    let home = (m.strHomeTeam||'').toLowerCase(), away = (m.strAwayTeam||'').toLowerCase(), league = (m.strLeague||'').toLowerCase();
+    if(search && !home.includes(search) && !away.includes(search) && !league.includes(search)) return false;
+    let status = m.strStatus || '';
+    let isFT = status.includes('FT') || status.toLowerCase().includes('full') || status.toLowerCase().includes('finished');
+    if(CURRENT_FILTER==='LIVE' && isFT) return false;
+    if(CURRENT_FILTER==='FT' && !isFT) return false;
+    if(CURRENT_FILTER==='AFRICA' && !isAfrica(m.strLeague||'', m.strHomeTeam||'', m.strAwayTeam||'')) return false;
+    return true;
+  });
+
+  if(list.length===0){
+    document.getElementById('liveList').innerHTML = '<div class="card"><p style="text-align:center">⏳ No games for this filter right now.<br>Games will appear AUTOMATIC when they start.</p></div>';
+    return;
+  }
+
+  let html = '';
+  for(let m of list){
+    let home = m.strHomeTeam || '', away = m.strAwayTeam || '';
+    let hs = parseInt(m.intHomeScore||0), as = parseInt(m.intAwayScore||0);
+    let score = hs + ' - ' + as;
+    let status = m.strStatus || m.strProgress || 'LIVE';
+    let isFT = status.includes('FT') || status.toLowerCase().includes('full') || status.toLowerCase().includes('finished');
+    let badge = isFT ? '<span class="green">✅ FINISHED - FULL TIME</span>' : '<span class="red">🔴 LIVE - ' + status + '</span>';
+    let leading = hs>as ? home + ' LEADING ' + score : as>hs ? away + ' LEADING ' + score : 'DRAW ' + score;
+    let finalText = isFT ? 'FINAL SCORE: ' + score : leading;
+    html += '<div class="card"><div class="league">🌍 '+(m.strLeague||'FOOTBALL')+' - '+(m.strCountry||'')+'</div><div class="row"><span class="team">'+home+'</span><span class="score">'+score+'</span><span class="team" style="text-align:right">'+away+'</span></div><div class="center">'+badge+'<br><span class="lead">'+finalText+'</span><br><span class="small">'+status+'</span></div></div>';
+  }
+  document.getElementById('liveList').innerHTML = html;
+}
+
+async function loadLive(){
+  try{
+    // AUTOMATIC - ALL WORLD - From Football Website
+    const res = await fetch('https://www.thesportsdb.com/api/v1/json/3/livescore.php?s=Soccer');
+    const data = await res.json();
+    let events = data.teams ? (data.teams.Match || data.teams) : [];
+    ALL_GAMES = events || [];
+    document.getElementById('lastUpdate').textContent = 'Last Update: ' + new Date().toLocaleTimeString() + ' - Auto refresh every 30 sec - ALL WORLD';
+
+    let finished = 0, playing = 0;
+    for(let m of ALL_GAMES){
+      let s = m.strStatus || '';
+      let isFT = s.includes('FT') || s.toLowerCase().includes('full');
+      if(isFT) finished++; else playing++;
+    }
+    document.getElementById('wonCount').textContent = finished + ' FINISHED';
+    document.getElementById('liveCount').textContent = playing + ' STILL PLAYING';
+    document.getElementById('totalCount').textContent = ALL_GAMES.length + ' TOTAL LIVE';
+    renderGames();
+  }catch(e){
+    document.getElementById('liveList').innerHTML = '<div class="card"><p style="text-align:center">⏳ Connecting to Football Website...<br>Will show ALL WORLD LIVE in 30 sec.</p></div>';
+  }
+}
+loadLive();
+setInterval(loadLive, 30000);
+</script>
+</body>
+</html>
