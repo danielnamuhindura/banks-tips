@@ -35,7 +35,7 @@ button{width:100%;padding:14px;margin:6px 0;border:none;border-radius:10px;font-
 </head>
 <body>
 <h1>🦁 BANKY ADMIN - PRIVATE!</h1>
-<p>Only YOU! - Code = 30 Min + 1 Phone Only</p>
+<p>Only YOU! - Code expires 30 Min AFTER customer UNLOCKS, NOT when you create it!</p>
 
 <div id="loginBox" class="box">
 <h2>🔒 ENTER PASSWORD</h2>
@@ -53,8 +53,8 @@ button{width:100%;padding:14px;margin:6px 0;border:none;border-radius:10px;font-
 <option value="3">BANKER</option>
 <option value="2">TRADE</option>
 </select>
-<button class="addBtn" onclick="addCode()">ADD CODE - VALID 30 MIN</button>
-<p class="small">New codes expire automatically after 30 minutes. One code = One phone only.</p>
+<button class="addBtn" onclick="addCode()">ADD CODE - NEVER EXPIRES UNTIL CUSTOMER USES IT</button>
+<p class="small">NEW RULE: Code NEVER expires in ADMIN. It expires 30 min AFTER customer unlocks it. One code = One phone only.</p>
 
 <h2>📋 ALL CODES</h2>
 <button class="refreshBtn" onclick="loadCodes()">REFRESH LIST</button>
@@ -62,7 +62,7 @@ button{width:100%;padding:14px;margin:6px 0;border:none;border-radius:10px;font-
 
 <h2>🧹 CLEAN UP</h2>
 <button class="clearBtn" onclick="clearUsed()">CLEAR ALL USED - MAKE THEM FREE AGAIN</button>
-<button class="clearBtn" style="background:#666;margin-top:6px" onclick="clearExpired()">CLEAR ALL EXPIRED (30 MIN+)</button>
+<button class="clearBtn" style="background:#666;margin-top:6px" onclick="clearExpired()">CLEAR ALL EXPIRED (USED 30 MIN+ AGO)</button>
 </div>
 
 <script type="module">
@@ -103,14 +103,15 @@ function toggleCode(code,btn){
   else{ el.textContent=maskCode(code); btn.textContent='SHOW'; }
 }
 async function copyCode(code){ try{ await navigator.clipboard.writeText(code); alert('Copied!'); }catch(e){ alert('Code: '+code); } }
-function getExpiryInfo(createdAt){
-  if(!createdAt) return {label:'No time', expired:false, minsLeft:30};
-  const created = new Date(createdAt).getTime();
+// FIXED: Expiry counts ONLY from usedAt (when customer unlocks), NOT from createdAt
+function getExpiryInfo(usedAt){
+  if(!usedAt) return {label:'FREE FOREVER - Not used yet - Will expire 30 min AFTER customer unlocks', expired:false, minsLeft:null};
+  const used = new Date(usedAt).getTime();
   const now = Date.now();
-  const diffMin = Math.floor((now-created)/60000);
+  const diffMin = Math.floor((now-used)/60000);
   const minsLeft = 30 - diffMin;
-  if(minsLeft<=0) return {label:'EXPIRED - 30 min passed', expired:true, minsLeft:0};
-  return {label:'Expires in '+minsLeft+' min', expired:false, minsLeft};
+  if(minsLeft<=0) return {label:'EXPIRED - 30 min after customer unlocked passed', expired:true, minsLeft:0};
+  return {label:'USED - Expires in '+minsLeft+' min (counting from customer unlock)', expired:false, minsLeft};
 }
 async function loadCodes(){
   document.getElementById('list').innerHTML='Loading...';
@@ -130,11 +131,11 @@ async function loadCodes(){
       let isUsed=used[code]?true:false;
       let device = used[code] ? (used[code].deviceId || used[code].device || 'Phone locked') : '';
       let usedAt = used[code] ? (used[code].usedAt || '') : '';
-      let exp = getExpiryInfo(valid[code].createdAt);
+      let exp = getExpiryInfo(usedAt);
       let statusClass = exp.expired ? 'statusExpired' : (isUsed ? 'statusUsed' : 'statusFree');
-      let statusText = exp.expired ? 'EXPIRED' : (isUsed ? 'USED - 1 PHONE LOCKED' : 'FREE');
+      let statusText = exp.expired ? 'EXPIRED' : (isUsed ? 'USED - 1 PHONE LOCKED' : 'FREE - NEVER EXPIRES');
       html+='<div class="code-row"><b id="code-'+code+'">'+maskCode(code)+'</b> - <span class="ticketName">'+name+'</span><br><br><span class="'+statusClass+'">'+statusText+'</span><br><span class="expireText">'+exp.label+'</span>';
-      if(isUsed){ html+='<br><span class="deviceText">🔒 Locked to: '+device+'<br>Used: '+usedAt+'</span>'; }
+      if(isUsed){ html+='<br><span class="deviceText">🔒 Locked to: '+device+'<br>Unlocked at: '+usedAt+'</span>'; }
       html+='<div class="btnRow"><button class="showBtn" onclick="toggleCode(\''+code+'\',this)">SHOW</button><button class="copyBtn" onclick="copyCode(\''+code+'\')">COPY</button><button class="resetBtn" onclick="resetUsed(\''+code+'\')">RESET</button><button class="deleteBtn" onclick="deleteCode(\''+code+'\')">DELETE</button></div></div>';
     }
     document.getElementById('list').innerHTML=html;
@@ -144,8 +145,9 @@ async function addCode(){
   let code=document.getElementById('newCode').value.trim().toUpperCase();
   let ticket=parseInt(document.getElementById('newTicket').value);
   if(!code){ alert('Type code first!'); return; }
-  await set(ref(db,"validCodes/"+code),{ticket:ticket,createdAt:new Date().toISOString(),expiresAfterMin:30});
-  alert('ADDED! Valid for 30 MIN only! One phone only!');
+  // NO expiry on creation - only createdAt for your record, NEVER used to expire
+  await set(ref(db,"validCodes/"+code),{ticket:ticket,createdAt:new Date().toISOString()});
+  alert('ADDED! NEVER expires in ADMIN! It will expire 30 MIN AFTER customer unlocks!');
   document.getElementById('newCode').value='';
   loadCodes();
 }
@@ -157,12 +159,7 @@ async function deleteCode(code){
 }
 async function resetUsed(code){
   await remove(ref(db,"usedCodes/"+code));
-  // also refresh createdAt so it gets fresh 30 min
-  const snap = await get(ref(db,"validCodes/"+code));
-  if(snap.exists()){
-    await set(ref(db,"validCodes/"+code),{...snap.val(), createdAt:new Date().toISOString()});
-  }
-  alert('Code is FREE again! Fresh 30 min!');
+  alert('Code is FREE again! Will expire 30 min AFTER next customer unlocks!');
   loadCodes();
 }
 async function clearUsed(){
@@ -172,11 +169,11 @@ async function clearUsed(){
   loadCodes();
 }
 async function clearExpired(){
-  if(!confirm('Delete all codes older than 30 min?')) return;
-  const vSnap=await get(ref(db,"validCodes"));
-  const valid=vSnap.exists()?vSnap.val():{};
-  for(let code of Object.keys(valid)){
-    let exp=getExpiryInfo(valid[code].createdAt);
+  if(!confirm('Delete all codes that were USED 30 min+ ago?')) return;
+  const uSnap=await get(ref(db,"usedCodes"));
+  const used=uSnap.exists()?uSnap.val():{};
+  for(let code of Object.keys(used)){
+    let exp=getExpiryInfo(used[code].usedAt);
     if(exp.expired){
       await remove(ref(db,"validCodes/"+code));
       await remove(ref(db,"usedCodes/"+code));
