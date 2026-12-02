@@ -11,9 +11,6 @@ body{font-family:Arial;background:#0b3d91;margin:0;padding:12px;text-align:cente
 .bigScore{font-size:42px;font-weight:bold;color:#0b3d91;text-align:center}
 .won{background:#00A651;color:white;padding:8px 16px;border-radius:20px;font-weight:bold;display:inline-block}
 .lost{background:#CC0000;color:white;padding:8px 16px;border-radius:20px;font-weight:bold;display:inline-block}
-table{width:100%;border-collapse:collapse;font-size:13px;margin-top:10px}
-th{background:#0b3d91;color:white;padding:6px}
-td{padding:6px;border-bottom:1px solid #ddd}
 .backBtn{display:block;background:#FFD700 !important;color:#0b3d91 !important;padding:16px;border-radius:12px;text-decoration:none;font-weight:bold;font-size:19px;margin-top:12px;border:3px solid #0b3d91}
 .histBtn{display:block;background:#111;color:#FFD700;padding:14px;border-radius:10px;text-decoration:none;font-weight:bold;margin-top:12px;border:3px solid #FFD700}
 </style>
@@ -26,7 +23,44 @@ td{padding:6px;border-bottom:1px solid #ddd}
 <a href="teams.html" class="histBtn">⬅ BACK TO TEAMS</a>
 </div>
 
-<div id="newHistory"></div>
+<!-- BOX 1 - BANKER - EMPTY - WILL FILL AUTOMATIC -->
+<div class="card" id="box-BANKER">
+<h2 style="margin:0;color:#0b3d91">🦁 1. BANKER TICKET</h2>
+<p><b>8 TEAMS - 8272.13 ODDS</b></p>
+<div id="content-BANKER"><p style="text-align:center;color:#888">⏳ No finished BANKER yet.<br>Finish BANKER in TEAMS, it will come here DIRECT.</p></div>
+</div>
 
-<div class="card">
-<h2 style="margin:0;color:#0b3d91">🦁 1. BANKER TICKET -
+<!-- BOX 2 - STANDARD - EMPTY - WILL FILL AUTOMATIC -->
+<div class="card" id="box-STANDARD">
+<h2 style="margin:0;color:#0b3d91">🦁 2. STANDARD TICKET</h2>
+<p><b>14 TEAMS - 1054.39 ODDS - CORNERS</b></p>
+<div id="content-STANDARD"><p style="text-align:center;color:#888">⏳ No finished STANDARD yet.<br>Finish STANDARD in TEAMS, it will come here DIRECT.</p></div>
+</div>
+
+<!-- BOX 3 - TRADE - EMPTY - WILL FILL AUTOMATIC -->
+<div class="card" id="box-TRADE">
+<h2 style="margin:0;color:#0b3d91">🦁 3. TRADE TICKET</h2>
+<p><b>28 TEAMS - 12946.61 ODDS</b></p>
+<div id="content-TRADE"><p style="text-align:center;color:#888">⏳ No finished TRADE yet.<br>Finish TRADE in TEAMS, it will come here DIRECT.</p></div>
+</div>
+
+<script type="module">
+import { db } from "./lib/firebase.js";
+import { ref, get } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+async function load(){
+  try{
+    const snap = await get(ref(db,"history"));
+    if(!snap.exists()) return;
+    const arr = Object.values(snap.val());
+    for(let t of arr){
+      let box = document.getElementById('content-'+t.ticket);
+      if(!box) continue;
+      let badge = t.result==='WON' ? '<span class="won">✅ WON - FOREVER</span>' : '<span class="lost">❌ LOST - FOREVER</span>';
+      box.innerHTML = '<div class="bigScore">'+t.scoreText+'</div><p style="text-align:center">'+badge+'</p><p style="text-align:center"><b>'+t.away+' - Odds: '+t.odds+'</b></p><p style="text-align:center;font-size:12px;color:#666">'+new Date(t.finishedAt).toLocaleString()+'</p>';
+    }
+  }catch(e){ console.log(e); }
+}
+load();
+</script>
+</body>
+</html>
