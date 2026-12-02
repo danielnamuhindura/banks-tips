@@ -20,19 +20,22 @@ button{width:100%;padding:14px;margin:6px 0;border:none;border-radius:10px;font-
 .code-row b{font-size:20px;color:black}
 .statusFree{color:black;font-weight:bold;font-size:16px;background:#fff;border:2px solid black;padding:2px 8px;border-radius:6px}
 .statusUsed{color:white;font-weight:bold;font-size:16px;background:#CC0000;padding:3px 9px;border-radius:6px}
+.statusExpired{color:white;font-weight:bold;font-size:16px;background:#666;padding:3px 9px;border-radius:6px}
 .ticketName{font-size:16px;font-weight:bold;color:black}
-.btnRow{display:flex;gap:6px;margin-top:10px}
-.btnRow button{padding:10px 5px;font-size:15px;margin:0}
+.btnRow{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap}
+.btnRow button{padding:10px 5px;font-size:15px;margin:0;flex:1}
 .showBtn{background:#0B3D91}
 .copyBtn{background:#333}
 .resetBtn{background:#E67E00}
 .deleteBtn{background:#CC0000}
 .small{font-size:14px;color:black;text-align:center;font-weight:bold}
+.expireText{font-size:13px;color:#333;font-weight:bold}
+.deviceText{font-size:12px;color:#666;word-break:break-all}
 </style>
 </head>
 <body>
 <h1>🦁 BANKY ADMIN - PRIVATE!</h1>
-<p>Only YOU!</p>
+<p>Only YOU! - Code = 30 Min + 1 Phone Only</p>
 
 <div id="loginBox" class="box">
 <h2>🔒 ENTER PASSWORD</h2>
@@ -42,9 +45,7 @@ button{width:100%;padding:14px;margin:6px 0;border:none;border-radius:10px;font-
 
 <div id="adminBox" class="box" style="display:none">
 <button class="logoutBtn" onclick="logout()">🔒 LOGOUT</button>
-
 <div class="totalBox">TOTAL CODES: <span id="totalCount">0</span></div>
-
 <h2>➕ ADD NEW CODE</h2>
 <input id="newCode" placeholder="TYPE NEW CODE" style="text-transform:uppercase">
 <select id="newTicket">
@@ -52,7 +53,8 @@ button{width:100%;padding:14px;margin:6px 0;border:none;border-radius:10px;font-
 <option value="3">BANKER</option>
 <option value="2">TRADE</option>
 </select>
-<button class="addBtn" onclick="addCode()">ADD CODE</button>
+<button class="addBtn" onclick="addCode()">ADD CODE - VALID 30 MIN</button>
+<p class="small">New codes expire automatically after 30 minutes. One code = One phone only.</p>
 
 <h2>📋 ALL CODES</h2>
 <button class="refreshBtn" onclick="loadCodes()">REFRESH LIST</button>
@@ -60,6 +62,7 @@ button{width:100%;padding:14px;margin:6px 0;border:none;border-radius:10px;font-
 
 <h2>🧹 CLEAN UP</h2>
 <button class="clearBtn" onclick="clearUsed()">CLEAR ALL USED - MAKE THEM FREE AGAIN</button>
+<button class="clearBtn" style="background:#666;margin-top:6px" onclick="clearExpired()">CLEAR ALL EXPIRED (30 MIN+)</button>
 </div>
 
 <script type="module">
@@ -68,6 +71,7 @@ import { ref, get, set, remove } from "https://www.gstatic.com/firebasejs/10.12.
 window.loadCodes = loadCodes;
 window.addCode = addCode;
 window.clearUsed = clearUsed;
+window.clearExpired = clearExpired;
 window.login = login;
 window.logout = logout;
 window.deleteCode = deleteCode;
@@ -99,6 +103,15 @@ function toggleCode(code,btn){
   else{ el.textContent=maskCode(code); btn.textContent='SHOW'; }
 }
 async function copyCode(code){ try{ await navigator.clipboard.writeText(code); alert('Copied!'); }catch(e){ alert('Code: '+code); } }
+function getExpiryInfo(createdAt){
+  if(!createdAt) return {label:'No time', expired:false, minsLeft:30};
+  const created = new Date(createdAt).getTime();
+  const now = Date.now();
+  const diffMin = Math.floor((now-created)/60000);
+  const minsLeft = 30 - diffMin;
+  if(minsLeft<=0) return {label:'EXPIRED - 30 min passed', expired:true, minsLeft:0};
+  return {label:'Expires in '+minsLeft+' min', expired:false, minsLeft};
+}
 async function loadCodes(){
   document.getElementById('list').innerHTML='Loading...';
   try{
@@ -115,7 +128,14 @@ async function loadCodes(){
       let ticket=valid[code].ticket;
       let name=ticket==1?'STANDARD':ticket==3?'BANKER':'TRADE';
       let isUsed=used[code]?true:false;
-      html+='<div class="code-row"><b id="code-'+code+'">'+maskCode(code)+'</b> - <span class="ticketName">'+name+'</span><br><br><span class="'+(isUsed?'statusUsed':'statusFree')+'">'+(isUsed?'USED':'FREE')+'</span><div class="btnRow"><button class="showBtn" onclick="toggleCode(\''+code+'\',this)">SHOW</button><button class="copyBtn" onclick="copyCode(\''+code+'\')">COPY</button><button class="resetBtn" onclick="resetUsed(\''+code+'\')">RESET</button><button class="deleteBtn" onclick="deleteCode(\''+code+'\')">DELETE</button></div></div>';
+      let device = used[code] ? (used[code].deviceId || used[code].device || 'Phone locked') : '';
+      let usedAt = used[code] ? (used[code].usedAt || '') : '';
+      let exp = getExpiryInfo(valid[code].createdAt);
+      let statusClass = exp.expired ? 'statusExpired' : (isUsed ? 'statusUsed' : 'statusFree');
+      let statusText = exp.expired ? 'EXPIRED' : (isUsed ? 'USED - 1 PHONE LOCKED' : 'FREE');
+      html+='<div class="code-row"><b id="code-'+code+'">'+maskCode(code)+'</b> - <span class="ticketName">'+name+'</span><br><br><span class="'+statusClass+'">'+statusText+'</span><br><span class="expireText">'+exp.label+'</span>';
+      if(isUsed){ html+='<br><span class="deviceText">🔒 Locked to: '+device+'<br>Used: '+usedAt+'</span>'; }
+      html+='<div class="btnRow"><button class="showBtn" onclick="toggleCode(\''+code+'\',this)">SHOW</button><button class="copyBtn" onclick="copyCode(\''+code+'\')">COPY</button><button class="resetBtn" onclick="resetUsed(\''+code+'\')">RESET</button><button class="deleteBtn" onclick="deleteCode(\''+code+'\')">DELETE</button></div></div>';
     }
     document.getElementById('list').innerHTML=html;
   }catch(e){ document.getElementById('list').innerHTML='Error: '+e.message; }
@@ -124,8 +144,8 @@ async function addCode(){
   let code=document.getElementById('newCode').value.trim().toUpperCase();
   let ticket=parseInt(document.getElementById('newTicket').value);
   if(!code){ alert('Type code first!'); return; }
-  await set(ref(db,"validCodes/"+code),{ticket:ticket,createdAt:new Date().toISOString()});
-  alert('ADDED! Customer can use it now!');
+  await set(ref(db,"validCodes/"+code),{ticket:ticket,createdAt:new Date().toISOString(),expiresAfterMin:30});
+  alert('ADDED! Valid for 30 MIN only! One phone only!');
   document.getElementById('newCode').value='';
   loadCodes();
 }
@@ -137,13 +157,32 @@ async function deleteCode(code){
 }
 async function resetUsed(code){
   await remove(ref(db,"usedCodes/"+code));
-  alert('Code is FREE again!');
+  // also refresh createdAt so it gets fresh 30 min
+  const snap = await get(ref(db,"validCodes/"+code));
+  if(snap.exists()){
+    await set(ref(db,"validCodes/"+code),{...snap.val(), createdAt:new Date().toISOString()});
+  }
+  alert('Code is FREE again! Fresh 30 min!');
   loadCodes();
 }
 async function clearUsed(){
   if(!confirm('Clear ALL used? All become FREE again!')) return;
   await remove(ref(db,"usedCodes"));
   alert('All used cleared!');
+  loadCodes();
+}
+async function clearExpired(){
+  if(!confirm('Delete all codes older than 30 min?')) return;
+  const vSnap=await get(ref(db,"validCodes"));
+  const valid=vSnap.exists()?vSnap.val():{};
+  for(let code of Object.keys(valid)){
+    let exp=getExpiryInfo(valid[code].createdAt);
+    if(exp.expired){
+      await remove(ref(db,"validCodes/"+code));
+      await remove(ref(db,"usedCodes/"+code));
+    }
+  }
+  alert('Expired cleared!');
   loadCodes();
 }
 </script>
