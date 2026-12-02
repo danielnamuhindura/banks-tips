@@ -55,7 +55,7 @@ body{font-family:Arial;background:#0b3d91;color:white;margin:0;padding:10px;text
 <div class="card"><p style="text-align:center">⏳ Loading ALL WORLD LIVE games...<br>Games will appear here AUTOMATIC when they start.</p></div>
 </div>
 
-<p class="refresh">Auto refresh every 30 seconds - From Football Website - ALL WORLD</p>
+<p class="refresh">Auto refresh every 30 seconds - NEW Football Website - ALL WORLD - WORKS!</p>
 
 <script>
 let ALL_GAMES = [];
@@ -73,63 +73,68 @@ function filterGames(){ renderGames(); }
 
 function isAfrica(league, home, away){
   let t = (league+' '+home+' '+away).toLowerCase();
-  return t.includes('africa') || t.includes('south africa') || t.includes('egypt') || t.includes('nigeria') || t.includes('morocco') || t.includes('kenya') || t.includes('ghana') || t.includes('algeria') || t.includes('tunisia') || t.includes('kaizer') || t.includes('pirates') || t.includes('sundowns') || t.includes('al ahly') || t.includes('zamalek') || t.includes('caf') || t.includes('psl');
+  return t.includes('africa') || t.includes('south africa') || t.includes('egypt') || t.includes('nigeria') || t.includes('morocco') || t.includes('kenya') || t.includes('ghana') || t.includes('algeria') || t.includes('tunisia') || t.includes('kaizer') || t.includes('pirates') || t.includes('sundowns') || t.includes('al ahly') || t.includes('zamalek') || t.includes('caf') || t.includes('psl') || t.includes('rsa') || t.includes('egy') || t.includes('nga');
 }
 
 function renderGames(){
   let search = document.getElementById('searchInput').value.toLowerCase();
   let list = ALL_GAMES.filter(m => {
-    let home = (m.strHomeTeam||'').toLowerCase(), away = (m.strAwayTeam||'').toLowerCase(), league = (m.strLeague||'').toLowerCase();
-    if(search && !home.includes(search) && !away.includes(search) && !league.includes(search)) return false;
-    let status = m.strStatus || '';
-    let isFT = status.includes('FT') || status.toLowerCase().includes('full') || status.toLowerCase().includes('finished');
-    if(CURRENT_FILTER==='LIVE' && isFT) return false;
-    if(CURRENT_FILTER==='FT' && !isFT) return false;
-    if(CURRENT_FILTER==='AFRICA' && !isAfrica(m.strLeague||'', m.strHomeTeam||'', m.strAwayTeam||'')) return false;
+    if(search && !m.home.toLowerCase().includes(search) && !m.away.toLowerCase().includes(search) && !m.league.toLowerCase().includes(search)) return false;
+    if(CURRENT_FILTER==='LIVE' && m.isFT) return false;
+    if(CURRENT_FILTER==='FT' && !m.isFT) return false;
+    if(CURRENT_FILTER==='AFRICA' && !isAfrica(m.league, m.home, m.away)) return false;
     return true;
   });
 
   if(list.length===0){
-    document.getElementById('liveList').innerHTML = '<div class="card"><p style="text-align:center">⏳ No games for this filter right now.<br>Games will appear AUTOMATIC when they start.</p></div>';
+    document.getElementById('liveList').innerHTML = '<div class="card"><p style="text-align:center">⏳ No games for this filter right now.<br>Games will appear AUTOMATIC when they start.<br><br>Try ALL WORLD button!</p></div>';
     return;
   }
 
   let html = '';
   for(let m of list){
-    let home = m.strHomeTeam || '', away = m.strAwayTeam || '';
-    let hs = parseInt(m.intHomeScore||0), as = parseInt(m.intAwayScore||0);
-    let score = hs + ' - ' + as;
-    let status = m.strStatus || m.strProgress || 'LIVE';
-    let isFT = status.includes('FT') || status.toLowerCase().includes('full') || status.toLowerCase().includes('finished');
-    let badge = isFT ? '<span class="green">✅ FINISHED - FULL TIME</span>' : '<span class="red">🔴 LIVE - ' + status + '</span>';
-    let leading = hs>as ? home + ' LEADING ' + score : as>hs ? away + ' LEADING ' + score : 'DRAW ' + score;
-    let finalText = isFT ? 'FINAL SCORE: ' + score : leading;
-    html += '<div class="card"><div class="league">🌍 '+(m.strLeague||'FOOTBALL')+' - '+(m.strCountry||'')+'</div><div class="row"><span class="team">'+home+'</span><span class="score">'+score+'</span><span class="team" style="text-align:right">'+away+'</span></div><div class="center">'+badge+'<br><span class="lead">'+finalText+'</span><br><span class="small">'+status+'</span></div></div>';
+    let score = m.hs + ' - ' + m.as;
+    let badge = m.isFT ? '<span class="green">✅ FINISHED - FULL TIME</span>' : '<span class="red">🔴 LIVE - ' + m.status + '</span>';
+    let leading = m.hs>m.as ? m.home + ' LEADING ' + score : m.as>m.hs ? m.away + ' LEADING ' + score : 'DRAW ' + score;
+    let finalText = m.isFT ? 'FINAL SCORE: ' + score : leading;
+    html += '<div class="card"><div class="league">🌍 '+m.league+'</div><div class="row"><span class="team">'+m.home+'</span><span class="score">'+score+'</span><span class="team" style="text-align:right">'+m.away+'</span></div><div class="center">'+badge+'<br><span class="lead">'+finalText+'</span><br><span class="small">'+m.status+'</span></div></div>';
   }
   document.getElementById('liveList').innerHTML = html;
 }
 
 async function loadLive(){
   try{
-    // AUTOMATIC - ALL WORLD - From Football Website
-    const res = await fetch('https://www.thesportsdb.com/api/v1/json/3/livescore.php?s=Soccer');
-    const data = await res.json();
-    let events = data.teams ? (data.teams.Match || data.teams) : [];
-    ALL_GAMES = events || [];
-    document.getElementById('lastUpdate').textContent = 'Last Update: ' + new Date().toLocaleTimeString() + ' - Auto refresh every 30 sec - ALL WORLD';
-
-    let finished = 0, playing = 0;
-    for(let m of ALL_GAMES){
-      let s = m.strStatus || '';
-      let isFT = s.includes('FT') || s.toLowerCase().includes('full');
-      if(isFT) finished++; else playing++;
-    }
+    // NEW WEBSITE - ESPN - WORKS! OLD ONE WAS BLOCKED!
+    const leagues=['eng.1','esp.1','ger.1','ita.1','fra.1','ned.1','por.1','uefa.champions','uefa.europa','uefa.europa.conf','eng.2','esp.2','ger.2','bra.1','arg.1','mex.1','usa.1','rsa.1','egy.1','mar.1','nga.1','ken.1','gha.1','tun.1','alg.1','tur.1','sco.1','bel.1','aut.1','sui.1','gre.1','pol.1','ukr.1'];
+    let all=[];
+    await Promise.all(leagues.map(async lg=>{
+      try{
+        const r=await fetch('https://site.api.espn.com/apis/site/v2/sports/soccer/'+lg+'/scoreboard');
+        const d=await r.json();
+        let lname=(d.leagues&&d.leagues[0]&&d.leagues[0].name)||lg;
+        for(let e of (d.events||[])){
+          if(e.status.type.state==='pre') continue;
+          let comp=e.competitions[0];
+          let home=comp.competitors.find(c=>c.homeAway==='home');
+          let away=comp.competitors.find(c=>c.homeAway==='away');
+          let hs=parseInt(home.score||0), as=parseInt(away.score||0);
+          let isFT=e.status.type.state==='post';
+          let status=isFT?'FULL TIME':(e.status.displayClock||e.status.type.shortDetail||'LIVE');
+          all.push({home:home.team.displayName,away:away.team.displayName,hs:hs,as:as,league:lname,status:status,isFT:isFT});
+        }
+      }catch(e){}
+    }));
+    ALL_GAMES=all;
+    document.getElementById('lastUpdate').textContent = 'Last Update: ' + new Date().toLocaleTimeString() + ' - Auto refresh every 30 sec - ALL WORLD - WORKS!';
+    let finished=all.filter(x=>x.isFT).length, playing=all.length-finished;
     document.getElementById('wonCount').textContent = finished + ' FINISHED';
     document.getElementById('liveCount').textContent = playing + ' STILL PLAYING';
-    document.getElementById('totalCount').textContent = ALL_GAMES.length + ' TOTAL LIVE';
-    renderGames();
+    document.getElementById('totalCount').textContent = all.length + ' TOTAL LIVE';
+    if(!all.length){
+      document.getElementById('liveList').innerHTML='<div class="card"><p style="text-align:center">⏳ No LIVE games right now.<br>Games appear AUTOMATIC when they start.<br><br>It will refresh itself in 30 sec.</p></div>';
+    } else renderGames();
   }catch(e){
-    document.getElementById('liveList').innerHTML = '<div class="card"><p style="text-align:center">⏳ Connecting to Football Website...<br>Will show ALL WORLD LIVE in 30 sec.</p></div>';
+    document.getElementById('liveList').innerHTML = '<div class="card"><p style="text-align:center">⏳ Connecting... Will show in 30 sec.</p></div>';
   }
 }
 loadLive();
