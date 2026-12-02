@@ -13,6 +13,10 @@ body{font-family:Arial;background:#0b3d91;margin:0;padding:12px;text-align:cente
 .lost{background:#CC0000;color:white;padding:8px 16px;border-radius:20px;font-weight:bold;display:inline-block}
 .backBtn{display:block;background:#FFD700 !important;color:#0b3d91 !important;padding:16px;border-radius:12px;text-decoration:none;font-weight:bold;font-size:19px;margin-top:12px;border:3px solid #0b3d91}
 .histBtn{display:block;background:#111;color:#FFD700;padding:14px;border-radius:10px;text-decoration:none;font-weight:bold;margin-top:12px;border:3px solid #FFD700}
+.btn-live{display:block;background:#CC0000 !important;color:white !important;padding:16px;border-radius:12px;text-decoration:none;font-weight:bold;font-size:19px;margin-top:12px;border:3px solid #FFD700}
+.livePreview{background:white;color:#333;max-width:650px;margin:15px auto;padding:16px;border-radius:15px;text-align:left;border:3px solid #CC0000}
+.livePreview h2{margin:0 0 10px;color:#CC0000;text-align:center}
+.liveRow{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid #eee;font-size:15px}
 </style>
 </head>
 <body>
@@ -21,6 +25,13 @@ body{font-family:Arial;background:#0b3d91;margin:0;padding:12px;text-align:cente
 <p>All teams you played stay here FOREVER. Never deleted. Never removed.</p>
 <a href="index.html" class="backBtn">⬅️ BACK TO MAIN WEBSITE</a>
 <a href="teams.html" class="histBtn">⬅ BACK TO TEAMS</a>
+<a href="Livescore.html" class="btn-live">🔴 LIVE SCORES - ALL WORLD - CLICK HERE 🌍</a>
+</div>
+
+<div class="livePreview">
+<h2>🔴 LIVE NOW - ALL WORLD</h2>
+<div id="livePreviewList"><p style="text-align:center">⏳ Loading LIVE games...</p></div>
+<p style="text-align:center;font-size:13px"><a href="Livescore.html" style="color:#CC0000;font-weight:bold">SEE ALL LIVE GAMES →</a></p>
 </div>
 
 <!-- BOX 1 - BANKER - EMPTY - WILL FILL AUTOMATIC -->
@@ -44,6 +55,8 @@ body{font-family:Arial;background:#0b3d91;margin:0;padding:12px;text-align:cente
 <div id="content-TRADE"><p style="text-align:center;color:#888">⏳ No finished TRADE yet.<br>Finish TRADE in TEAMS, it will come here DIRECT.</p></div>
 </div>
 
+<a href="Livescore.html" class="btn-live" style="max-width:650px;margin:15px auto">🔴 LIVE SCORES - ALL WORLD 🌍</a>
+
 <script type="module">
 import { db } from "./lib/firebase.js";
 import { ref, get } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
@@ -61,6 +74,28 @@ async function load(){
   }catch(e){ console.log(e); }
 }
 load();
+async function loadPreview(){
+  try{
+    const res = await fetch('https://www.thesportsdb.com/api/v1/json/3/livescore.php?s=Soccer');
+    const data = await res.json();
+    const events = data.teams ? (data.teams.Match || data.teams) : [];
+    if(!events || !events.length){
+      document.getElementById('livePreviewList').innerHTML = '<p style="text-align:center">⏳ No live games right now.</p>';
+      return;
+    }
+    let html = '';
+    for(let m of events.slice(0,6)){
+      let home = m.strHomeTeam||'', away = m.strAwayTeam||'';
+      let score = (m.intHomeScore||'0') + ' - ' + (m.intAwayScore||'0');
+      let hs = parseInt(m.intHomeScore||0), as = parseInt(m.intAwayScore||0);
+      let lead = hs>as ? home+' LEADING' : as>hs ? away+' LEADING' : 'DRAW';
+      html += '<div class="liveRow"><span>'+home+' vs '+away+'</span><span><b>'+score+'</b> - '+lead+'</span></div>';
+    }
+    document.getElementById('livePreviewList').innerHTML = html;
+  }catch(e){}
+}
+loadPreview();
+setInterval(loadPreview, 30000);
 </script>
 </body>
 </html>
