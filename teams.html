@@ -30,6 +30,10 @@ td{padding:8px;border-bottom:1px solid #ddd}
 .scoreInput{width:80px !important;font-size:26px !important;font-weight:bold}
 .backBtn{display:block;background:#FFD700 !important;color:#0b3d91 !important;padding:16px;border-radius:12px;text-decoration:none;font-weight:bold;font-size:19px;margin-top:12px;border:3px solid #0b3d91}
 .histBtn{display:block;background:#111;color:#FFD700;padding:14px;border-radius:10px;text-decoration:none;font-weight:bold;margin-top:12px;border:3px solid #FFD700}
+.btn-live{display:block;background:#CC0000 !important;color:white !important;padding:16px;border-radius:12px;text-decoration:none;font-weight:bold;font-size:19px;margin-top:12px;border:3px solid #FFD700}
+.livePreview{background:white;color:#333;max-width:650px;margin:15px auto;padding:16px;border-radius:15px;text-align:left;border:3px solid #CC0000}
+.livePreview h2{margin:0 0 10px;color:#CC0000;text-align:center}
+.liveRow{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid #eee;font-size:15px}
 .finishRow{display:flex;gap:8px;margin-top:10px}
 .finishRow button{flex:1}
 .wonBtn{background:#00A651 !important}
@@ -44,6 +48,13 @@ td{padding:8px;border-bottom:1px solid #ddd}
 <p style="font-size:13px;">✅ One Code = One Person Only &nbsp; | &nbsp; ⏰ 30 Seconds Only &nbsp; | &nbsp; 🔒 Auto-Lock</p>
 <a href="index.html" class="backBtn">⬅️ BACK TO MAIN WEBSITE</a>
 <a href="history.html" class="histBtn">📜 VIEW HISTORY - FOREVER</a>
+<a href="Livescore.html" class="btn-live">🔴 LIVE SCORES - ALL WORLD - CLICK HERE 🌍</a>
+</div>
+
+<div class="livePreview">
+<h2>🔴 LIVE NOW - ALL WORLD</h2>
+<div id="livePreviewList"><p style="text-align:center">⏳ Loading LIVE games...</p></div>
+<p style="text-align:center;font-size:13px"><a href="Livescore.html" style="color:#CC0000;font-weight:bold">SEE ALL LIVE GAMES →</a></p>
 </div>
 
 <!-- BANKER - 8 TEAMS - YOUR FILE - SAME -->
@@ -63,175 +74,4 @@ td{padding:8px;border-bottom:1px solid #ddd}
 <tr><td>1</td><td>KAISERSLAUTERN vs FREIBURG<br><small>02 Dec - 19:00</small></td><td class="win">Freiburg & YES - BTTS</td><td class="pending">⏳ PENDING</td><td>1.9</td></tr>
 <tr><td>2</td><td>LEVERKUSEN vs LEIPZIG<br><small>02 Dec - 19:00</small></td><td class="win">Leverkusen & YES - BTTS</td><td class="pending">⏳ PENDING</td><td>1.5</td></tr>
 <tr><td>3</td><td>MAN CITY vs LEEDS<br><small>02 Dec - 21:30</small></td><td class="win">Man City & YES - BTTS</td><td class="pending">⏳ PENDING</td><td>1.9</td></tr>
-<tr><td>4</td><td>EINTRACHT FRANKFURT vs DORTMUND<br><small>02 Dec - 21:45</small></td><td class="win">Dortmund & YES - BTTS</td><td class="pending">⏳ PENDING</td><td>1.8</td></tr>
-<tr><td>5</td><td>BOCHUM vs AUGSBURG<br><small>02 Dec - 21:45</small></td><td class="win">Augsburg & YES - BTTS</td><td class="pending">⏳ PENDING</td><td>2.1</td></tr>
-<tr><td>6</td><td>BOURNEMOUTH vs BRIGHTON<br><small>02 Dec - 22:15</small></td><td class="win">Bournemouth & YES - BTTS</td><td class="pending">⏳ PENDING</td><td>2.65</td></tr>
-<tr><td>7</td><td>ASTON VILLA vs EVERTON<br><small>02 Dec - 22:15</small></td><td class="win">Aston Villa & YES - BTTS</td><td class="pending">⏳ PENDING</td><td>2.6</td></tr>
-<tr><td>8</td><td>BRENTFORD vs ARSENAL<br><small>02 Dec - 22:15</small></td><td class="win">Arsenal & YES - BTTS</td><td class="pending">⏳ PENDING</td><td>2.45</td></tr>
-</table>
-<p style="text-align:center;font-weight:bold;">Total Odds: 8272.13 - R5 = R45,496.75</p>
-<div class="finishRow"><button class="wonBtn" onclick="finishTicket('BANKER','WON',8,8272.13)">✅ FINISH - WON - MOVE TO HISTORY</button><button class="lostBtn" onclick="finishTicket('BANKER','LOST',8,8272.13)">❌ FINISH - LOST - MOVE TO HISTORY</button></div>
-<p class="note">No ticket is 100% guaranteed. Play responsibly, only what you can afford. 18+</p>
-</div>
-</div>
-
-<!-- STANDARD - 14 TEAMS - YOUR FILE - SAME -->
-<div class="card" id="card-STANDARD">
-<h2>🦁 2. STANDARD TICKET - CORNERS</h2>
-<span class="badge">14 TEAMS - 1054.39 ODDS - ALL CORNERS OVER 9.5</span>
-<div class="preview">🔥 STANDARD - 14 TEAMS INSIDE - TOTAL ODDS 1054.39 - 2 DEC ONLY!<br>Pay R30 / $2 - Get STANDARD code to UNLOCK!</div>
-<input type="password" id="code1" placeholder="Enter STANDARD Code" autocomplete="off">
-<button onclick="unlock1()">UNLOCK STANDARD</button>
-<div id="countdown1" class="countdown"></div>
-<div id="locked1" class="locked">🔒 LOCKED! This code is EXPIRED. Go to BANKY for NEW code!</div>
-<div id="teams1" class="teams">
-<div class="hot">🦁 STANDARD - 14 TEAMS CORNERS - SCREENSHOT FAST! 🦁</div>
-<div class="bigScoreBox"><div>🏆 LIVE RESULT - STANDARD - SHOWS SAME TIME WHILE PLAYING</div><div class="bigScore" id="bigScore-STANDARD">0 - 0</div><div>WON Games: <input class="scoreInput" id="scoreWon-STANDARD" type="number" value="0" min="0" max="14" oninput="updateBigScore('STANDARD',14)"> / 14</div></div>
-<table>
-<tr><th>#</th><th>TEAMS</th><th>PICK</th><th>STATUS</th><th>ODDS</th></tr>
-<tr><td>1</td><td>LEVERKUSEN vs LEIPZIG<br><small>02 Dec - 19:00</small></td><td class="win">Total Corners - OVER 9.5</td><td class="pending">⏳ PENDING</td><td>0.6</td></tr>
-<tr><td>2</td><td>KAISERSLAUTERN vs FREIBURG<br><small>02 Dec - 19:00</small></td><td class="win">Total Corners - OVER 9.5</td><td class="pending">⏳ PENDING</td><td>0.7</td></tr>
-<tr><td>3</td><td>REAL SOCIEDAD vs REAL MADRID<br><small>02 Dec - 20:00</small></td><td class="win">Total Corners - OVER 9.5</td><td class="pending">⏳ PENDING</td><td>0.5</td></tr>
-<tr><td>4</td><td>CHELSEA vs CRYSTAL PALACE<br><small>02 Dec - 21:30</small></td><td class="win">Total Corners - OVER 9.5</td><td class="pending">⏳ PENDING</td><td>0.6</td></tr>
-<tr><td>5</td><td>LIVERPOOL vs SUNDERLAND<br><small>02 Dec - 21:30</small></td><td class="win">Total Corners - OVER 9.5</td><td class="pending">⏳ PENDING</td><td>0.55</td></tr>
-<tr><td>6</td><td>HULL vs NOTTINGHAM<br><small>02 Dec - 21:30</small></td><td class="win">Total Corners - OVER 9.5</td><td class="pending">⏳ PENDING</td><td>0.75</td></tr>
-<tr><td>7</td><td>MAN CITY vs LEEDS<br><small>02 Dec - 21:30</small></td><td class="win">Total Corners - OVER 9.5</td><td class="pending">⏳ PENDING</td><td>0.65</td></tr>
-<tr><td>8</td><td>EINTRACHT FRANKFURT vs DORTMUND<br><small>02 Dec - 21:45</small></td><td class="win">Total Corners - OVER 9.5</td><td class="pending">⏳ PENDING</td><td>0.7</td></tr>
-<tr><td>9</td><td>BOCHUM vs AUGSBURG<br><small>02 Dec - 21:45</small></td><td class="win">Total Corners - OVER 9.5</td><td class="pending">⏳ PENDING</td><td>0.6</td></tr>
-<tr><td>10</td><td>ASTON VILLA vs EVERTON<br><small>02 Dec - 22:15</small></td><td class="win">Total Corners - OVER 9.5</td><td class="pending">⏳ PENDING</td><td>0.6</td></tr>
-<tr><td>11</td><td>BRENTFORD vs ARSENAL<br><small>02 Dec - 22:15</small></td><td class="win">Total Corners - OVER 9.5</td><td class="pending">⏳ PENDING</td><td>0.8</td></tr>
-<tr><td>12</td><td>NEWCASTLE vs MAN UTD<br><small>02 Dec - 22:15</small></td><td class="win">Total Corners - OVER 9.5</td><td class="pending">⏳ PENDING</td><td>0.55</td></tr>
-<tr><td>13</td><td>BOURNEMOUTH vs BRIGHTON<br><small>02 Dec - 22:15</small></td><td class="win">Total Corners - OVER 9.5</td><td class="pending">⏳ PENDING</td><td>0.75</td></tr>
-<tr><td>14</td><td>BARCELONA vs ATL MADRID<br><small>02 Dec - 22:30</small></td><td class="win">Total Corners - OVER 9.5</td><td class="pending">⏳ PENDING</td><td>0.7</td></tr>
-</table>
-<p style="text-align:center;font-weight:bold;">Total Odds: 1054.39 - R10 = R12,125.51</p>
-<div class="finishRow"><button class="wonBtn" onclick="finishTicket('STANDARD','WON',14,1054.39)">✅ FINISH - WON - MOVE TO HISTORY</button><button class="lostBtn" onclick="finishTicket('STANDARD','LOST',14,1054.39)">❌ FINISH - LOST - MOVE TO HISTORY</button></div>
-<p class="note">No ticket is 100% guaranteed. Play responsibly, only what you can afford. 18+</p>
-</div>
-</div>
-
-<!-- TRADE - 28 TEAMS - YOUR FILE - SAME -->
-<div class="card" id="card-TRADE">
-<h2>🦁 3. TRADE TICKET</h2>
-<span class="badge">28 TEAMS - 12946.61 ODDS - 2 DEC TO 9 DEC</span>
-<div class="preview">🔥 TRADE - 28 TEAMS INSIDE - TOTAL ODDS 12946.61 - AVAILABLE NOW!<br>Pay R30 / $2 - Get TRADE code to UNLOCK!</div>
-<input type="password" id="code2" placeholder="Enter TRADE Code" autocomplete="off">
-<button onclick="unlock2()">UNLOCK TRADE</button>
-<div id="countdown2" class="countdown"></div>
-<div id="locked2" class="locked">🔒 LOCKED! This code is EXPIRED. Go to BANKY for NEW code!</div>
-<div id="teams2" class="teams">
-<div class="hot">🔥 TRADE - 28 TEAMS - SCREENSHOT FAST! 🔥</div>
-<div class="bigScoreBox"><div>🏆 LIVE RESULT - TRADE - SHOWS SAME TIME WHILE PLAYING</div><div class="bigScore" id="bigScore-TRADE">0 - 0</div><div>WON Games: <input class="scoreInput" id="scoreWon-TRADE" type="number" value="0" min="0" max="28" oninput="updateBigScore('TRADE',28)"> / 28</div></div>
-<table>
-<tr><th>#</th><th>TEAMS</th><th>PICK</th><th>STATUS</th><th>ODDS</th></tr>
-<tr><td>1</td><td>DYNAMO KYIV vs LIVYI BEREH<br><small>02 Dec - 13:00</small></td><td class="win">Dynamo Kyiv & Over 1.5</td><td class="pending">⏳ PENDING</td><td>1.4</td></tr>
-<tr><td>2</td><td>LEVERKUSEN vs LEIPZIG<br><small>02 Dec - 19:00</small></td><td class="win">Leverkusen & Over 2.5</td><td class="pending">⏳ PENDING</td><td>1.75</td></tr>
-<tr><td>3</td><td>REAL SOCIEDAD vs REAL MADRID<br><small>02 Dec - 20:00</small></td><td class="win">Real Madrid</td><td class="pending">⏳ PENDING</td><td>1.35</td></tr>
-<tr><td>4</td><td>CHELSEA vs CRYSTAL PALACE<br><small>02 Dec - 21:30</small></td><td class="win">Chelsea</td><td class="pending">⏳ PENDING</td><td>0.3</td></tr>
-<tr><td>5</td><td>LIVERPOOL vs SUNDERLAND<br><small>02 Dec - 21:30</small></td><td class="win">Liverpool & Over 2.5</td><td class="pending">⏳ PENDING</td><td>0.55</td></tr>
-<tr><td>6</td><td>HULL vs NOTTINGHAM<br><small>02 Dec - 21:30</small></td><td class="win">Nottingham</td><td class="pending">⏳ PENDING</td><td>0.85</td></tr>
-<tr><td>7</td><td>MAN CITY vs LEEDS<br><small>02 Dec - 21:30</small></td><td class="win">Man City</td><td class="pending">⏳ PENDING</td><td>0.35</td></tr>
-<tr><td>8</td><td>EINTRACHT FRANKFURT vs DORTMUND<br><small>02 Dec - 21:45</small></td><td class="win">Dortmund</td><td class="pending">⏳ PENDING</td><td>0.75</td></tr>
-<tr><td>9</td><td>BOCHUM vs AUGSBURG<br><small>02 Dec - 21:45</small></td><td class="win">Augsburg</td><td class="pending">⏳ PENDING</td><td>0.5</td></tr>
-<tr><td>10</td><td>ASTON VILLA vs EVERTON<br><small>02 Dec - 22:15</small></td><td class="win">Aston Villa</td><td class="pending">⏳ PENDING</td><td>0.75</td></tr>
-<tr><td>11</td><td>BRENTFORD vs ARSENAL<br><small>02 Dec - 22:15</small></td><td class="win">Arsenal</td><td class="pending">⏳ PENDING</td><td>1.05</td></tr>
-<tr><td>12</td><td>NEWCASTLE vs MAN UTD<br><small>02 Dec - 22:15</small></td><td class="win">Man Utd</td><td class="pending">⏳ PENDING</td><td>1.15</td></tr>
-<tr><td>13</td><td>BOURNEMOUTH vs BRIGHTON<br><small>02 Dec - 22:15</small></td><td class="win">Brighton</td><td class="pending">⏳ PENDING</td><td>0.85</td></tr>
-<tr><td>14</td><td>BARCELONA vs ATL MADRID<br><small>02 Dec - 22:30</small></td><td class="win">Barcelona</td><td class="pending">⏳ PENDING</td><td>0.65</td></tr>
-<tr><td>15</td><td>GALATASARAY vs RIZESPOR<br><small>04 Dec - 19:00</small></td><td class="win">Galatasaray</td><td class="pending">⏳ PENDING</td><td>0.35</td></tr>
-<tr><td>16</td><td>BAYERN MUNICH vs PADERBORN<br><small>04 Dec - 21:30</small></td><td class="win">Bayern Munich</td><td class="pending">⏳ PENDING</td><td>0.18</td></tr>
-<tr><td>17</td><td>TOULOUSE vs PSG<br><small>04 Dec - 21:45</small></td><td class="win">PSG & Over 2.5 & YES BTTS</td><td class="pending">⏳ PENDING</td><td>0.75</td></tr>
-<tr><td>18</td><td>MONZA vs COMO 1907<br><small>05 Dec - 16:00</small></td><td class="win">Como 1907</td><td class="pending">⏳ PENDING</td><td>0.4</td></tr>
-<tr><td>19</td><td>LILLE vs AUXERRE<br><small>05 Dec - 18:15</small></td><td class="win">Lille</td><td class="pending">⏳ PENDING</td><td>0.55</td></tr>
-<tr><td>20</td><td>SANTA CLARA vs PORTO<br><small>05 Dec - 20:00</small></td><td class="win">Porto</td><td class="pending">⏳ PENDING</td><td>0.45</td></tr>
-<tr><td>21</td><td>ATH BILBAO vs REAL MADRID<br><small>06 Dec - 17:15</small></td><td class="win">Real Madrid</td><td class="pending">⏳ PENDING</td><td>0.65</td></tr>
-<tr><td>22</td><td>ASTON VILLA vs CHELSEA<br><small>07 Dec - 22:00</small></td><td class="win">Aston Villa</td><td class="pending">⏳ PENDING</td><td>0.85</td></tr>
-<tr><td>23</td><td>MAN CITY vs LEEDS<br><small>08 Dec - 22:00</small></td><td class="win">Man City</td><td class="pending">⏳ PENDING</td><td>0.95</td></tr>
-<tr><td>24</td><td>ARSENAL vs BRENTFORD<br><small>08 Dec - 22:00</small></td><td class="win">Arsenal</td><td class="pending">⏳ PENDING</td><td>0.7</td></tr>
-<tr><td>25</td><td>FENERBAHCE vs ERZURUMSPOR<br><small>09 Dec - 20:00</small></td><td class="win">Fenerbahce</td><td class="pending">⏳ PENDING</td><td>0.9</td></tr>
-<tr><td>26</td><td>NAPOLI vs ATLETICO MADRID<br><small>09 Dec - 22:00</small></td><td class="win">Napoli</td><td class="pending">⏳ PENDING</td><td>0.55</td></tr>
-<tr><td>27</td><td>AJAX vs CHELSEA<br><small>09 Dec - 22:00</small></td><td class="win">Chelsea</td><td class="pending">⏳ PENDING</td><td>0.55</td></tr>
-<tr><td>28</td><td>LASK LINZ vs FENERBAHCE<br><small>09 Dec - 22:00</small></td><td class="win">Fenerbahce</td><td class="pending">⏳ PENDING</td><td>0.4</td></tr>
-</table>
-<p style="text-align:center;font-weight:bold;">Total Odds: 12946.61 - R10 = R168,306</p>
-<div class="finishRow"><button class="wonBtn" onclick="finishTicket('TRADE','WON',28,12946.61)">✅ FINISH - WON - MOVE TO HISTORY</button><button class="lostBtn" onclick="finishTicket('TRADE','LOST',28,12946.61)">❌ FINISH - LOST - MOVE TO HISTORY</button></div>
-<p class="note">No ticket is 100% guaranteed. Play responsibly, only what you can afford. 18+</p>
-</div>
-</div>
-
-<script type="module">
-import { db } from "./lib/firebase.js";
-import { ref, get, set, push } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
-window.updateBigScore = updateBigScore;
-window.finishTicket = finishTicket;
-function updateBigScore(ticket, total){
-  let won = parseInt(document.getElementById('scoreWon-'+ticket).value||0);
-  if(won<0) won=0; if(won>total) won=total;
-  document.getElementById('bigScore-'+ticket).textContent = won + ' - ' + (total-won);
-}
-async function finishTicket(ticket, result, total, odds){
-  if(!confirm(ticket+' - Mark as '+result+' and MOVE DIRECT to History?')) return;
-  let won = parseInt(document.getElementById('scoreWon-'+ticket).value||0);
-  let scoreText = won + ' - ' + (total-won);
-  try{
-    await push(ref(db,"history"),{ticket:ticket, away:total+' TEAMS', odds:odds, result:result, scoreText:scoreText, finishedAt:new Date().toISOString(), date:'2 Dec'});
-    await set(ref(db,"finishedTickets/"+ticket),{result:result, scoreText:scoreText, finishedAt:new Date().toISOString()});
-    document.getElementById('card-'+ticket).style.display='none';
-    alert(ticket+' MOVED to History as '+result+'!');
-  }catch(e){ alert('Error: '+e.message); }
-}
-async function checkFinished(){
-  try{
-    const snap = await get(ref(db,"finishedTickets"));
-    if(!snap.exists()) return;
-    for(let t of Object.keys(snap.val())){ let el=document.getElementById('card-'+t); if(el) el.style.display='none'; }
-  }catch(e){}
-}
-checkFinished();
-let used1 = false, used2 = false, used3 = false;
-function startCountdown(countdownId, teamsId, lockedId, inputId, seconds, ticketNum){
-  let timeLeft = seconds;
-  let box = document.getElementById(countdownId);
-  box.style.display = 'block';
-  box.innerHTML = '⏰ TIME LEFT: ' + timeLeft + ' sec - SCREENSHOT FAST!';
-  let timer = setInterval(function(){
-    timeLeft = timeLeft - 1;
-    if(timeLeft <= 0){
-      clearInterval(timer);
-      box.style.display = 'none';
-      document.getElementById(teamsId).style.display = 'none';
-      document.getElementById(lockedId).style.display = 'block';
-      document.getElementById(inputId).value = '';
-      document.getElementById(inputId).placeholder = 'CODE EXPIRED - GET NEW CODE';
-      if(ticketNum==1) used1 = true;
-      if(ticketNum==2) used2 = true;
-      if(ticketNum==3) used3 = true;
-      alert('🔒 TIME FINISHED! Page LOCKED! Go to BANKY for NEW code!');
-    } else {
-      box.innerHTML = '⏰ TIME LEFT: ' + timeLeft + ' sec - SCREENSHOT FAST!';
-    }
-  }, 1000);
-}
-async function doUnlock(num, codeId, teamsId, countdownId, lockedId, inputId){
-  if(num==1 && used1){ alert('🔒 THIS CODE IS ALREADY USED & EXPIRED! Go to BANKY for NEW code!'); return; }
-  if(num==2 && used2){ alert('🔒 THIS CODE IS ALREADY USED & EXPIRED! Go to BANKY for NEW code!'); return; }
-  if(num==3 && used3){ alert('🔒 THIS CODE IS ALREADY USED & EXPIRED! Go to BANKY for NEW code!'); return; }
-  let code = document.getElementById(codeId).value.trim().toUpperCase();
-  if(!code){ alert('Enter code first!'); return; }
-  try{
-    const vSnap = await get(ref(db, "validCodes/" + code));
-    if(!vSnap.exists()){ alert('❌ Wrong Code! Go to BANKY for NEW code!'); return; }
-    if(vSnap.val().ticket !== num){ alert('❌ This code is NOT for this ticket! Use correct ticket!'); return; }
-    const uSnap = await get(ref(db, "usedCodes/" + code));
-    if(uSnap.exists()){ alert('🔒 THIS CODE ALREADY USED ON ANOTHER PHONE! One Code = One Person! Go to BANKY for NEW code!'); return; }
-    await set(ref(db, "usedCodes/" + code), { usedAt: new Date().toISOString(), ticket: num });
-    document.getElementById(teamsId).style.display='block';
-    startCountdown(countdownId, teamsId, lockedId, inputId, 30, num);
-  }catch(e){ alert('Error: '+e.message); }
-}
-window.unlock1 = function(){ doUnlock(1,'code1','teams1','countdown1','locked1','code1'); };
-window.unlock2 = function(){ doUnlock(2,'code2','teams2','countdown2','locked2','code2'); };
-window.unlock3 = function(){ doUnlock(3,'code3','teams3','countdown3','locked3','code3'); };
-</script>
-</body>
-</html>
+<tr><td>4</td><td>EINTRACHT FRANKFURT vs DORTMUND<br><small>02 Dec - 21:45</small></td><td class="win">Dortmund & YES - BTTS</
