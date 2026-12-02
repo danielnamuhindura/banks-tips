@@ -46,12 +46,12 @@ footer{text-align:center;color:white;background:#0b3d91;padding:20px;font-size:1
 <p style="text-align:center"><b>Choose your ticket. Pay. Get your CODE.</b><br>All tickets start at R30 in SA / $2 in World.</p>
 <a class="btn btn-teams" href="teams.html">🔥 VIEW TEAMS - ENTER CODE HERE 🔥</a>
 <p style="text-align:center;font-size:14px;">Already paid? Tap above, enter your CODE, see teams in 30 seconds!</p>
-<a class="btn btn-live" href="Livescore.html">🔴 LIVE SCORES - ALL WORLD - CLICK HERE 🌍</a>
+<a class="btn btn-live" href="livescore.html">🔴 LIVE SCORES - ALL WORLD - CLICK HERE 🌍</a>
 <p style="text-align:center;font-size:14px;">Africa, Europe, Asia, America - ALL matches LIVE!</p>
 <div class="livePreview">
 <h2>🔴 LIVE NOW - ALL WORLD</h2>
 <div id="livePreviewList"><p style="text-align:center">⏳ Loading LIVE games...</p></div>
-<p style="text-align:center;font-size:13px"><a href="Livescore.html" style="color:#CC0000;font-weight:bold">SEE ALL LIVE GAMES →</a></p>
+<p style="text-align:center;font-size:13px"><a href="livescore.html" style="color:#CC0000;font-weight:bold">SEE ALL LIVE GAMES →</a></p>
 </div>
 <div class="lastScore" id="lastScoreBox" style="display:none">
 <h2>🏆 LAST RESULT</h2>
@@ -80,7 +80,7 @@ footer{text-align:center;color:white;background:#0b3d91;padding:20px;font-size:1
 <a class="btn btn-gold" href="https://wa.me/27836846150?text=Hello Banks Tips, I want BANK TICKET R30 / $2">GET BANK TICKET ⭐</a>
 </div>
 <a class="btn btn-teams" href="teams.html">🔥 I HAVE A CODE - VIEW TEAMS 🔥</a>
-<a class="btn btn-live" href="Livescore.html" style="margin-top:10px">🔴 LIVE SCORES - ALL WORLD 🌍</a>
+<a class="btn btn-live" href="livescore.html" style="margin-top:10px">🔴 LIVE SCORES - ALL WORLD 🌍</a>
 <a class="btn btn-history" href="history.html" style="margin-top:10px">📜 VIEW HISTORY</a>
 <div class="pay">
 <h2>HOW TO PAY</h2>
@@ -119,23 +119,35 @@ async function loadLast(){
 loadLast();
 async function loadPreview(){
   try{
-    const res = await fetch('https://www.thesportsdb.com/api/v1/json/3/livescore.php?s=Soccer');
-    const data = await res.json();
-    const events = data.teams ? (data.teams.Match || data.teams) : [];
-    if(!events || !events.length){
-      document.getElementById('livePreviewList').innerHTML = '<p style="text-align:center">⏳ No live games right now.</p>';
+    const leagues=['eng.1','esp.1','ger.1','ita.1','fra.1','uefa.champions','rsa.1','egy.1'];
+    let all=[];
+    await Promise.all(leagues.map(async lg=>{
+      try{
+        const r=await fetch('https://site.api.espn.com/apis/site/v2/sports/soccer/'+lg+'/scoreboard');
+        const d=await r.json();
+        for(let e of (d.events||[])){
+          if(e.status.type.state==='pre') continue;
+          let comp=e.competitions[0];
+          let home=comp.competitors.find(c=>c.homeAway==='home');
+          let away=comp.competitors.find(c=>c.homeAway==='away');
+          let hs=parseInt(home.score||0), as=parseInt(away.score||0);
+          let lead=hs>as?home.team.displayName+' LEADING':as>hs?away.team.displayName+' LEADING':'DRAW';
+          all.push({home:home.team.displayName,away:away.team.displayName,score:hs+' - '+as,lead:lead});
+        }
+      }catch(e){}
+    }));
+    if(!all.length){
+      document.getElementById('livePreviewList').innerHTML = '<p style="text-align:center">⏳ No live games right now. Games appear AUTOMATIC when they start.</p>';
       return;
     }
     let html = '';
-    for(let m of events.slice(0,6)){
-      let home = m.strHomeTeam||'', away = m.strAwayTeam||'';
-      let score = (m.intHomeScore||'0') + ' - ' + (m.intAwayScore||'0');
-      let hs = parseInt(m.intHomeScore||0), as = parseInt(m.intAwayScore||0);
-      let lead = hs>as ? home+' LEADING' : as>hs ? away+' LEADING' : 'DRAW';
-      html += '<div class="liveRow"><span>'+home+' vs '+away+'</span><span><b>'+score+'</b> - '+lead+'</span></div>';
+    for(let m of all.slice(0,6)){
+      html += '<div class="liveRow"><span>'+m.home+' vs '+m.away+'</span><span><b>'+m.score+'</b> - '+m.lead+'</span></div>';
     }
     document.getElementById('livePreviewList').innerHTML = html;
-  }catch(e){}
+  }catch(e){
+    document.getElementById('livePreviewList').innerHTML = '<p style="text-align:center">⏳ No live games right now.</p>';
+  }
 }
 loadPreview();
 setInterval(loadPreview, 30000);
