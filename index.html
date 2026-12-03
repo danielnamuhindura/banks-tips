@@ -19,17 +19,9 @@ header p{margin:8px 0 0;font-size:16px}
 .btn-gold{background:#d4af37;color:#111}
 .btn-green{background:#25D366;color:white}
 .btn-teams{background:#00A651;color:white;font-size:22px;padding:18px;border:3px solid #FFD700}
-.btn-history{background:#111;color:#FFD700;font-size:20px;padding:16px;border:3px solid #FFD700}
-.btn-live{background:#CC0000;color:white;font-size:22px;padding:18px;border:3px solid #FFD700}
 .pay{background:#0b3d91;color:white;border-radius:14px;padding:20px;margin:15px 0}
 .pay h2{color:#d4af37;margin-top:0}
 footer{text-align:center;color:white;background:#0b3d91;padding:20px;font-size:14px}
-.lastScore{background:#111;color:white;border-radius:14px;padding:18px;margin:15px 0;text-align:center;border:3px solid #FFD700}
-.lastScore h2{color:#FFD700;margin:0 0 10px}
-.bigScore{font-size:38px;font-weight:bold;letter-spacing:1px}
-.bigScore span{color:#FFD700}
-.wonTag{background:#00A651;color:white;padding:6px 14px;border-radius:20px;font-weight:bold;font-size:16px;display:inline-block;margin-top:10px}
-.lostTag{background:#CC0000;color:white;padding:6px 14px;border-radius:20px;font-weight:bold;font-size:16px;display:inline-block;margin-top:10px}
 </style>
 </head>
 <body>
@@ -43,16 +35,6 @@ footer{text-align:center;color:white;background:#0b3d91;padding:20px;font-size:1
 <p style="text-align:center"><b>Choose your ticket. Pay. Get your CODE.</b><br>All tickets start at R30 in SA / $2 in World.</p>
 <a class="btn btn-teams" href="teams.html">🔥 VIEW TEAMS - ENTER CODE HERE 🔥</a>
 <p style="text-align:center;font-size:14px;">Already paid? Tap above, enter your CODE, see teams in 30 seconds!</p>
-<a class="btn btn-live" href="livescore.html">🔴 LIVE SCORES - YOUR TICKETS ONLY - CLICK TO OPEN 🔴</a>
-<p style="text-align:center;font-size:14px;">Tap to OPEN - Shows YOUR teams LIVE - Real Madrid 4-0, Man City 1-0, etc - AUTOMATIC!</p>
-<div class="lastScore" id="lastScoreBox" style="display:none">
-<h2>🏆 LAST RESULT</h2>
-<div class="bigScore" id="lastScoreText">- - -</div>
-<div id="lastScoreTag"></div>
-<p style="font-size:13px;color:#ccc" id="lastScoreDate"></p>
-</div>
-<a class="btn btn-history" href="history.html">📜 VIEW HISTORY - ALL WON / LOST</a>
-<p style="text-align:center;font-size:14px;">See all past results. If team finishes, it moves here automatically.</p>
 <div class="card">
 <h2>1. STANDARD TICKET</h2>
 <p>For everyone. Take a chance. Daily tips.</p>
@@ -72,8 +54,6 @@ footer{text-align:center;color:white;background:#0b3d91;padding:20px;font-size:1
 <a class="btn btn-gold" href="https://wa.me/27836846150?text=Hello Banks Tips, I want BANK TICKET R30 / $2">GET BANK TICKET ⭐</a>
 </div>
 <a class="btn btn-teams" href="teams.html">🔥 I HAVE A CODE - VIEW TEAMS 🔥</a>
-<a class="btn btn-live" href="livescore.html" style="margin-top:10px">🔴 LIVE SCORES - CLICK TO OPEN 🔴</a>
-<a class="btn btn-history" href="history.html" style="margin-top:10px">📜 VIEW HISTORY</a>
 <div class="pay">
 <h2>HOW TO PAY</h2>
 <p><b>🇿🇦 South Africa:</b><br>Mama Money / Voucher<br>Send proof to WhatsApp SA</p>
@@ -90,25 +70,5 @@ footer{text-align:center;color:white;background:#0b3d91;padding:20px;font-size:1
 <p style="text-align:center">Banks Tips • SA | DRC | World<br>Play responsibly. 18+</p>
 </div>
 <footer>© 2026 Banks Tips - All Rights Reserved</footer>
-<script type="module">
-import { db } from "./lib/firebase.js";
-import { ref, get } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
-async function loadLast(){
-  try{
-    const snap = await get(ref(db,"history"));
-    if(!snap.exists()) return;
-    const all = Object.values(snap.val()).sort((a,b)=> new Date(b.finishedAt||0)-new Date(a.finishedAt||0));
-    if(!all.length) return;
-    const last = all[0];
-    document.getElementById('lastScoreBox').style.display='block';
-    document.getElementById('lastScoreText').innerHTML = (last.home||'') + ' <span>'+(last.homeScore??'-')+' - '+(last.awayScore??'-')+'</span> ' + (last.away||'');
-    const tag = document.getElementById('lastScoreTag');
-    if(last.result==='WON'){ tag.innerHTML='<span class="wonTag">✅ WON</span>'; }
-    else { tag.innerHTML='<span class="lostTag">❌ LOST</span>'; }
-    document.getElementById('lastScoreDate').textContent = last.finishedAt ? new Date(last.finishedAt).toLocaleString() : '';
-  }catch(e){}
-}
-loadLast();
-</script>
 </body>
 </html>
