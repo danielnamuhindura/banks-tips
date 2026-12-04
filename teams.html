@@ -33,7 +33,7 @@ document.getElementById('teams1').style.display='block';startCountdown('countdow
 async function doUnlock(num,cid,tid,cid2,lid,iid,btn){if(num==2&&u2||num==3&&u3){alert('🔒 ONE TRY ALREADY USED!');return;}let code=document.getElementById(cid).value.trim().toUpperCase();if(!code){alert('Enter code first!');return;}try{let v=await get(ref(db,"validCodes/"+code));if(!v.exists()){alert('❌ Wrong Code! ONE TRY USED - LOCKED!');lockOne(num,iid,lid,btn);return;}if(v.val().ticket!==num){alert('❌ Wrong Ticket! ONE TRY USED - LOCKED!');lockOne(num,iid,lid,btn);return;}let u=await get(ref(db,"usedCodes/"+code));if(u.exists()){alert('🔒 CODE ALREADY USED!');lockOne(num,iid,lid,btn);return;}await set(ref(db,"usedCodes/"+code),{usedAt:new Date().toISOString(),ticket:num});document.getElementById(tid).style.display='block';startCountdown(cid2,tid,30,num,btn,lid,iid,false);}catch(e){alert('Error: '+e.message);}}
 window.unlock1=function(){doUnlockPremium();};
 window.unlock2=function(){doUnlock(2,'code2','teams2','countdown2','locked2','code2','btn2');};
-window.unlock3=function(){doUnlock(3,'code3','teams3','countdown3','locked3','code3','btn3');};
+window.unlock3=function(){doUnlock(3,'code3','teams3','countdown3','locked3','code3','btn3',false);};
 </script>
 </body>
 </html>
