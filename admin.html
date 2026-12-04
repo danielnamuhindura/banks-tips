@@ -18,9 +18,11 @@ button{width:100%;padding:14px;margin:6px 0;border:none;border-radius:10px;font-
 .clearBtn{background:#CC0000}
 .code-row{background:#F2F2F2;padding:14px;border-radius:10px;margin:8px 0;border:2px solid black}
 .code-row b{font-size:20px;color:black}
+.code-row.premium{border:3px solid #FFD700;background:#fff8e1}
 .statusFree{color:black;font-weight:bold;font-size:16px;background:#fff;border:2px solid black;padding:2px 8px;border-radius:6px}
 .statusUsed{color:white;font-weight:bold;font-size:16px;background:#CC0000;padding:3px 9px;border-radius:6px}
 .statusExpired{color:white;font-weight:bold;font-size:16px;background:#666;padding:3px 9px;border-radius:6px}
+.statusPremium{color:#111;font-weight:bold;font-size:16px;background:#FFD700;padding:3px 9px;border-radius:6px}
 .ticketName{font-size:16px;font-weight:bold;color:black}
 .btnRow{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap}
 .btnRow button{padding:10px 5px;font-size:15px;margin:0;flex:1}
@@ -35,7 +37,7 @@ button{width:100%;padding:14px;margin:6px 0;border:none;border-radius:10px;font-
 </head>
 <body>
 <h1>🦁 BANKY ADMIN - PRIVATE!</h1>
-<p>Only YOU! - Code expires 30 Min AFTER customer UNLOCKS, NOT when you create it!</p>
+<p>PREMIUMS = Expires 2 WEEKS AFTER customer UNLOCKS! BANKER & TRADER = 30 Min AFTER unlock!</p>
 
 <div id="loginBox" class="box">
 <h2>🔒 ENTER PASSWORD</h2>
@@ -49,12 +51,12 @@ button{width:100%;padding:14px;margin:6px 0;border:none;border-radius:10px;font-
 <h2>➕ ADD NEW CODE</h2>
 <input id="newCode" placeholder="TYPE NEW CODE" style="text-transform:uppercase">
 <select id="newTicket">
-<option value="1">STANDARD</option>
-<option value="3">BANKER</option>
-<option value="2">TRADE</option>
+<option value="1">👑 PREMIUMS - 2 WEEKS</option>
+<option value="3">BANKER - 30 MIN</option>
+<option value="2">TRADER - 30 MIN</option>
 </select>
 <button class="addBtn" onclick="addCode()">ADD CODE - NEVER EXPIRES UNTIL CUSTOMER USES IT</button>
-<p class="small">NEW RULE: Code NEVER expires in ADMIN. It expires 30 min AFTER customer unlocks it. One code = One phone only.</p>
+<p class="small">PREMIUMS: Code NEVER expires in ADMIN. It expires 14 DAYS AFTER customer FIRST unlocks it.<br>BANKER & TRADER: Expire 30 MIN AFTER customer unlocks. One code = One phone only.</p>
 
 <h2>📋 ALL CODES</h2>
 <button class="refreshBtn" onclick="loadCodes()">REFRESH LIST</button>
@@ -62,7 +64,7 @@ button{width:100%;padding:14px;margin:6px 0;border:none;border-radius:10px;font-
 
 <h2>🧹 CLEAN UP</h2>
 <button class="clearBtn" onclick="clearUsed()">CLEAR ALL USED - MAKE THEM FREE AGAIN</button>
-<button class="clearBtn" style="background:#666;margin-top:6px" onclick="clearExpired()">CLEAR ALL EXPIRED (USED 30 MIN+ AGO)</button>
+<button class="clearBtn" style="background:#666;margin-top:6px" onclick="clearExpired()">CLEAR ALL EXPIRED</button>
 </div>
 
 <script type="module">
@@ -103,8 +105,17 @@ function toggleCode(code,btn){
   else{ el.textContent=maskCode(code); btn.textContent='SHOW'; }
 }
 async function copyCode(code){ try{ await navigator.clipboard.writeText(code); alert('Copied!'); }catch(e){ alert('Code: '+code); } }
-// FIXED: Expiry counts ONLY from usedAt (when customer unlocks), NOT from createdAt
-function getExpiryInfo(usedAt){
+// PREMIUMS = 14 DAYS from first unlock, BANKER/TRADER = 30 MIN from unlock
+function getExpiryInfo(usedAt, ticket, premiumFirst){
+  if(ticket==1){
+    if(!premiumFirst) return {label:'👑 PREMIUMS FREE FOREVER - Not used yet - Will expire 14 DAYS AFTER customer FIRST unlocks', expired:false, minsLeft:null, daysLeft:null};
+    let first = premiumFirst.firstUsedMs || new Date(premiumFirst.firstUsedAt).getTime();
+    let now = Date.now();
+    let daysPassed = Math.floor((now-first)/(1000*60*60*24));
+    let daysLeft = 14 - daysPassed;
+    if(daysLeft<=0) return {label:'👑 PREMIUMS EXPIRED - 14 DAYS after first unlock passed', expired:true, minsLeft:0, daysLeft:0};
+    return {label:'👑 PREMIUMS ACTIVE - Expires in '+daysLeft+' DAYS (counting from FIRST unlock on '+new Date(first).toLocaleDateString()+')', expired:false, minsLeft:null, daysLeft};
+  }
   if(!usedAt) return {label:'FREE FOREVER - Not used yet - Will expire 30 min AFTER customer unlocks', expired:false, minsLeft:null};
   const used = new Date(usedAt).getTime();
   const now = Date.now();
@@ -118,8 +129,10 @@ async function loadCodes(){
   try{
     const vSnap=await get(ref(db,"validCodes"));
     const uSnap=await get(ref(db,"usedCodes"));
+    const pSnap=await get(ref(db,"premiumFirstUse"));
     const valid=vSnap.exists()?vSnap.val():{};
     const used=uSnap.exists()?uSnap.val():{};
+    const premium=pSnap.exists()?pSnap.val():{};
     let codes=Object.keys(valid);
     document.getElementById('totalCount').textContent=codes.length;
     if(codes.length===0){ document.getElementById('list').innerHTML='<p>No codes yet!</p>'; return; }
@@ -127,15 +140,16 @@ async function loadCodes(){
     let html='';
     for(let code of codes){
       let ticket=valid[code].ticket;
-      let name=ticket==1?'STANDARD':ticket==3?'BANKER':'TRADE';
-      let isUsed=used[code]?true:false;
+      let name=ticket==1?'👑 PREMIUMS - 2 WEEKS':ticket==3?'BANKER':'TRADER';
+      let isUsed = ticket==1 ? (premium[code]?true:false) : (used[code]?true:false);
       let device = used[code] ? (used[code].deviceId || used[code].device || 'Phone locked') : '';
       let usedAt = used[code] ? (used[code].usedAt || '') : '';
-      let exp = getExpiryInfo(usedAt);
-      let statusClass = exp.expired ? 'statusExpired' : (isUsed ? 'statusUsed' : 'statusFree');
-      let statusText = exp.expired ? 'EXPIRED' : (isUsed ? 'USED - 1 PHONE LOCKED' : 'FREE - NEVER EXPIRES');
-      html+='<div class="code-row"><b id="code-'+code+'">'+maskCode(code)+'</b> - <span class="ticketName">'+name+'</span><br><br><span class="'+statusClass+'">'+statusText+'</span><br><span class="expireText">'+exp.label+'</span>';
-      if(isUsed){ html+='<br><span class="deviceText">🔒 Locked to: '+device+'<br>Unlocked at: '+usedAt+'</span>'; }
+      let exp = getExpiryInfo(usedAt, ticket, premium[code]);
+      let statusClass = exp.expired ? 'statusExpired' : (ticket==1 && isUsed ? 'statusPremium' : (isUsed ? 'statusUsed' : 'statusFree'));
+      let statusText = exp.expired ? 'EXPIRED' : (ticket==1 && isUsed ? '👑 PREMIUMS ACTIVE - '+exp.daysLeft+' DAYS LEFT' : (isUsed ? 'USED - 1 PHONE LOCKED' : 'FREE - NEVER EXPIRES'));
+      let rowClass = ticket==1 ? 'code-row premium' : 'code-row';
+      html+='<div class="'+rowClass+'"><b id="code-'+code+'">'+maskCode(code)+'</b> - <span class="ticketName">'+name+'</span><br><br><span class="'+statusClass+'">'+statusText+'</span><br><span class="expireText">'+exp.label+'</span>';
+      if(isUsed){ html+='<br><span class="deviceText">🔒 Locked to: '+device+'<br>Unlocked at: '+(ticket==1 ? premium[code].firstUsedAt : usedAt)+'</span>'; }
       html+='<div class="btnRow"><button class="showBtn" onclick="toggleCode(\''+code+'\',this)">SHOW</button><button class="copyBtn" onclick="copyCode(\''+code+'\')">COPY</button><button class="resetBtn" onclick="resetUsed(\''+code+'\')">RESET</button><button class="deleteBtn" onclick="deleteCode(\''+code+'\')">DELETE</button></div></div>';
     }
     document.getElementById('list').innerHTML=html;
@@ -145,9 +159,9 @@ async function addCode(){
   let code=document.getElementById('newCode').value.trim().toUpperCase();
   let ticket=parseInt(document.getElementById('newTicket').value);
   if(!code){ alert('Type code first!'); return; }
-  // NO expiry on creation - only createdAt for your record, NEVER used to expire
   await set(ref(db,"validCodes/"+code),{ticket:ticket,createdAt:new Date().toISOString()});
-  alert('ADDED! NEVER expires in ADMIN! It will expire 30 MIN AFTER customer unlocks!');
+  if(ticket==1) alert('ADDED! 👑 PREMIUMS! NEVER expires in ADMIN! It will expire 14 DAYS AFTER customer FIRST unlocks!');
+  else alert('ADDED! NEVER expires in ADMIN! It will expire 30 MIN AFTER customer unlocks!');
   document.getElementById('newCode').value='';
   loadCodes();
 }
@@ -155,28 +169,37 @@ async function deleteCode(code){
   if(!confirm('Delete this code forever?')) return;
   await remove(ref(db,"validCodes/"+code));
   await remove(ref(db,"usedCodes/"+code));
+  await remove(ref(db,"premiumFirstUse/"+code));
   loadCodes();
 }
 async function resetUsed(code){
   await remove(ref(db,"usedCodes/"+code));
-  alert('Code is FREE again! Will expire 30 min AFTER next customer unlocks!');
+  await remove(ref(db,"premiumFirstUse/"+code));
+  alert('Code is FREE again! PREMIUMS will expire 14 DAYS AFTER next unlock! BANKER/TRADER 30 MIN after next unlock!');
   loadCodes();
 }
 async function clearUsed(){
   if(!confirm('Clear ALL used? All become FREE again!')) return;
   await remove(ref(db,"usedCodes"));
+  await remove(ref(db,"premiumFirstUse"));
   alert('All used cleared!');
   loadCodes();
 }
 async function clearExpired(){
-  if(!confirm('Delete all codes that were USED 30 min+ ago?')) return;
+  if(!confirm('Delete all EXPIRED codes? PREMIUMS 14 days+, BANKER/TRADER 30 min+')) return;
   const uSnap=await get(ref(db,"usedCodes"));
+  const pSnap=await get(ref(db,"premiumFirstUse"));
+  const vSnap=await get(ref(db,"validCodes"));
   const used=uSnap.exists()?uSnap.val():{};
-  for(let code of Object.keys(used)){
-    let exp=getExpiryInfo(used[code].usedAt);
+  const premium=pSnap.exists()?pSnap.val():{};
+  const valid=vSnap.exists()?vSnap.val():{};
+  for(let code of Object.keys(valid)){
+    let ticket=valid[code].ticket;
+    let exp=getExpiryInfo(used[code]?.usedAt, ticket, premium[code]);
     if(exp.expired){
       await remove(ref(db,"validCodes/"+code));
       await remove(ref(db,"usedCodes/"+code));
+      await remove(ref(db,"premiumFirstUse/"+code));
     }
   }
   alert('Expired cleared!');
