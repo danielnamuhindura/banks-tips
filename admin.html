@@ -8,7 +8,7 @@ body{font-family:Arial;background:#111;color:white;padding:12px;text-align:cente
 .box{background:white;color:black;max-width:650px;margin:12px auto;padding:18px;border-radius:14px;text-align:left}
 h1{color:#FFD700;font-size:24px}
 h2{color:black;margin:18px 0 8px 0;font-size:20px;border-bottom:3px solid black;padding-bottom:5px}
-input,select{width:100%;padding:14px;margin:6px 0;font-size:18px;border:3px solid black;border-radius:10px;background:white;color:black}
+input,select{width:100%;padding:14px;margin:6px 0;font-size:18px;border:3px solid black;border-radius:10px;background:white;color:black;box-sizing:border-box}
 button{width:100%;padding:14px;margin:6px 0;border:none;border-radius:10px;font-size:18px;font-weight:bold;cursor:pointer;color:white}
 .totalBox{background:#111;color:white;text-align:center;padding:14px;border-radius:10px;font-size:20px;font-weight:bold;margin:10px 0}
 .totalBox span{color:#FFD700;font-size:26px}
@@ -33,15 +33,21 @@ button{width:100%;padding:14px;margin:6px 0;border:none;border-radius:10px;font-
 .small{font-size:14px;color:black;text-align:center;font-weight:bold}
 .expireText{font-size:13px;color:#333;font-weight:bold}
 .deviceText{font-size:12px;color:#666;word-break:break-all}
+.pinWrap{position:relative}
+.pinWrap input{padding-right:55px}
+.eyeBtn{position:absolute;right:8px;top:9px;width:45px;padding:8px;background:#000;font-size:18px}
 </style>
 </head>
 <body>
 <h1>🦁 BANKY ADMIN - PRIVATE!</h1>
 <p>PREMIUMS = 14 DAYS AFTER FIRST UNLOCK! BANKER & TRADER = 30 Min AFTER unlock! NO AUTO LOGOUT NOW!</p>
 <div id="loginBox" class="box">
-<h2>🔒 ENTER PASSWORD</h2>
-<input type="password" id="adminPass" placeholder=">
-<button class="addBtn" onclick="login()">OPEN ADMIN</button>
+<h2>🔒 ENTER PIN</h2>
+<div class="pinWrap">
+<input type="password" id="adminPass" placeholder="ENTER PIN" autocomplete="off">
+<button type="button" class="eyeBtn" onclick="togglePin()">👁️</button>
+</div>
+<button class="addBtn" onclick="login()">🔒 UNLOCK ADMIN</button>
 <p class="small"></p>
 </div>
 <div id="adminBox" class="box" style="display:none">
@@ -66,7 +72,13 @@ button{width:100%;padding:14px;margin:6px 0;border:none;border-radius:10px;font-
 <script type="module">
 import { db } from "./lib/firebase.js";
 import { ref, get, set, remove } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
-window.loadCodes = loadCodes; window.addCode = addCode; window.clearUsed = clearUsed; window.clearExpired = clearExpired; window.login = login; window.logout = logout; window.deleteCode = deleteCode; window.resetUsed = resetUsed; window.toggleCode = toggleCode; window.copyCode = copyCode;
+window.loadCodes = loadCodes; window.addCode = addCode; window.clearUsed = clearUsed; window.clearExpired = clearExpired; window.login = login; window.logout = logout; window.deleteCode = deleteCode; window.resetUsed = resetUsed; window.toggleCode = toggleCode; window.copyCode = copyCode; window.togglePin = togglePin;
+
+function togglePin(){
+  let inp = document.getElementById('adminPass');
+  inp.type = inp.type === 'password' ? 'text' : 'password';
+}
+
 function login(){
   let p=document.getElementById('adminPass').value.trim();
   if(p==='BANKY123'){
@@ -74,7 +86,7 @@ function login(){
     document.getElementById('adminBox').style.display='block';
     document.getElementById('adminPass').value='';
     loadCodes();
-  } else { alert('Wrong Password! Password is BANKY123 - Check CAPS!'); }
+  } else { alert('Wrong PIN! Try again.'); }
 }
 function logout(){ document.getElementById('adminBox').style.display='none'; document.getElementById('loginBox').style.display='block'; document.getElementById('list').innerHTML=''; }
 function maskCode(code){ if(code.length<=3) return '•••'; return code.substring(0,3)+'••••'; }
@@ -104,7 +116,6 @@ async function loadCodes(){
     for(let code of codes){
       let ticket=valid[code].ticket; let name=ticket==1?'👑 PREMIUMS - 2 WEEKS':ticket==3?'BANKER':'TRADER';
       let isUsed = ticket==1 ? (premium[code]?true:false) : (used[code]?true:false);
-      let device = used[code] ? (used[code].deviceId || used[code].device || 'Phone locked') : '';
       let usedAt = used[code] ? (used[code].usedAt || '') : '';
       let exp = getExpiryInfo(usedAt, ticket, premium[code]);
       let statusClass = exp.expired ? 'statusExpired' : (ticket==1 && isUsed ? 'statusPremium' : (isUsed ? 'statusUsed' : 'statusFree'));
