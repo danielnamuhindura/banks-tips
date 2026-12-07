@@ -1,8 +1,8 @@
 {
-  "id": "/admin-app/",
+  "id": "./",
   "name": "BANKS TIPS ADMIN",
   "short_name": "ADMIN",
-  "start_url": "admin.html",
+  "start_url": "./admin.html",
   "scope": "./",
   "display": "standalone",
   "background_color": "#111111",
