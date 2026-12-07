@@ -1,10 +1,9 @@
-const CACHE_NAME = 'banks-tips-v1';
+const CACHE_NAME = 'banks-tips-v2';
 const urlsToCache = [
   './',
   './index.html',
   './manifest.json',
-  './icon-192.png',
-  './icon-512.png'
+  './IMG-20261207-WA9478.png'
 ];
 
 self.addEventListener('install', event => {
