@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://danielnamuhindura.github.io/banks-tips/sitemap.xml
