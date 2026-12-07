@@ -40,7 +40,7 @@ footer{text-align:center;color:white;background:#0b3d91;padding:20px;font-size:1
 <p>Win Small. Bank Big.</p>
 <p>SOUTH AFRICA | CONGO | NIGERIA | KENYA | UGANDA | WORLD</p>
 <button id="installBtn">📱 INSTALL BANKS TIPS APP - FREE</button>
-<p id="installHelp" style="font-size:13px;margin-top:8px;">If button does not show: Chrome Menu (3 dots) > Add to Home screen</p>
+<p style="font-size:13px;margin-top:8px;">If button does not show: Chrome Menu (3 dots) > Install and create shortcut</p>
 </header>
 
 <div class="wrap">
@@ -52,31 +52,31 @@ footer{text-align:center;color:white;background:#0b3d91;padding:20px;font-size:1
 </div>
 
 <div class="card">
-<h2>⭐ BANKER - R50</h2>
-<div class="price">R50 <span>/ day</span></div>
-<p>Safe Banker - Win Small, Bank Big</p>
-<a class="btn btn-gold" href="https://wa.me/27700000000?text=Hi BANKY, I want BANKER R50">BUY BANKER - WhatsApp</a>
+<h2>⭐ BANKER - R100</h2>
+<div class="price">R100 <span>/ DAY</span></div>
+<p>Safe Banker - Win Small, Bank Big - R100 per day</p>
+<a class="btn btn-gold" href="https://wa.me/27836846150?text=Hi%20BANKY%2C%20I%20want%20BANKER%20R100%20per%20day">BUY BANKER - WhatsApp 083 684 6150</a>
 </div>
 
 <div class="card">
-<h2>💰 TRADER - R100</h2>
-<div class="price">R100 <span>/ day</span></div>
-<p>Trader Tips - Higher Odds</p>
-<a class="btn" href="https://wa.me/27700000000?text=Hi BANKY, I want TRADER R100">BUY TRADER - WhatsApp</a>
+<h2>💰 TRADE - R100</h2>
+<div class="price">R100 <span>/ WEEK</span></div>
+<p>Trade Tips - R100 per week</p>
+<a class="btn" href="https://wa.me/27836846150?text=Hi%20BANKY%2C%20I%20want%20TRADE%20R100%20per%20week">BUY TRADE - WhatsApp 083 684 6150</a>
 </div>
 
 <div class="card">
 <h2>👑 PREMIUM - R200</h2>
-<div class="price">R200 <span>/ day</span></div>
-<p>Premium VIP - Best Tips</p>
-<a class="btn btn-gold" href="https://wa.me/27700000000?text=Hi BANKY, I want PREMIUM R200">BUY PREMIUM - WhatsApp</a>
+<div class="price">R200 <span>/ 14 DAYS</span></div>
+<p>Premium VIP - R200 for 14 Days - Best Tips</p>
+<a class="btn btn-gold" href="https://wa.me/27836846150?text=Hi%20BANKY%2C%20I%20want%20PREMIUM%20R200%20for%2014%20days">BUY PREMIUM - WhatsApp 083 684 6150</a>
 </div>
 
 <div class="pay">
 <h2>💳 PAYMENT</h2>
 <p>Capitec / FNB / TymeBank / Airtel / Orange Money</p>
 <p>Send proof on WhatsApp after payment</p>
-<a class="btn btn-green" href="https://wa.me/27700000000?text=Hi BANKY, I sent payment">SEND PROOF ON WHATSAPP</a>
+<a class="btn btn-green" href="https://wa.me/27836846150?text=Hi%20BANKY%2C%20I%20sent%20payment">SEND PROOF ON WHATSAPP - 083 684 6150</a>
 </div>
 
 <div class="card">
@@ -89,26 +89,22 @@ footer{text-align:center;color:white;background:#0b3d91;padding:20px;font-size:1
 <footer>
 <p>BANKS TIPS - BANKY © 2026</p>
 <p>Win Small. Bank Big. 🦁⭐</p>
+<p>WhatsApp: 083 684 6150</p>
 </footer>
 
 <script>
-// FIX 1 - Register Service Worker
 if ('serviceWorker' in navigator) {
   navigator.serviceWorker.register('sw.js')
     .then(() => console.log('BANKS TIPS SW OK'))
     .catch(err => console.log('SW Fail', err));
 }
-
-// FIX 2 - Show Install Button
 let deferredPrompt;
 const installBtn = document.getElementById('installBtn');
-
 window.addEventListener('beforeinstallprompt', (e) => {
   e.preventDefault();
   deferredPrompt = e;
   installBtn.style.display = 'block';
 });
-
 installBtn.addEventListener('click', async () => {
   if (deferredPrompt) {
     deferredPrompt.prompt();
@@ -117,7 +113,7 @@ installBtn.addEventListener('click', async () => {
     deferredPrompt = null;
     installBtn.style.display = 'none';
   } else {
-    alert('To install: Click 3 dots in Chrome > Add to Home screen / Install App');
+    alert('To install: Click 3 dots in Chrome > Install and create shortcut');
   }
 });
 </script>
