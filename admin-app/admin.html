@@ -19,10 +19,12 @@ button{width:100%;padding:14px;margin:6px 0;border:none;border-radius:10px;font-
 .addBtn{background:#000}.logoutBtn{background:#CC0000}.refreshBtn{background:#000}.clearBtn{background:#CC0000}
 .code-row{background:#F2F2F2;padding:14px;border-radius:10px;margin:8px 0;border:2px solid black}
 .code-row.premium{border:3px solid #FFD700;background:#fff8e1}
+.code-row.banker{border:3px solid #008000;background:#e8f5e9}
 .statusFree{color:black;font-weight:bold;background:#fff;border:2px solid black;padding:2px 8px;border-radius:6px}
 .statusUsed{color:white;font-weight:bold;background:#CC0000;padding:3px 9px;border-radius:6px}
 .statusExpired{color:white;font-weight:bold;background:#666;padding:3px 9px;border-radius:6px}
 .statusPremium{color:#111;font-weight:bold;background:#FFD700;padding:3px 9px;border-radius:6px}
+.statusBanker{color:white;font-weight:bold;background:#008000;padding:3px 9px;border-radius:6px}
 .btnRow{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap}.btnRow button{padding:10px 5px;font-size:15px;margin:0;flex:1}
 .showBtn{background:#0B3D91}.copyBtn{background:#333}.resetBtn{background:#E67E00}.deleteBtn{background:#CC0000}
 .small{font-size:14px;color:black;text-align:center;font-weight:bold}.expireText{font-size:13px;color:#333;font-weight:bold}
@@ -34,7 +36,7 @@ button{width:100%;padding:14px;margin:6px 0;border:none;border-radius:10px;font-
 <body>
 <div class="logo-code">🦁</div>
 <h1>🦁 BANKY ADMIN - PRIVATE!</h1>
-<p>PREMIUMS = 14 DAYS AFTER FIRST UNLOCK! BANKER = FREE BANKERFREE - 30 MIN PER PHONE! TRADER = 30 Min AFTER unlock!</p>
+<p>👑 PREMIUMS = 14 DAYS AFTER FIRST UNLOCK!<br>🦁 BANKER = PAID R30 - ONE TRY - 30 MIN - ONE PHONE!<br>🦁 TRADER = PAID R30 - ONE TRY - 30 MIN!</p>
 <button id="installAdminBtn">📱 INSTALL ADMIN APP</button>
 <div id="loginBox" class="box"><h2>🔒 ENTER PIN</h2><div class="pinWrap"><input type="password" id="adminPass" placeholder="ENTER PIN" autocomplete="off"><button type="button" class="eyeBtn" onclick="togglePin()">👁️</button></div><button class="addBtn" onclick="login()">🔒 UNLOCK ADMIN</button></div>
 <div id="adminBox" class="box" style="display:none">
@@ -42,17 +44,15 @@ button{width:100%;padding:14px;margin:6px 0;border:none;border-radius:10px;font-
 <div class="totalBox">TOTAL CODES: <span id="totalCount">0</span></div>
 
 <h2>👀 VIEWS - YOUR LINK</h2>
-<div class="statsBox">👀 TOTAL VIEWS (without you): <br><span id="viewCount">0</span><br><br>🔓 FREE BANKER OPENS: <br><span id="freeCount">0</span><br><br>📱 PHONES USED FREE BANKER: <br><span id="freePhones">0</span></div>
+<div class="statsBox">👀 TOTAL VIEWS (without you): <br><span id="viewCount">0</span></div>
 <button class="refreshBtn" onclick="loadStats()">REFRESH VIEWS</button>
-<div id="freeList" style="margin-top:10px"></div>
-<button class="clearBtn" onclick="clearFreeBanker()">🧹 RESET FREE BANKER - ALL PHONES CAN USE AGAIN</button>
 <button class="clearBtn" style="background:#666;margin-top:6px" onclick="clearViews()">🧹 RESET VIEWS TO 0</button>
 
-<h2>➕ ADD NEW CODE</h2>
-<input id="newCode" placeholder="TYPE NEW CODE" style="text-transform:uppercase">
-<select id="newTicket"><option value="1">👑 PREMIUMS - 2 WEEKS</option><option value="3">BANKER - 30 MIN</option><option value="2">TRADER - 30 MIN</option></select>
+<h2>➕ ADD NEW CODE - BANKER IS NOW PAID!</h2>
+<input id="newCode" placeholder="TYPE NEW CODE - e.g. BANKER123" style="text-transform:uppercase">
+<select id="newTicket"><option value="3">🦁 BANKER - PAID R30 - ONE TRY - 30 MIN</option><option value="1">👑 PREMIUMS - 2 WEEKS</option><option value="2">🦁 TRADER - PAID R30 - ONE TRY - 30 MIN</option></select>
 <button class="addBtn" onclick="addCode()">ADD CODE</button>
-<p class="small">FREE BANKER CODE IS ALWAYS: BANKERFREE - No need to add it!</p>
+<p class="small">BANKER = PAID! Create code here, send to customer AFTER they pay! NO MORE FREE BANKERFREE!</p>
 <h2>📋 ALL CODES</h2>
 <button class="refreshBtn" onclick="loadCodes()">REFRESH LIST</button>
 <div id="list">Loading...</div>
@@ -67,16 +67,16 @@ window.addEventListener('beforeinstallprompt',(e)=>{e.preventDefault();deferredP
 installBtn.addEventListener('click',async()=>{ if(deferredPrompt){deferredPrompt.prompt();await deferredPrompt.userChoice;deferredPrompt=null;installBtn.style.display='none';} else{alert('To install: Click 3 dots > Install app');} });
 </script>
 <script type="module">
-import { db } from "../lib/firebase.js";
+import { db } from "./lib/firebase.js";
 import { ref, get, set, remove } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
-window.loadCodes=loadCodes; window.addCode=addCode; window.clearUsed=clearUsed; window.clearExpired=clearExpired; window.login=login; window.logout=logout; window.deleteCode=deleteCode; window.resetUsed=resetUsed; window.toggleCode=toggleCode; window.copyCode=copyCode; window.togglePin=togglePin; window.loadStats=loadStats; window.clearFreeBanker=clearFreeBanker; window.clearViews=clearViews;
+window.loadCodes=loadCodes; window.addCode=addCode; window.clearUsed=clearUsed; window.clearExpired=clearExpired; window.login=login; window.logout=logout; window.deleteCode=deleteCode; window.resetUsed=resetUsed; window.toggleCode=toggleCode; window.copyCode=copyCode; window.togglePin=togglePin; window.loadStats=loadStats; window.clearViews=clearViews;
 function togglePin(){let i=document.getElementById('adminPass');i.type=i.type==='password'?'text':'password';}
 function login(){let p=document.getElementById('adminPass').value.trim();if(p==='BANKY123'){document.getElementById('loginBox').style.display='none';document.getElementById('adminBox').style.display='block';document.getElementById('adminPass').value='';loadCodes();loadStats();}else{alert('Wrong PIN!');}}
 function logout(){document.getElementById('adminBox').style.display='none';document.getElementById('loginBox').style.display='block';document.getElementById('list').innerHTML='';}
 function maskCode(c){if(c.length<=3)return '•••';return c.substring(0,3)+'••••';}
 function toggleCode(code,btn){let el=document.getElementById('code-'+code);if(el.textContent.includes('•')){el.textContent=code;btn.textContent='HIDE';}else{el.textContent=maskCode(code);btn.textContent='SHOW';}}
 async function copyCode(code){try{await navigator.clipboard.writeText(code);alert('Copied!');}catch(e){alert('Code: '+code);}}
-function getTicketName(t){if(t==1)return '👑 PREMIUMS';if(t==3)return 'BANKER';if(t==2)return 'TRADER';return 'CODE';}
+function getTicketName(t){if(t==1)return '👑 PREMIUMS - 2 WEEKS';if(t==3)return '🦁 BANKER - PAID - ONE TRY - 30 MIN';if(t==2)return '🦁 TRADER - PAID - ONE TRY - 30 MIN';return 'CODE';}
 function getInfo(ticket, used, first){
   ticket=Number(ticket);
   if(ticket==1){
@@ -85,34 +85,18 @@ function getInfo(ticket, used, first){
     if(left<=0) return {label:'👑 PREMIUMS EXPIRED - 14 DAYS passed',expired:true,used:true};
     return {label:'👑 PREMIUMS ACTIVE - '+left+' DAYS LEFT - Started '+new Date(ft).toLocaleDateString(),expired:false,used:true};
   }
-  if(!used) return {label:'FREE - Not used yet',expired:false,used:false};
+  // BANKER + TRADER - SAME RULE: ONE TRY - 30 MIN
+  if(!used) return {label:'✅ READY TO SELL - Not used yet - One Try - 30 Min',expired:false,used:false};
   let usedMs=new Date(used.usedAt).getTime(); let mins=Math.floor((Date.now()-usedMs)/60000); let left=30-mins;
-  if(left<=0) return {label:'EXPIRED - 30 min passed',expired:true,used:true};
-  return {label:'USED - Expires in '+left+' min',expired:false,used:true};
+  if(left<=0) return {label:'🔒 EXPIRED - 30 min passed - One Try Used - Ask BANKY for new code!',expired:true,used:true};
+  return {label:'🔥 USED - Expires in '+left+' min - One Try Used!',expired:false,used:true};
 }
 async function loadStats(){
   try{
-    const [sSnap,fSnap]=await Promise.all([get(ref(db,'stats')),get(ref(db,'freeBanker'))]);
-    const s=sSnap.val()||{}; const f=fSnap.val()||{};
+    const sSnap=await get(ref(db,'stats'));
+    const s=sSnap.val()||{};
     document.getElementById('viewCount').textContent = s.views || 0;
-    document.getElementById('freeCount').textContent = s.freeBankerOpens || 0;
-    const phones = Object.keys(f);
-    document.getElementById('freePhones').textContent = phones.length;
-    let html='';
-    if(phones.length===0){ html='<p class="small">No phone used FREE BANKER yet.</p>'; }
-    else{
-      phones.forEach(dev=>{
-        let d=f[dev]||{}; let ft=d.firstUsedMs||new Date(d.firstUsedAt||0).getTime(); let mins=Math.floor((Date.now()-ft)/60000); let left=30-mins;
-        let status = left<=0 ? '<span class="statusExpired">EXPIRED</span>' : '<span class="statusUsed">ACTIVE - '+left+' min left</span>';
-        html+='<div class="code-row">📱 '+dev.slice(0,12)+'... '+status+'<br><span class="expireText">Started: '+new Date(ft).toLocaleString()+'</span></div>';
-      });
-    }
-    document.getElementById('freeList').innerHTML=html;
   }catch(e){ alert('Stats error: '+e.message); }
-}
-async function clearFreeBanker(){
-  if(!confirm('Reset FREE BANKER for ALL phones? They can use BANKERFREE again!'))return;
-  try{ await remove(ref(db,'freeBanker')); await set(ref(db,'stats/freeBankerOpens'),0); alert('✅ FREE BANKER RESET! All phones can use again!'); loadStats(); }catch(e){alert(e.message);}
 }
 async function clearViews(){
   if(!confirm('Reset VIEWS to 0?'))return;
@@ -129,12 +113,13 @@ async function loadCodes(){
     let html='';
     codes.forEach(code=>{
       const c=valid[code]||{}; const info=getInfo(c.ticket, used[code], first[code]);
-      let cls='statusFree',txt='FREE';
+      let cls='statusFree',txt='READY';
       if(info.expired){cls='statusExpired';txt='EXPIRED';} else if(info.used){cls=Number(c.ticket)==1?'statusPremium':'statusUsed';txt=Number(c.ticket)==1?'ACTIVE':'USED';}
-      html+='<div class="code-row '+(Number(c.ticket)==1?'premium':'')+'"><b id="code-'+code+'">'+maskCode(code)+'</b> <span class="'+cls+'">'+txt+'</span><br><span>'+getTicketName(c.ticket)+'</span><br><span class="expireText">'+info.label+'</span><div class="btnRow"><button class="showBtn" onclick="toggleCode(\''+code+'\',this)">SHOW</button><button class="copyBtn" onclick="copyCode(\''+code+'\')">COPY</button><button class="resetBtn" onclick="resetUsed(\''+code+'\')">RESET</button><button class="deleteBtn" onclick="deleteCode(\''+code+'\')">DELETE</button></div></div>';
+      let rowClass = Number(c.ticket)==1?'premium':(Number(c.ticket)==3?'banker':'');
+      html+='<div class="code-row '+rowClass+'"><b id="code-'+code+'">'+maskCode(code)+'</b> <span class="'+cls+'">'+txt+'</span><br><span>'+getTicketName(c.ticket)+'</span><br><span class="expireText">'+info.label+'</span><div class="btnRow"><button class="showBtn" onclick="toggleCode(\''+code+'\',this)">SHOW</button><button class="copyBtn" onclick="copyCode(\''+code+'\')">COPY</button><button class="resetBtn" onclick="resetUsed(\''+code+'\')">RESET</button><button class="deleteBtn" onclick="deleteCode(\''+code+'\')">DELETE</button></div></div>';
     });
     listEl.innerHTML=html;
-  }catch(e){listEl.innerHTML='❌ ERROR: '+e.message; alert('Load error: '+e.message);}
+  }catch(e){listEl.innerHTML='❌ ERROR: '+e.message; alert('Load error: '+e.message+' - Check firebase path!');}
 }
 async function addCode(){
   const input=document.getElementById('newCode'); const code=input.value.trim().toUpperCase(); const ticket=document.getElementById('newTicket').value;
@@ -150,7 +135,7 @@ async function deleteCode(code){
   try{await Promise.all([remove(ref(db,'validCodes/'+code)),remove(ref(db,'usedCodes/'+code)),remove(ref(db,'premiumFirstUse/'+code))]);loadCodes();}catch(e){alert(e.message);}
 }
 async function resetUsed(code){
-  try{await Promise.all([remove(ref(db,'usedCodes/'+code)),remove(ref(db,'premiumFirstUse/'+code))]);loadCodes();}catch(e){alert(e.message);}
+  try{await Promise.all([remove(ref(db,'usedCodes/'+code)),remove(ref(db,'premiumFirstUse/'+code))]);loadCodes();alert('✅ Code RESET - Can be used again!');}catch(e){alert(e.message);}
 }
 async function clearUsed(){
   if(!confirm('Reset ALL USED codes to FREE?'))return;
