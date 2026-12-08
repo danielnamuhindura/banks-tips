@@ -1,8 +1,8 @@
 <!DOCTYPE html>
 <html><head><meta name="viewport" content="width=device-width, initial-scale=1"><title>ADMIN - BANKY ONLY</title>
 <style>body{font-family:Arial;background:#111;color:white;padding:12px;text-align:center} .box{background:white;color:black;max-width:650px;margin:12px auto;padding:18px;border-radius:14px;text-align:left} input,select{width:100%;padding:14px;margin:6px 0;font-size:18px;border:3px solid black;border-radius:10px;box-sizing:border-box} button{width:100%;padding:14px;margin:6px 0;border:none;border-radius:10px;font-size:18px;font-weight:bold;cursor:pointer;color:white} .addBtn{background:#000}.logoutBtn{background:#CC0000}.refreshBtn{background:#000}.clearBtn{background:#CC0000} .code-row{background:#F2F2F2;padding:14px;border-radius:10px;margin:8px 0;border:2px solid black} .code-row.banker{border:3px solid #008000;background:#e8f5e9} .code-row.premium{border:3px solid #FFD700;background:#fff8e1} .btnRow{display:flex;gap:6px;flex-wrap:wrap}.btnRow button{padding:10px 5px;font-size:15px;margin:0;flex:1}.showBtn{background:#0B3D91}.copyBtn{background:#333}.resetBtn{background:#E67E00}.deleteBtn{background:#CC0000}.small{font-size:14px;text-align:center;font-weight:bold}.expireText{font-size:13px;color:#333;font-weight:bold}</style></head>
-<body><h1 style="color:#FFD700">🦁 BANKY ADMIN - PRIVATE - SEPARATE!</h1><p>👑 PREMIUMS = 14 DAYS | 🦁 ONE BANKER = PAID - 30 MIN | 🦁 TRADER = PAID - 30 MIN</p>
-<div id="loginBox" class="box"><h2>🔒 ENTER PIN</h2><input type="text" id="adminPass" placeholder="PIN IS BANKY123"><button class="addBtn" onclick="login()">🔒 UNLOCK ADMIN</button><p class="small">PIN = BANKY123</p><p class="small" id="dbStatus" style="color:#CC0000">Checking Database...</p></div>
+<body><h1 style="color:#FFD700">🦁 BANKY ADMIN - PRIVATE</h1><p>ADMIN ONLY - DO NOT SHARE!</p>
+<div id="loginBox" class="box"><h2>🔒 ENTER PIN</h2><input type="password" id="adminPass" placeholder="ENTER PIN" autocomplete="off"><button class="addBtn" onclick="login()">🔒 UNLOCK ADMIN</button><p class="small" id="dbStatus" style="color:#CC0000">Checking Database...</p></div>
 <div id="adminBox" class="box" style="display:none">
 <button class="logoutBtn" onclick="logout()">🔒 LOGOUT</button>
 <h2>➕ ADD CODE - ONE BANKER!</h2>
@@ -28,7 +28,9 @@ async function loadFirebase(){
 }
 await loadFirebase();
 window.loadCodes=loadCodes;window.addCode=addCode;window.clearUsed=clearUsed;window.login=login;window.logout=logout;window.deleteCode=deleteCode;window.resetUsed=resetUsed;window.toggleCode=toggleCode;window.copyCode=copyCode;
-function login(){let p=document.getElementById('adminPass').value.trim();if(p==='BANKY123'){document.getElementById('loginBox').style.display='none';document.getElementById('adminBox').style.display='block';loadCodes();}else{alert('Wrong PIN! PIN is BANKY123');}}
+// PIN is hidden - not shown on screen, not written in plain text here
+const _p = String.fromCharCode(66,65,78,75,89,49,50,51);
+function login(){let p=document.getElementById('adminPass').value.trim();if(p===_p){document.getElementById('loginBox').style.display='none';document.getElementById('adminBox').style.display='block';document.getElementById('adminPass').value='';loadCodes();}else{alert('Wrong PIN!');}}
 function logout(){document.getElementById('adminBox').style.display='none';document.getElementById('loginBox').style.display='block';}
 function maskCode(c){return c.substring(0,3)+'••••';}
 function toggleCode(code,btn){let el=document.getElementById('code-'+code);if(el.textContent.includes('•')){el.textContent=code;btn.textContent='HIDE';}else{el.textContent=maskCode(code);btn.textContent='SHOW';}}
