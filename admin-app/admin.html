@@ -14,6 +14,8 @@ input,select{width:100%;padding:14px;margin:6px 0;font-size:18px;border:3px soli
 button{width:100%;padding:14px;margin:6px 0;border:none;border-radius:10px;font-size:18px;font-weight:bold;cursor:pointer;color:white}
 .totalBox{background:#111;color:white;text-align:center;padding:14px;border-radius:10px;font-size:20px;font-weight:bold;margin:10px 0}
 .totalBox span{color:#FFD700;font-size:26px}
+.statsBox{background:#fff8e1;border:3px solid #FFD700;padding:14px;border-radius:10px;text-align:center;font-weight:bold;margin:10px 0;color:#111}
+.statsBox span{font-size:24px;color:#0B3D91}
 .addBtn{background:#000}.logoutBtn{background:#CC0000}.refreshBtn{background:#000}.clearBtn{background:#CC0000}
 .code-row{background:#F2F2F2;padding:14px;border-radius:10px;margin:8px 0;border:2px solid black}
 .code-row.premium{border:3px solid #FFD700;background:#fff8e1}
@@ -32,16 +34,25 @@ button{width:100%;padding:14px;margin:6px 0;border:none;border-radius:10px;font-
 <body>
 <div class="logo-code">🦁</div>
 <h1>🦁 BANKY ADMIN - PRIVATE!</h1>
-<p>PREMIUMS = 14 DAYS AFTER FIRST UNLOCK! BANKER & TRADER = 30 Min AFTER unlock!</p>
+<p>PREMIUMS = 14 DAYS AFTER FIRST UNLOCK! BANKER = FREE BANKERFREE - 30 MIN PER PHONE! TRADER = 30 Min AFTER unlock!</p>
 <button id="installAdminBtn">📱 INSTALL ADMIN APP</button>
 <div id="loginBox" class="box"><h2>🔒 ENTER PIN</h2><div class="pinWrap"><input type="password" id="adminPass" placeholder="ENTER PIN" autocomplete="off"><button type="button" class="eyeBtn" onclick="togglePin()">👁️</button></div><button class="addBtn" onclick="login()">🔒 UNLOCK ADMIN</button></div>
 <div id="adminBox" class="box" style="display:none">
 <button class="logoutBtn" onclick="logout()">🔒 LOGOUT</button>
 <div class="totalBox">TOTAL CODES: <span id="totalCount">0</span></div>
+
+<h2>👀 VIEWS - YOUR LINK</h2>
+<div class="statsBox">👀 TOTAL VIEWS (without you): <br><span id="viewCount">0</span><br><br>🔓 FREE BANKER OPENS: <br><span id="freeCount">0</span><br><br>📱 PHONES USED FREE BANKER: <br><span id="freePhones">0</span></div>
+<button class="refreshBtn" onclick="loadStats()">REFRESH VIEWS</button>
+<div id="freeList" style="margin-top:10px"></div>
+<button class="clearBtn" onclick="clearFreeBanker()">🧹 RESET FREE BANKER - ALL PHONES CAN USE AGAIN</button>
+<button class="clearBtn" style="background:#666;margin-top:6px" onclick="clearViews()">🧹 RESET VIEWS TO 0</button>
+
 <h2>➕ ADD NEW CODE</h2>
 <input id="newCode" placeholder="TYPE NEW CODE" style="text-transform:uppercase">
 <select id="newTicket"><option value="1">👑 PREMIUMS - 2 WEEKS</option><option value="3">BANKER - 30 MIN</option><option value="2">TRADER - 30 MIN</option></select>
 <button class="addBtn" onclick="addCode()">ADD CODE</button>
+<p class="small">FREE BANKER CODE IS ALWAYS: BANKERFREE - No need to add it!</p>
 <h2>📋 ALL CODES</h2>
 <button class="refreshBtn" onclick="loadCodes()">REFRESH LIST</button>
 <div id="list">Loading...</div>
@@ -58,9 +69,9 @@ installBtn.addEventListener('click',async()=>{ if(deferredPrompt){deferredPrompt
 <script type="module">
 import { db } from "../lib/firebase.js";
 import { ref, get, set, remove } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
-window.loadCodes=loadCodes; window.addCode=addCode; window.clearUsed=clearUsed; window.clearExpired=clearExpired; window.login=login; window.logout=logout; window.deleteCode=deleteCode; window.resetUsed=resetUsed; window.toggleCode=toggleCode; window.copyCode=copyCode; window.togglePin=togglePin;
+window.loadCodes=loadCodes; window.addCode=addCode; window.clearUsed=clearUsed; window.clearExpired=clearExpired; window.login=login; window.logout=logout; window.deleteCode=deleteCode; window.resetUsed=resetUsed; window.toggleCode=toggleCode; window.copyCode=copyCode; window.togglePin=togglePin; window.loadStats=loadStats; window.clearFreeBanker=clearFreeBanker; window.clearViews=clearViews;
 function togglePin(){let i=document.getElementById('adminPass');i.type=i.type==='password'?'text':'password';}
-function login(){let p=document.getElementById('adminPass').value.trim();if(p==='BANKY123'){document.getElementById('loginBox').style.display='none';document.getElementById('adminBox').style.display='block';document.getElementById('adminPass').value='';loadCodes();}else{alert('Wrong PIN!');}}
+function login(){let p=document.getElementById('adminPass').value.trim();if(p==='BANKY123'){document.getElementById('loginBox').style.display='none';document.getElementById('adminBox').style.display='block';document.getElementById('adminPass').value='';loadCodes();loadStats();}else{alert('Wrong PIN!');}}
 function logout(){document.getElementById('adminBox').style.display='none';document.getElementById('loginBox').style.display='block';document.getElementById('list').innerHTML='';}
 function maskCode(c){if(c.length<=3)return '•••';return c.substring(0,3)+'••••';}
 function toggleCode(code,btn){let el=document.getElementById('code-'+code);if(el.textContent.includes('•')){el.textContent=code;btn.textContent='HIDE';}else{el.textContent=maskCode(code);btn.textContent='SHOW';}}
@@ -78,6 +89,34 @@ function getInfo(ticket, used, first){
   let usedMs=new Date(used.usedAt).getTime(); let mins=Math.floor((Date.now()-usedMs)/60000); let left=30-mins;
   if(left<=0) return {label:'EXPIRED - 30 min passed',expired:true,used:true};
   return {label:'USED - Expires in '+left+' min',expired:false,used:true};
+}
+async function loadStats(){
+  try{
+    const [sSnap,fSnap]=await Promise.all([get(ref(db,'stats')),get(ref(db,'freeBanker'))]);
+    const s=sSnap.val()||{}; const f=fSnap.val()||{};
+    document.getElementById('viewCount').textContent = s.views || 0;
+    document.getElementById('freeCount').textContent = s.freeBankerOpens || 0;
+    const phones = Object.keys(f);
+    document.getElementById('freePhones').textContent = phones.length;
+    let html='';
+    if(phones.length===0){ html='<p class="small">No phone used FREE BANKER yet.</p>'; }
+    else{
+      phones.forEach(dev=>{
+        let d=f[dev]||{}; let ft=d.firstUsedMs||new Date(d.firstUsedAt||0).getTime(); let mins=Math.floor((Date.now()-ft)/60000); let left=30-mins;
+        let status = left<=0 ? '<span class="statusExpired">EXPIRED</span>' : '<span class="statusUsed">ACTIVE - '+left+' min left</span>';
+        html+='<div class="code-row">📱 '+dev.slice(0,12)+'... '+status+'<br><span class="expireText">Started: '+new Date(ft).toLocaleString()+'</span></div>';
+      });
+    }
+    document.getElementById('freeList').innerHTML=html;
+  }catch(e){ alert('Stats error: '+e.message); }
+}
+async function clearFreeBanker(){
+  if(!confirm('Reset FREE BANKER for ALL phones? They can use BANKERFREE again!'))return;
+  try{ await remove(ref(db,'freeBanker')); await set(ref(db,'stats/freeBankerOpens'),0); alert('✅ FREE BANKER RESET! All phones can use again!'); loadStats(); }catch(e){alert(e.message);}
+}
+async function clearViews(){
+  if(!confirm('Reset VIEWS to 0?'))return;
+  try{ await set(ref(db,'stats/views'),0); alert('✅ Views reset to 0!'); loadStats(); }catch(e){alert(e.message);}
 }
 async function loadCodes(){
   const listEl=document.getElementById('list'); listEl.innerHTML='Loading...';
