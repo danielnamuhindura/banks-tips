@@ -1,13 +1,33 @@
 <!DOCTYPE html>
 <html><head><meta name="viewport" content="width=device-width, initial-scale=1"><title>ADMIN - BANKY ONLY</title>
-<style>body{font-family:Arial;background:#111;color:white;padding:12px;text-align:center} .box{background:white;color:black;max-width:650px;margin:12px auto;padding:18px;border-radius:14px;text-align:left} input,select{width:100%;padding:14px;margin:6px 0;font-size:18px;border:3px solid black;border-radius:10px;box-sizing:border-box} button{width:100%;padding:14px;margin:6px 0;border:none;border-radius:10px;font-size:18px;font-weight:bold;cursor:pointer;color:white} .addBtn{background:#000}.logoutBtn{background:#CC0000}.refreshBtn{background:#000}.clearBtn{background:#CC0000} .code-row{background:#F2F2F2;padding:14px;border-radius:10px;margin:8px 0;border:2px solid black} .code-row.banker{border:3px solid #008000;background:#e8f5e9} .code-row.premium{border:3px solid #FFD700;background:#fff8e1} .code-row.trader{border:3px solid #0B3D91;background:#e3f2fd} .btnRow{display:flex;gap:6px;flex-wrap:wrap}.btnRow button{padding:10px 5px;font-size:15px;margin:0;flex:1}.showBtn{background:#0B3D91}.copyBtn{background:#333}.resetBtn{background:#E67E00}.deleteBtn{background:#CC0000}.small{font-size:14px;text-align:center;font-weight:bold}.expireText{font-size:13px;color:#333;font-weight:bold}</style></head>
-<body><h1 style="color:#FFD700">🦁 BANKY ADMIN - PRIVATE</h1><p>1 = BANKER - 30 SECONDS! | 2 = PREMIUMS - 2 WEEKS | 3 = TRADER - 30 SECONDS!</p>
+<style>
+body{font-family:Arial;background:#0B1D3A;color:white;padding:12px;text-align:center}
+.box{background:white;color:black;max-width:650px;margin:12px auto;padding:18px;border-radius:18px;text-align:left}
+input,select{width:100%;padding:14px;margin:6px 0;font-size:18px;border:2px solid #E5E7EB;border-radius:12px;box-sizing:border-box}
+button{width:100%;padding:14px;margin:6px 0;border:none;border-radius:12px;font-size:18px;font-weight:bold;cursor:pointer;color:white}
+.addBtn{background:#0B1D3A}.logoutBtn{background:#CC0000}.refreshBtn{background:#0B1D3A}.clearBtn{background:#CC0000}
+.code-row{padding:14px;border-radius:14px;margin:10px 0}
+.code-row.banker{border:3px solid #FFC107;background:#FFFBEB}
+.code-row.standard{border:3px solid #2563EB;background:#EFF6FF}
+.code-row.trader{border:3px solid #9333EA;background:#F5F3FF}
+.btnRow{display:flex;gap:6px;flex-wrap:wrap}.btnRow button{padding:10px 5px;font-size:15px;margin:0;flex:1}
+.showBtn{background:#0B1D3A}.copyBtn{background:#333}.resetBtn{background:#E67E00}.deleteBtn{background:#CC0000}
+.small{font-size:14px;text-align:center;font-weight:bold}.expireText{font-size:13px;color:#333;font-weight:bold}
+.badge{display:inline-block;padding:4px 10px;border-radius:99px;font-size:12px;font-weight:900}
+</style></head>
+<body>
+<h1 style="color:#FFD700">🦁 BANKY ADMIN - PRIVATE</h1>
+<p><span class="badge" style="background:#FFC107;color:#111">🟡 1 = BANKER - GOLD</span> <span class="badge" style="background:#2563EB;color:#fff">🔵 2 = STANDARD - BLUE</span> <span class="badge" style="background:#9333EA;color:#fff">🟣 3 = TRADE - PURPLE</span></p>
 <div id="loginBox" class="box"><h2>🔒 ENTER PIN</h2><input type="password" id="adminPass" placeholder="ENTER PIN" autocomplete="off"><button class="addBtn" onclick="login()">🔒 UNLOCK ADMIN</button><p class="small" id="dbStatus" style="color:#CC0000">Checking Database...</p></div>
 <div id="adminBox" class="box" style="display:none">
 <button class="logoutBtn" onclick="logout()">🔒 LOGOUT</button>
 <h2>➕ ADD CODE</h2>
 <input id="newCode" placeholder="TYPE CODE - e.g. DEK, DAN, 083" style="text-transform:uppercase">
-<select id="newTicket"><option value="1">🦁 1 = BANKER - 30 SECONDS</option><option value="2">👑 2 = PREMIUMS - 2 WEEKS</option><option value="3">🦁 3 = TRADER - 30 SECONDS</option></select>
+<select id="newTicket">
+<option value="1">🟡 1 = BANKER - GOLD</option>
+<option value="2">🔵 2 = STANDARD - BLUE - 2 WEEKS</option>
+<option value="3">🟣 3 = TRADE - PURPLE</option>
+</select>
 <button class="addBtn" onclick="addCode()">✅ ADD CODE</button>
 <h2>📋 ALL CODES - <span id="totalCount">0</span></h2>
 <button class="refreshBtn" onclick="loadCodes()">REFRESH LIST</button>
@@ -34,10 +54,10 @@ function logout(){document.getElementById('adminBox').style.display='none';docum
 function maskCode(c){return c.substring(0,3)+'••••';}
 function toggleCode(code,btn){let el=document.getElementById('code-'+code);if(el.textContent.includes('•')){el.textContent=code;btn.textContent='HIDE';}else{el.textContent=maskCode(code);btn.textContent='SHOW';}}
 async function copyCode(code){try{await navigator.clipboard.writeText(code);alert('Copied: '+code);}catch(e){alert('Code: '+code);}}
-function getName(t){if(t==1)return '🦁 1 = BANKER - 30 SECONDS';if(t==2)return '👑 2 = PREMIUMS - 2 WEEKS';if(t==3)return '🦁 3 = TRADER - 30 SECONDS';return 'CODE';}
+function getName(t){if(t==1)return '🟡 1 = BANKER - GOLD';if(t==2)return '🔵 2 = STANDARD - BLUE';if(t==3)return '🟣 3 = TRADE - PURPLE';return 'CODE';}
 function getInfo(ticket,used,first){
   ticket=Number(ticket);
-  if(ticket==2){if(!first)return{label:'✅ READY',expired:false,used:false};let ft=first.firstUsedMs||new Date(first.firstUsedAt).getTime();let left=14-Math.floor((Date.now()-ft)/(1000*60*60*24));if(left<=0)return{label:'🔒 EXPIRED',expired:true,used:true};return{label:'👑 ACTIVE - '+left+' DAYS LEFT',expired:false,used:true};}
+  if(ticket==2){if(!first)return{label:'✅ READY',expired:false,used:false};let ft=first.firstUsedMs||new Date(first.firstUsedAt).getTime();let left=14-Math.floor((Date.now()-ft)/(1000*60*60*24));if(left<=0)return{label:'🔒 EXPIRED',expired:true,used:true};return{label:'🔵 ACTIVE - '+left+' DAYS LEFT',expired:false,used:true};}
   if(!used)return{label:'✅ READY - Will work in TEAMS!',expired:false,used:false};
   let left=30-Math.floor((Date.now()-new Date(used.usedAt).getTime())/1000);if(left<=0)return{label:'🔒 LOCKED - 30 SECONDS Finished - Click RESET!',expired:true,used:true};return{label:'USED - '+left+' SECONDS left',expired:false,used:true};
 }
@@ -48,7 +68,7 @@ async function loadCodes(){
     let valid=v.val()||{},used=u.val()||{},first=f.val()||{};let codes=Object.keys(valid);
     document.getElementById('totalCount').textContent=codes.length;
     if(!codes.length){el.innerHTML='<p class="small">No codes yet. Add one above!</p>';return;}
-    let h='';codes.forEach(code=>{let c=valid[code]||{};let info=getInfo(c.ticket,used[code],first[code]);let st=info.expired?'LOCKED':info.used?'USED':'READY';let rowCls=Number(c.ticket)==1?'banker':Number(c.ticket)==2?'premium':'trader';h+='<div class="code-row '+rowCls+'"><b id="code-'+code+'">'+maskCode(code)+'</b> ['+st+']<br>'+getName(c.ticket)+'<br><span class="expireText">'+info.label+'</span><div class="btnRow"><button class="showBtn" onclick="toggleCode(\''+code+'\',this)">SHOW</button><button class="copyBtn" onclick="copyCode(\''+code+'\')">COPY</button><button class="resetBtn" onclick="resetUsed(\''+code+'\')">RESET</button><button class="deleteBtn" onclick="deleteCode(\''+code+'\')">DELETE</button></div></div>';});
+    let h='';codes.forEach(code=>{let c=valid[code]||{};let info=getInfo(c.ticket,used[code],first[code]);let st=info.expired?'LOCKED':info.used?'USED':'READY';let rowCls=Number(c.ticket)==1?'banker':Number(c.ticket)==2?'standard':'trader';h+='<div class="code-row '+rowCls+'"><b id="code-'+code+'">'+maskCode(code)+'</b> ['+st+']<br>'+getName(c.ticket)+'<br><span class="expireText">'+info.label+'</span><div class="btnRow"><button class="showBtn" onclick="toggleCode(\''+code+'\',this)">SHOW</button><button class="copyBtn" onclick="copyCode(\''+code+'\')">COPY</button><button class="resetBtn" onclick="resetUsed(\''+code+'\')">RESET</button><button class="deleteBtn" onclick="deleteCode(\''+code+'\')">DELETE</button></div></div>';});
     el.innerHTML=h;
   }catch(e){el.innerHTML='❌ ERROR: '+e.message;}
 }
@@ -57,13 +77,4 @@ async function addCode(){
   if(!code){alert('Type code!');return;}
   try{
     await set(ref(db,'validCodes/'+code),{ticket:Number(t),createdAt:new Date().toISOString()});
-    await remove(ref(db,'usedCodes/'+code));
-    await remove(ref(db,'premiumFirstUse/'+code));
-    alert('✅ SAVED: '+code+' as '+t+' - 30 SECONDS! Now test in TEAMS!');
-    inp.value='';loadCodes();
-  }catch(e){alert('❌ Save failed: '+e.message);}
-}
-async function deleteCode(code){if(!confirm('Delete '+code+'?'))return;await Promise.all([remove(ref(db,'validCodes/'+code)),remove(ref(db,'usedCodes/'+code)),remove(ref(db,'premiumFirstUse/'+code))]);loadCodes();}
-async function resetUsed(code){await Promise.all([remove(ref(db,'usedCodes/'+code)),remove(ref(db,'premiumFirstUse/'+code))]);alert('✅ RESET: '+code+' will work again!');loadCodes();}
-async function clearUsed(){if(!confirm('Reset ALL USED?'))return;let u=await get(ref(db,'usedCodes'));let used=u.val()||{};let f=await get(ref(db,'premiumFirstUse'));let first=f.val()||{};for(const c of Object.keys(used)){await remove(ref(db,'usedCodes/'+c));}for(const c of Object.keys(first)){await remove(ref(db,'premiumFirstUse/'+c));}alert('✅ All reset!');loadCodes();}
-</script></body></html>
+   
