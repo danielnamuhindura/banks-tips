@@ -10,6 +10,7 @@ button{width:100%;padding:14px;margin:6px 0;border:none;border-radius:12px;font-
 .code-row.banker{border:3px solid #FFC107;background:#FFFBEB}
 .code-row.standard{border:3px solid #2563EB;background:#EFF6FF}
 .code-row.trader{border:3px solid #9333EA;background:#F5F3FF}
+.code-row.expiredRow{opacity:.7;border:3px solid #DC2626 !important;background:#FEE2E2 !important}
 .btnRow{display:flex;gap:6px;flex-wrap:wrap}.btnRow button{padding:10px 5px;font-size:15px;margin:0;flex:1}
 .showBtn{background:#0B1D3A}.copyBtn{background:#333}.resetBtn{background:#E67E00}.deleteBtn{background:#CC0000}
 .small{font-size:14px;text-align:center;font-weight:bold}
@@ -18,41 +19,25 @@ button{width:100%;padding:14px;margin:6px 0;border:none;border-radius:12px;font-
 <body>
 <h1 style="color:#FFD700">🦁 BANKY ADMIN - PRIVATE</h1>
 <p><span class="badge" style="background:#FFC107;color:#111">🟡 1 = BANKER - GOLD</span> <span class="badge" style="background:#2563EB;color:#fff">🔵 2 = STANDARD - BLUE</span> <span class="badge" style="background:#9333EA;color:#fff">🟣 3 = TRADE - PURPLE</span></p>
-<div id="loginBox" class="box"><h2>🔒 ENTER PIN</h2><input type="password" id="adminPass" placeholder="ENTER PIN" autocomplete="off"><button class="addBtn" onclick="login()">🔒 UNLOCK ADMIN</button><p class="small" id="dbStatus" style="color:#CC0000">Checking Database...</p><p id="dbHelp" class="small" style="display:none;color:#666">If it stays red, your file <b>lib/firebase.js</b> is missing. Admin will still unlock - codes will save in phone.</p></div>
+<div id="loginBox" class="box"><h2>🔒 ENTER PIN</h2><input type="password" id="adminPass" placeholder="ENTER PIN" autocomplete="off"><button class="addBtn" onclick="login()">🔒 UNLOCK ADMIN</button><p class="small" id="dbStatus" style="color:#CC0000">Checking Database...</p></div>
 <div id="adminBox" class="box" style="display:none">
 <button class="logoutBtn" onclick="logout()">🔒 LOGOUT</button>
 <h2>➕ ADD CODE</h2>
 <input id="newCode" placeholder="TYPE CODE - e.g. DEK, DAN, 083" style="text-transform:uppercase">
-<select id="newTicket"><option value="1">🟡 1 = BANKER - GOLD</option><option value="2">🔵 2 = STANDARD - BLUE - 2 WEEKS</option><option value="3">🟣 3 = TRADE - PURPLE</option></select>
+<select id="newTicket"><option value="1">🟡 1 = BANKER - GOLD - 30 SECONDS</option><option value="2">🔵 2 = STANDARD - BLUE - 2 WEEKS</option><option value="3">🟣 3 = TRADE - PURPLE - 30 SECONDS</option></select>
 <button class="addBtn" onclick="addCode()">✅ ADD CODE</button>
 <h2>📋 ALL CODES - <span id="totalCount">0</span></h2>
 <button class="refreshBtn" onclick="loadCodes()">REFRESH LIST</button>
 <div id="list">Loading...</div>
 <h2>🧹 CLEAN UP</h2>
-<button class="clearBtn" onclick="clearUsed()">RESET ALL USED</button>
+<button class="clearBtn" onclick="clearUsed()">RESET ALL USED - MAKE THEM WORK AGAIN</button>
 </div>
 <script type="module">
-let db=null, ref=null, get=null, set=null, remove=null, useLocal=false;
-// --- TRY FIREBASE, BUT DON'T BLOCK UNLOCK ---
-async function loadFirebase(){
-  try{
-    let m=null;
-    try{ m = await import("./lib/firebase.js"); } catch(e){ m = await import("../lib/firebase.js"); }
-    db = m.db;
-    const fb = await import("https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js");
-    ref=fb.ref; get=fb.get; set=fb.set; remove=fb.remove;
-    document.getElementById('dbStatus').textContent='✅ DATABASE CONNECTED!';
-    document.getElementById('dbStatus').style.color='#008000';
-  }catch(e){
-    useLocal=true;
-    document.getElementById('dbStatus').textContent='⚠️ DATABASE OFFLINE - Using Phone Storage - UNLOCK STILL WORKS';
-    document.getElementById('dbStatus').style.color='#E67E00';
-    document.getElementById('dbHelp').style.display='block';
-  }
-}
+let db=null,ref=null,get=null,set=null,remove=null,useLocal=false;
+async function loadFirebase(){try{let m=null;try{m=await import("./lib/firebase.js")}catch(e){m=await import("../lib/firebase.js")}db=m.db;const fb=await import("https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js");ref=fb.ref;get=fb.get;set=fb.set;remove=fb.remove;document.getElementById('dbStatus').textContent='✅ DATABASE CONNECTED!';document.getElementById('dbStatus').style.color='#008000';}catch(e){useLocal=true;document.getElementById('dbStatus').textContent='⚠️ DATABASE OFFLINE - Phone Storage - UNLOCK STILL WORKS';document.getElementById('dbStatus').style.color='#E67E00';}}
 loadFirebase();
 window.loadCodes=loadCodes;window.addCode=addCode;window.clearUsed=clearUsed;window.login=login;window.logout=logout;window.deleteCode=deleteCode;window.resetUsed=resetUsed;window.toggleCode=toggleCode;window.copyCode=copyCode;
-const _p = String.fromCharCode(66,65,78,75,89,49,50,51);
+const _p=String.fromCharCode(66,65,78,75,89,49,50,51);
 function login(){let p=document.getElementById('adminPass').value.trim();if(p===_p){document.getElementById('loginBox').style.display='none';document.getElementById('adminBox').style.display='block';document.getElementById('adminPass').value='';loadCodes();}else{alert('Wrong PIN!');}}
 function logout(){document.getElementById('adminBox').style.display='none';document.getElementById('loginBox').style.display='block';}
 function maskCode(c){return c.substring(0,3)+'••••';}
@@ -61,26 +46,31 @@ async function copyCode(code){try{await navigator.clipboard.writeText(code);aler
 function getName(t){if(t==1)return '🟡 1 = BANKER - GOLD';if(t==2)return '🔵 2 = STANDARD - BLUE';if(t==3)return '🟣 3 = TRADE - PURPLE';return 'CODE';}
 function getLocal(){try{return JSON.parse(localStorage.getItem('bankyCodes')||'{}')}catch(e){return {}}}
 function saveLocal(o){localStorage.setItem('bankyCodes',JSON.stringify(o))}
+function isExpired(c,used,first){
+  if(c.ticket==2){ if(!first) return false; let ft=first.firstUsedMs||new Date(first.firstUsedAt).getTime(); return (Date.now()-ft) > 14*24*60*60*1000; }
+  if(!used) return false;
+  return (Date.now()-new Date(used.usedAt).getTime()) > 30*1000;
+}
 async function loadCodes(){
   let el=document.getElementById('list');
-  if(useLocal||!db){let valid=getLocal();let codes=Object.keys(valid);document.getElementById('totalCount').textContent=codes.length;if(!codes.length){el.innerHTML='<p class="small">No codes yet. Add one above!</p>';return;}let h='';codes.forEach(code=>{let c=valid[code];let rowCls=c.ticket==1?'banker':c.ticket==2?'standard':'trader';h+='<div class="code-row '+rowCls+'"><b id="code-'+code+'">'+maskCode(code)+'</b> [READY - LOCAL]<br>'+getName(c.ticket)+'<div class="btnRow"><button class="showBtn" onclick="toggleCode(\''+code+'\',this)">SHOW</button><button class="copyBtn" onclick="copyCode(\''+code+'\')">COPY</button><button class="deleteBtn" onclick="deleteCode(\''+code+'\')">DELETE</button></div></div>';});el.innerHTML=h;return;}
+  if(useLocal||!db){let valid=getLocal();let codes=Object.keys(valid);document.getElementById('totalCount').textContent=codes.length;if(!codes.length){el.innerHTML='<p class="small">No codes yet.</p>';return;}let h='';codes.forEach(code=>{let c=valid[code];let used=c.used;let exp=used?true:false;let rowCls=(c.ticket==1?'banker':c.ticket==2?'standard':'trader')+(exp?' expiredRow':'');h+='<div class="code-row '+rowCls+'"><b id="code-'+code+'">'+maskCode(code)+'</b> ['+(exp?'🔒 EXPIRED ALREADY - CLICK RESET':'✅ READY')+']<br>'+getName(c.ticket)+'<br><b>'+(exp?'⏰ 30S CODE EXPIRED - Contact BANKY':'Ready to use')+'</b><div class="btnRow"><button class="showBtn" onclick="toggleCode(\''+code+'\',this)">SHOW</button><button class="copyBtn" onclick="copyCode(\''+code+'\')">COPY</button><button class="resetBtn" onclick="resetUsed(\''+code+'\')">RESET</button><button class="deleteBtn" onclick="deleteCode(\''+code+'\')">DELETE</button></div></div>';});el.innerHTML=h;return;}
   el.innerHTML='Loading...';
   try{
     let [v,u,f]=await Promise.all([get(ref(db,'validCodes')),get(ref(db,'usedCodes')),get(ref(db,'premiumFirstUse'))]);
     let valid=v.val()||{},used=u.val()||{},first=f.val()||{};let codes=Object.keys(valid);
     document.getElementById('totalCount').textContent=codes.length;
-    if(!codes.length){el.innerHTML='<p class="small">No codes yet. Add one above!</p>';return;}
-    let h='';codes.forEach(code=>{let c=valid[code]||{};let rowCls=Number(c.ticket)==1?'banker':Number(c.ticket)==2?'standard':'trader';h+='<div class="code-row '+rowCls+'"><b id="code-'+code+'">'+maskCode(code)+'</b> [READY]<br>'+getName(c.ticket)+'<div class="btnRow"><button class="showBtn" onclick="toggleCode(\''+code+'\',this)">SHOW</button><button class="copyBtn" onclick="copyCode(\''+code+'\')">COPY</button><button class="resetBtn" onclick="resetUsed(\''+code+'\')">RESET</button><button class="deleteBtn" onclick="deleteCode(\''+code+'\')">DELETE</button></div></div>';});
+    if(!codes.length){el.innerHTML='<p class="small">No codes yet.</p>';return;}
+    let h='';codes.forEach(code=>{let c=valid[code]||{};let exp=isExpired(c,used[code],first[code]);let rowCls=(Number(c.ticket)==1?'banker':Number(c.ticket)==2?'standard':'trader')+(exp?' expiredRow':'');h+='<div class="code-row '+rowCls+'"><b id="code-'+code+'">'+maskCode(code)+'</b> ['+(exp?'🔒 EXPIRED ALREADY':'✅ READY')+']<br>'+getName(c.ticket)+'<br><b>'+(exp?'⏰ 30S CODE EXPIRED - Click RESET to make it work again':'Ready to use')+'</b><div class="btnRow"><button class="showBtn" onclick="toggleCode(\''+code+'\',this)">SHOW</button><button class="copyBtn" onclick="copyCode(\''+code+'\')">COPY</button><button class="resetBtn" onclick="resetUsed(\''+code+'\')">RESET</button><button class="deleteBtn" onclick="deleteCode(\''+code+'\')">DELETE</button></div></div>';});
     el.innerHTML=h;
   }catch(e){el.innerHTML='❌ ERROR: '+e.message;}
 }
 async function addCode(){
   let inp=document.getElementById('newCode');let code=inp.value.trim().toUpperCase().replace(/\s/g,'');let t=document.getElementById('newTicket').value;
   if(!code){alert('Type code!');return;}
-  if(useLocal||!db){let o=getLocal();o[code]={ticket:Number(t)};saveLocal(o);alert('✅ SAVED (Phone): '+code);inp.value='';loadCodes();return;}
+  if(useLocal||!db){let o=getLocal();o[code]={ticket:Number(t),used:false};saveLocal(o);alert('✅ SAVED: '+code);inp.value='';loadCodes();return;}
   try{await set(ref(db,'validCodes/'+code),{ticket:Number(t),createdAt:new Date().toISOString()});await remove(ref(db,'usedCodes/'+code));await remove(ref(db,'premiumFirstUse/'+code));alert('✅ SAVED: '+code);inp.value='';loadCodes();}catch(e){alert('❌ Save failed: '+e.message);}
 }
 async function deleteCode(code){if(!confirm('Delete '+code+'?'))return;if(useLocal||!db){let o=getLocal();delete o[code];saveLocal(o);loadCodes();return;}await Promise.all([remove(ref(db,'validCodes/'+code)),remove(ref(db,'usedCodes/'+code)),remove(ref(db,'premiumFirstUse/'+code))]);loadCodes();}
-async function resetUsed(code){if(useLocal||!db){alert('✅ RESET');loadCodes();return;}await Promise.all([remove(ref(db,'usedCodes/'+code)),remove(ref(db,'premiumFirstUse/'+code))]);alert('✅ RESET');loadCodes();}
-async function clearUsed(){if(!confirm('Reset ALL?'))return;if(useLocal||!db){saveLocal({});loadCodes();return;}let u=await get(ref(db,'usedCodes'));let used=u.val()||{};for(const c of Object.keys(used)){await remove(ref(db,'usedCodes/'+c));}alert('✅ All reset!');loadCodes();}
+async function resetUsed(code){if(useLocal||!db){let o=getLocal();if(o[code])o[code].used=false;saveLocal(o);alert('✅ RESET: '+code+' will work again!');loadCodes();return;}await Promise.all([remove(ref(db,'usedCodes/'+code)),remove(ref(db,'premiumFirstUse/'+code))]);alert('✅ RESET: '+code+' will work again!');loadCodes();}
+async function clearUsed(){if(!confirm('Reset ALL USED?'))return;if(useLocal||!db){let o=getLocal();Object.keys(o).forEach(k=>o[k].used=false);saveLocal(o);loadCodes();return;}let u=await get(ref(db,'usedCodes'));let used=u.val()||{};for(const c of Object.keys(used)){await remove(ref(db,'usedCodes/'+c));}let f=await get(ref(db,'premiumFirstUse'));let first=f.val()||{};for(const c of Object.keys(first)){await remove(ref(db,'premiumFirstUse/'+c));}alert('✅ All reset!');loadCodes();}
 </script></body></html>
