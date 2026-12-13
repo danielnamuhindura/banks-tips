@@ -1,13 +1,67 @@
 <!DOCTYPE html>
-<html><head><meta name="viewport" content="width=device-width, initial-scale=1"><title>BANKS TIPS</title>
-<style>body{font-family:Arial;margin:0;background:#0b3d91;text-align:center;padding:10px;color:white}.top{background:white;color:#0b3d91;padding:18px;border-radius:18px;max-width:650px;margin:10px auto}.card{background:white;color:#333;margin:15px auto;padding:20px;border-radius:15px;max-width:650px;text-align:left;min-height:120px}.card h2{margin:0;color:#0b3d91}.empty{background:#f1f1f1;border:2px dashed #ccc;padding:30px;border-radius:10px;text-align:center;color:#999;margin-top:15px;font-size:16px}input{width:90%;padding:12px;margin-top:10px;font-size:18px;text-align:center;border:2px solid #0b3d91;border-radius:10px}button{width:95%;padding:13px;margin-top:10px;background:#0b3d91;color:white;border:none;border-radius:10px;font-size:18px;font-weight:bold}.backBtn{display:block;background:#FFD700!important;color:#0b3d91!important;padding:16px;border-radius:12px;text-decoration:none;font-weight:bold;font-size:19px;margin-top:12px;border:3px solid #0b3d91}</style></head>
+<html><head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BANKS TIPS - Teams</title>
+<style>
+body{font-family:Arial;margin:0;background:#0b3d91;text-align:center;padding:10px;color:white}
+.top{background:white;color:#0b3d91;padding:18px;border-radius:18px;max-width:650px;margin:10px auto}
+.world{background:#FFC107;color:#111;padding:8px 12px;border-radius:99px;font-size:12px;font-weight:900;display:inline-block}
+.card{background:white;color:#333;margin:15px auto;padding:20px;border-radius:15px;max-width:650px;text-align:left}
+.card h2{margin:0;color:#0b3d91}
+.empty{background:#f1f1f1;border:2px dashed #ccc;padding:25px;border-radius:10px;text-align:center;color:#999;margin-top:12px;font-size:16px}
+input{width:90%;padding:12px;margin-top:10px;font-size:18px;text-align:center;border:2px solid #0b3d91;border-radius:10px}
+button{width:95%;padding:13px;margin-top:10px;background:#0b3d91;color:white;border:none;border-radius:10px;font-size:18px;font-weight:bold}
+.backBtn{display:block;background:#FFD700!important;color:#0b3d91!important;padding:14px;border-radius:12px;text-decoration:none;font-weight:bold;font-size:18px;margin-top:12px}
+.wa{display:block;background:#22C55E;color:#fff;padding:14px;border-radius:12px;text-decoration:none;font-weight:bold;margin:12px auto;max-width:650px}
+#install{display:none;background:#0b3d91;color:#fff;border:none;width:95%;padding:13px;border-radius:10px;font-weight:bold;margin-top:10px}
+.hidden{display:none}
+</style>
+<link rel="manifest" href="manifest.json">
+</head>
 <body>
-<div class="top"><h1>🦁 BANKS TIPS ⭐</h1><p><b>Hi, I'm BANKY!</b></p><a href="index.html" class="backBtn">⬅️ BACK TO MAIN WEBSITE</a></div>
 
-<div class="card"><h2>1.</h2><div class="empty">EMPTY - No Ticket Yet</div></div>
+<div class="top">
+<h1 style="margin:0">🦁 BANKS TIPS ⭐</h1>
+<div class="world">🌍 CODES WORKING WORLDWIDE • AFRICA • AMERICA • EVERYWHERE</div>
+<p><b>Hi, I'm BANKY!</b></p>
+<button id="install">📱 INSTALL APP</button>
+<a href="index.html" class="backBtn">⬅️ BACK TO MAIN WEBSITE</a>
+</div>
 
-<div class="card"><h2>2.</h2><div class="empty">EMPTY - No Ticket Yet</div></div>
+<!-- 1. STANDARD ONLY -->
+<div class="card" style="border-left:6px solid #2563EB">
+<h2>🔵 1. STANDARD TICKET</h2>
+<input id="code1" placeholder="ENTER STANDARD CODE">
+<button style="background:#2563EB" onclick="unlock('t1','code1')">🔓 UNLOCK STANDARD ONLY</button>
+<div id="t1" class="hidden"><div class="empty">EMPTY - No Ticket Yet<br><small>Put Standard Team Here</small></div></div>
+</div>
 
-<div class="card"><h2>3.</h2><div class="empty">EMPTY - No Ticket Yet</div></div>
+<!-- 2. BANKER ONLY -->
+<div class="card" style="border:3px solid #FFC107;background:#FFFBEB">
+<h2>🟡 2. BANKER TICKET ⭐</h2>
+<input id="code2" placeholder="ENTER BANKER CODE">
+<button style="background:#FFC107;color:#111" onclick="unlock('t2','code2')">🔓 UNLOCK BANKER ONLY</button>
+<div id="t2" class="hidden"><div class="empty">EMPTY - No Ticket Yet<br><small>Put Banker Team Here</small></div></div>
+</div>
 
+<!-- 3. TRADE ONLY -->
+<div class="card" style="border-left:6px solid #9333EA">
+<h2>🟣 3. TRADE TICKET</h2>
+<input id="code3" placeholder="ENTER TRADE CODE">
+<button style="background:#9333EA" onclick="unlock('t3','code3')">🔓 UNLOCK TRADE ONLY</button>
+<div id="t3" class="hidden"><div class="empty">EMPTY - No Ticket Yet<br><small>Put Trade Team Here</small></div></div>
+</div>
+
+<a class="wa" href="https://wa.me/27836846150">💬 WhatsApp: +27 83 684 6150</a>
+<p style="font-size:12px">18+ • Play Responsibly</p>
+
+<script>
+function unlock(id,codeId){
+if(document.getElementById(codeId).value.length<3){alert('Enter your CODE first');return;}
+document.getElementById(id).classList.remove('hidden');
+}
+let p;const b=document.getElementById('install');
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();p=e;b.style.display='block';});
+b.onclick=async()=>{if(p){p.prompt();await p.userChoice;p=null;b.style.display='none';}else{alert('On phone: Tap 3 dots > Add to Home Screen');}};
+</script>
 </body></html>
