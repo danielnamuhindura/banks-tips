@@ -3,53 +3,88 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>BANKS TIPS - Teams</title>
 <style>
-body{font-family:Arial;margin:0;background:#0b3d91;text-align:center;padding:10px;color:white}
-.top{background:white;color:#0b3d91;padding:18px;border-radius:18px;max-width:650px;margin:10px auto}
-.world{background:#FFC107;color:#111;padding:8px 12px;border-radius:99px;font-size:12px;font-weight:900;display:inline-block}
-.card{background:white;color:#333;margin:15px auto;padding:20px;border-radius:15px;max-width:650px;text-align:left}
-.card h2{margin:0;color:#0b3d91}
-.empty{background:#f1f1f1;border:2px dashed #ccc;padding:25px;border-radius:10px;text-align:center;color:#999;margin-top:12px}
-input{width:90%;padding:12px;margin-top:10px;font-size:18px;text-align:center;border:2px solid #0b3d91;border-radius:10px}
-button{width:95%;padding:13px;margin-top:10px;background:#0b3d91;color:white;border:none;border-radius:10px;font-size:18px;font-weight:bold}
-.backBtn{display:block;background:#FFD700!important;color:#0b3d91!important;padding:14px;border-radius:12px;text-decoration:none;font-weight:bold;font-size:18px;margin-top:12px}
-.wa{display:block;background:#22C55E;color:#fff;padding:13px;border-radius:12px;text-decoration:none;font-weight:bold;margin-top:12px;text-align:center}
+*{box-sizing:border-box}
+body{font-family:Arial;margin:0;background:#0B1D3A;padding:12px;color:#fff}
+.top{background:#fff;color:#0B1D3A;padding:20px;border-radius:20px;max-width:520px;margin:0 auto;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.3)}
+.top h1{margin:0;font-size:28px}
+.world{background:#FFC107;color:#111;padding:8px 14px;border-radius:99px;font-size:11px;font-weight:900;display:inline-block;margin:10px 0}
+.backBtn{display:block;background:#FFD700;color:#0B1D3A;padding:14px;border-radius:12px;text-decoration:none;font-weight:900;margin-top:12px}
+#install{display:none;background:#0B1D3A;color:#fff;border:none;width:100%;padding:13px;border-radius:12px;font-weight:900;margin-top:10px}
+.wrap{max-width:520px;margin:14px auto}
+.card{background:#fff;color:#222;border-radius:20px;padding:18px;margin:14px 0;box-shadow:0 8px 20px rgba(0,0,0,.25)}
+.card h2{margin:0 0 4px;font-size:20px}
+.card p{margin:0;color:#666;font-size:13px}
+input{width:100%;padding:14px;margin-top:12px;font-size:16px;text-align:center;border:2px solid #E5E7EB;border-radius:12px;font-weight:800;letter-spacing:1px}
+.unlock{width:100%;padding:14px;margin-top:10px;border:none;border-radius:12px;font-weight:900;font-size:16px;color:#fff;cursor:pointer}
+.teamRow{background:#F8FAFC;border:1px solid #EEF2FF;padding:14px;border-radius:12px;margin:10px 0;display:flex;justify-content:space-between;align-items:center}
+.teamRow b{font-size:15px}.teamRow span{background:#DCFCE7;color:#166534;padding:5px 10px;border-radius:99px;font-size:12px;font-weight:900}
+.empty{background:#F1F5F9;border:2px dashed #CBD5E1;padding:20px;border-radius:12px;text-align:center;color:#94A3B8;margin-top:12px}
+.wa{display:block;background:#22C55E;color:#fff;padding:13px;border-radius:12px;text-decoration:none;font-weight:900;text-align:center;margin-top:12px}
 .hidden{display:none}
-#install{display:none;background:#0b3d91;color:#fff;border:none;width:95%;padding:12px;border-radius:10px;font-weight:bold;margin-top:10px}
+.badge{font-size:11px;font-weight:900;padding:4px 8px;border-radius:99px}
 </style>
-<link rel="manifest" href="manifest.json">
 </head><body>
 
 <div class="top">
-<h1 style="margin:0">🦁 BANKS TIPS ⭐</h1>
+<h1>🦁 BANKS TIPS ⭐</h1>
 <div class="world">🌍 CODES WORKING WORLDWIDE • AFRICA • AMERICA • EVERYWHERE</div>
-<p><b>Hi, I'm BANKY!</b></p>
+<p style="margin:0"><b>Hi, I'm BANKY!</b> Your tickets are ready.</p>
 <button id="install">📱 INSTALL APP</button>
-<a href="index.html" class="backBtn">⬅️ BACK TO VIEW TICKETS</a>
+<a href="index.html" class="backBtn">⬅️ BACK TO HOME</a>
 </div>
 
-<!-- STANDARD ONLY -->
-<div class="card" style="border-left:6px solid #2563EB">
-<h2>🔵 1. STANDARD TICKET</h2>
+<div class="wrap">
+
+<!-- STANDARD -->
+<div class="card" style="border-top:5px solid #2563EB">
+<div style="display:flex;justify-content:space-between"><h2>🔵 STANDARD</h2><span class="badge" style="background:#DBEAFE;color:#1E40AF">DAILY</span></div>
+<p>Daily tips • For everyone • R30 / $2</p>
 <input id="code1" placeholder="ENTER STANDARD CODE">
-<button style="background:#2563EB" onclick="unlock('t1','code1','wa1')">🔓 UNLOCK STANDARD ONLY</button>
+<button class="unlock" style="background:#2563EB" onclick="unlock('t1','code1','wa1')">🔓 UNLOCK STANDARD ONLY</button>
 <div id="t1" class="hidden">
-<div class="empty">EMPTY - Put Standard Team Here</div>
+<div class="teamRow"><b>⚽ Team 1 - Coming Soon</b><span>OPEN</span></div>
+<div class="teamRow"><b>⚽ Team 2 - Coming Soon</b><span>OPEN</span></div>
 <div id="wa1" class="hidden"><a class="wa" href="https://wa.me/27836846150">💬 Chat on WhatsApp - Standard</a></div>
 </div>
 </div>
 
-<!-- BANKER ONLY -->
-<div class="card" style="border:3px solid #FFC107;background:#FFFBEB">
-<h2>🟡 2. BANKER TICKET ⭐</h2>
+<!-- BANKER -->
+<div class="card" style="border:2px solid #FFC107;background:#FFFBEB">
+<div style="display:flex;justify-content:space-between"><h2>🟡 BANKER ⭐</h2><span class="badge" style="background:#FFC107;color:#111">MOST TRUSTED</span></div>
+<p>Safe & strong • For big amount • R30 / $2</p>
 <input id="code2" placeholder="ENTER BANKER CODE">
-<button style="background:#FFC107;color:#111" onclick="unlock('t2','code2','wa2')">🔓 UNLOCK BANKER ONLY</button>
+<button class="unlock" style="background:#FFC107;color:#111" onclick="unlock('t2','code2','wa2')">🔓 UNLOCK BANKER ONLY</button>
 <div id="t2" class="hidden">
-<div class="empty">EMPTY - Put Banker Team Here</div>
+<div class="teamRow"><b>⚽ Team 1 - Coming Soon</b><span style="background:#FEF3C7;color:#92400E">BANKER</span></div>
+<div class="teamRow"><b>⚽ Team 2 - Coming Soon</b><span style="background:#FEF3C7;color:#92400E">BANKER</span></div>
 <div id="wa2" class="hidden"><a class="wa" href="https://wa.me/27836846150">💬 Chat on WhatsApp - Banker</a></div>
 </div>
 </div>
 
-<!-- TRADE ONLY -->
-<div class="card" style="border-left:6px solid #9333EA">
-<h2>🟣 3. TRADE TICKET</h2>
-<input id="code3"
+<!-- TRADE -->
+<div class="card" style="border-top:5px solid #9333EA">
+<div style="display:flex;justify-content:space-between"><h2>🟣 TRADE</h2><span class="badge" style="background:#F3E8FF;color:#6B21A8">LONG PLAN</span></div>
+<p>2 weeks / 3 weeks / monthly • R30 / $2</p>
+<input id="code3" placeholder="ENTER TRADE CODE">
+<button class="unlock" style="background:#9333EA" onclick="unlock('t3','code3','wa3')">🔓 UNLOCK TRADE ONLY</button>
+<div id="t3" class="hidden">
+<div class="teamRow"><b>⚽ Team 1 - Coming Soon</b><span style="background:#F3E8FF;color:#6B21A8">TRADE</span></div>
+<div class="teamRow"><b>⚽ Team 2 - Coming Soon</b><span style="background:#F3E8FF;color:#6B21A8">TRADE</span></div>
+<div id="wa3" class="hidden"><a class="wa" href="https://wa.me/27836846150">💬 Chat on WhatsApp - Trade</a></div>
+</div>
+</div>
+
+<p style="text-align:center;font-size:12px;color:#CBD5E1">18+ • Play Responsibly • WhatsApp hidden until CODE unlock</p>
+</div>
+
+<script>
+function unlock(id,codeId,waId){
+if(document.getElementById(codeId).value.length<3){alert('Enter your CODE first');return;}
+document.getElementById(id).classList.remove('hidden');
+document.getElementById(waId).classList.remove('hidden');
+}
+let p;const b=document.getElementById('install');
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();p=e;b.style.display='block';});
+b.onclick=async()=>{if(p){p.prompt();await p.userChoice;p=null;b.style.display='none';}else{alert('Chrome: Tap 3 dots ⋮ > Add to Home Screen');}};
+</script>
+</body></html>
