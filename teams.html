@@ -1,67 +1,44 @@
 <!DOCTYPE html>
 <html><head>
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>BANKS TIPS - Teams</title>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>View Teams | Banks Tips</title>
 <style>
-body{font-family:Arial;margin:0;background:#0b3d91;text-align:center;padding:10px;color:white}
-.top{background:white;color:#0b3d91;padding:18px;border-radius:18px;max-width:650px;margin:10px auto}
-.world{background:#FFC107;color:#111;padding:8px 12px;border-radius:99px;font-size:12px;font-weight:900;display:inline-block}
-.card{background:white;color:#333;margin:15px auto;padding:20px;border-radius:15px;max-width:650px;text-align:left}
-.card h2{margin:0;color:#0b3d91}
-.empty{background:#f1f1f1;border:2px dashed #ccc;padding:25px;border-radius:10px;text-align:center;color:#999;margin-top:12px;font-size:16px}
-input{width:90%;padding:12px;margin-top:10px;font-size:18px;text-align:center;border:2px solid #0b3d91;border-radius:10px}
-button{width:95%;padding:13px;margin-top:10px;background:#0b3d91;color:white;border:none;border-radius:10px;font-size:18px;font-weight:bold}
-.backBtn{display:block;background:#FFD700!important;color:#0b3d91!important;padding:14px;border-radius:12px;text-decoration:none;font-weight:bold;font-size:18px;margin-top:12px}
-.wa{display:block;background:#22C55E;color:#fff;padding:14px;border-radius:12px;text-decoration:none;font-weight:bold;margin:12px auto;max-width:650px}
-#install{display:none;background:#0b3d91;color:#fff;border:none;width:95%;padding:13px;border-radius:10px;font-weight:bold;margin-top:10px}
+body{margin:0;font-family:Arial;background:#EEF2FF}
+a{text-decoration:none}
+header{background:linear-gradient(135deg,#0A1F44,#6D28D9);color:#fff;padding:22px 16px;text-align:center}
+header h1{margin:0;font-size:26px}header h1 b{color:#FFC107}
+.wrap{max-width:900px;margin:auto;padding:16px}
+.card{background:#fff;border-radius:18px;padding:20px;margin:14px 0;box-shadow:0 4px 16px rgba(0,0,0,.07)}
+input{width:100%;padding:16px;border-radius:12px;border:2px solid #E5E7EB;font-size:18px;text-align:center;font-weight:800;letter-spacing:2px}
+.btn{display:block;padding:16px;border-radius:14px;font-weight:900;text-align:center;margin:10px 0;background:#FFC107;color:#111;border:none;width:100%;font-size:16px;cursor:pointer}
+.blue{border-left:6px solid #2563EB}.gold{border:3px solid #FFC107;background:#FFFBEB}.purple{border-left:6px solid #9333EA}
+.team{background:#F8FAFC;padding:12px;border-radius:12px;margin:8px 0;font-weight:700}
 .hidden{display:none}
-</style>
-<link rel="manifest" href="manifest.json">
-</head>
-<body>
-
-<div class="top">
-<h1 style="margin:0">🦁 BANKS TIPS ⭐</h1>
-<div class="world">🌍 CODES WORKING WORLDWIDE • AFRICA • AMERICA • EVERYWHERE</div>
-<p><b>Hi, I'm BANKY!</b></p>
-<button id="install">📱 INSTALL APP</button>
-<a href="index.html" class="backBtn">⬅️ BACK TO MAIN WEBSITE</a>
+</style></head><body>
+<header><h1>BANKS <b>TIPS ⭐</b></h1><p>Enter your CODE to view teams</p></header>
+<div class="wrap">
+<a href="index.html" style="color:#0A1F44;font-weight:800">← Back To Home</a>
+<div class="card" style="text-align:center">
+<h3>🔑 ENTER YOUR CODE</h3>
+<input id="code" placeholder="ENTER CODE">
+<button class="btn" onclick="showTeams()">🔥 VIEW MY TEAMS</button>
+<p style="color:#666;font-size:13px">No CODE yet? Top-Up R30 / $2 and email proof to<br><b>BanksTips@gmail.com</b></p>
 </div>
 
-<!-- 1. STANDARD ONLY -->
-<div class="card" style="border-left:6px solid #2563EB">
-<h2>🔵 1. STANDARD TICKET</h2>
-<input id="code1" placeholder="ENTER STANDARD CODE">
-<button style="background:#2563EB" onclick="unlock('t1','code1')">🔓 UNLOCK STANDARD ONLY</button>
-<div id="t1" class="hidden"><div class="empty">EMPTY - No Ticket Yet<br><small>Put Standard Team Here</small></div></div>
+<div id="teams" class="hidden">
+<div class="card blue"><h3>🔵 STANDARD TICKET</h3><div class="team">Team 1: - Put your team here -</div><div class="team">Team 2: - Put your team here -</div><p style="color:#666;font-size:13px">You can edit teams in GitHub later.</p></div>
+
+<div class="card gold"><h3>🟡 BANKER TICKET ⭐ MOST TRUSTED</h3><div class="team">Team 1: - Put your banker team here -</div><div class="team">Team 2: - Put your banker team here -</div></div>
+
+<div class="card purple"><h3>🟣 TRADE TICKET</h3><div class="team">Team 1: - Put your trade team here -</div><div class="team">Team 2: - Put your trade team here -</div></div>
 </div>
-
-<!-- 2. BANKER ONLY -->
-<div class="card" style="border:3px solid #FFC107;background:#FFFBEB">
-<h2>🟡 2. BANKER TICKET ⭐</h2>
-<input id="code2" placeholder="ENTER BANKER CODE">
-<button style="background:#FFC107;color:#111" onclick="unlock('t2','code2')">🔓 UNLOCK BANKER ONLY</button>
-<div id="t2" class="hidden"><div class="empty">EMPTY - No Ticket Yet<br><small>Put Banker Team Here</small></div></div>
 </div>
-
-<!-- 3. TRADE ONLY -->
-<div class="card" style="border-left:6px solid #9333EA">
-<h2>🟣 3. TRADE TICKET</h2>
-<input id="code3" placeholder="ENTER TRADE CODE">
-<button style="background:#9333EA" onclick="unlock('t3','code3')">🔓 UNLOCK TRADE ONLY</button>
-<div id="t3" class="hidden"><div class="empty">EMPTY - No Ticket Yet<br><small>Put Trade Team Here</small></div></div>
-</div>
-
-<a class="wa" href="https://wa.me/27836846150">💬 WhatsApp: +27 83 684 6150</a>
-<p style="font-size:12px">18+ • Play Responsibly</p>
-
 <script>
-function unlock(id,codeId){
-if(document.getElementById(codeId).value.length<3){alert('Enter your CODE first');return;}
-document.getElementById(id).classList.remove('hidden');
+function showTeams(){
+var c=document.getElementById('code').value;
+if(c.length<3){alert('Please enter your CODE');return;}
+document.getElementById('teams').classList.remove('hidden');
+window.scrollTo(0,400);
 }
-let p;const b=document.getElementById('install');
-window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();p=e;b.style.display='block';});
-b.onclick=async()=>{if(p){p.prompt();await p.userChoice;p=null;b.style.display='none';}else{alert('On phone: Tap 3 dots > Add to Home Screen');}};
 </script>
 </body></html>
