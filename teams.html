@@ -1,30 +1,58 @@
+<!DOCTYPE html>
+<html><head><meta name="viewport" content="width=device-width, initial-scale=1"><title>BANKS TIPS - Teams</title>
+<style>
+body{font-family:Arial;margin:0;background:#0B1D3A;padding:12px;color:#fff}
+.topBanner{background:#DC2626;color:#fff;padding:16px 12px;border-radius:14px;max-width:520px;margin:0 auto 12px;text-align:center;border:3px solid #FFC107;font-weight:900;font-size:16px;line-height:1.5;position:sticky;top:8px;z-index:999}
+.top{background:#fff;color:#0B1D3A;padding:20px;border-radius:20px;max-width:520px;margin:auto;text-align:center}
+.world{background:#FFC107;color:#111;padding:8px 14px;border-radius:99px;font-size:11px;font-weight:900}
+.backBtn{display:block;background:#FFD700;color:#0B1D3A;padding:14px;border-radius:12px;text-decoration:none;font-weight:900;margin-top:12px}
+.wrap{max-width:520px;margin:14px auto}
+.card{background:#fff;color:#222;border-radius:20px;padding:18px;margin:14px 0}
+input{width:100%;padding:14px;margin-top:12px;text-align:center;border:2px solid #E5E7EB;border-radius:12px;font-weight:800}
+.unlock{width:100%;padding:14px;margin-top:10px;border:none;border-radius:12px;font-weight:900;color:#fff}
+.teamRow{background:#F8FAFC;padding:14px;border-radius:12px;margin:10px 0;display:flex;justify-content:space-between}
+.wa{display:block;background:#22C55E;color:#fff;padding:13px;border-radius:12px;text-decoration:none;font-weight:900;text-align:center;margin-top:12px}
+.hidden{display:none}
+#install{display:none;background:#0B1D3A;color:#fff;border:none;width:100%;padding:13px;border-radius:12px;font-weight:900;margin-top:10px}
+.expired{background:#FEE2E2;border:2px solid #DC2626;padding:16px;border-radius:12px;text-align:center;color:#991B1B;margin-top:12px}
+.timer{background:#111;color:#FFC107;padding:6px 12px;border-radius:99px;font-size:13px;font-weight:900;display:inline-block}
+</style></head><body>
+<div class="topBanner">⏰ 30 SECONDS ONLY!<br>📱 1 PHONE ONLY - 1 CODE = 1 TEAM ONLY<br>📸 SCREENSHOT FAST!</div>
+<div class="top"><h1 style="margin:0">🦁 BANKS TIPS ⭐</h1><div class="world">🌍 CODES WORKING WORLDWIDE</div><p><b>Hi, I'm BANKY!</b></p><button id="install">📱 INSTALL APP</button><a href="index.html" class="backBtn">⬅️ BACK TO HOME</a></div>
+<div class="wrap">
+<div class="card" style="border-top:6px solid #2563EB"><h2 style="color:#1E40AF">🔵 STANDARD TICKET</h2><input id="code1" placeholder="ENTER STANDARD CODE"><button class="unlock" style="background:#2563EB" onclick="unlock('standard','code1','t1','wa1','exp1','timer1')">🔓 UNLOCK STANDARD ONLY</button><div id="t1" class="hidden"><div style="text-align:center;margin-top:10px"><span class="timer" id="timer1"></span></div><div class="teamRow"><b>⚽ Standard Team 1</b><span style="background:#DBEAFE;color:#1E40AF;padding:5px 10px;border-radius:99px;font-size:12px;font-weight:900">STANDARD</span></div><div class="teamRow"><b>⚽ Standard Team 2</b><span style="background:#DBEAFE;color:#1E40AF;padding:5px 10px;border-radius:99px;font-size:12px;font-weight:900">STANDARD</span></div><div id="wa1" class="hidden"><a class="wa" href="https://wa.me/27836846150">💬 Chat on WhatsApp - Standard</a></div></div><div id="exp1" class="hidden expired"><b>⏰ 30S CODE EXPIRED</b><br>Contact BANKY for new code<br><small>On Device Only</small><a class="wa" href="https://wa.me/27836846150">💬 Contact BANKY For New Code</a></div></div>
+<div class="card" style="border:3px solid #FFC107;background:#FFFBEB"><h2 style="color:#92400E">🟡 BANKER TICKET ⭐</h2><input id="code2" placeholder="ENTER BANKER CODE"><button class="unlock" style="background:#FFC107;color:#111" onclick="unlock('banker','code2','t2','wa2','exp2','timer2')">🔓 UNLOCK BANKER ONLY</button><div id="t2" class="hidden"><div style="text-align:center;margin-top:10px"><span class="timer" id="timer2"></span></div><div class="teamRow"><b>⚽ Banker Team 1</b><span style="background:#FEF3C7;color:#92400E;padding:5px 10px;border-radius:99px;font-size:12px;font-weight:900">BANKER</span></div><div class="teamRow"><b>⚽ Banker Team 2</b><span style="background:#FEF3C7;color:#92400E;padding:5px 10px;border-radius:99px;font-size:12px;font-weight:900">BANKER</span></div><div id="wa2" class="hidden"><a class="wa" href="https://wa.me/27836846150">💬 Chat on WhatsApp - Banker</a></div></div><div id="exp2" class="hidden expired"><b>⏰ 30S CODE EXPIRED</b><br>Contact BANKY for new code<br><small>On Device Only</small><a class="wa" href="https://wa.me/27836846150">💬 Contact BANKY For New Code</a></div></div>
+<div class="card" style="border-top:6px solid #9333EA"><h2 style="color:#6B21A8">🟣 TRADE TICKET</h2><input id="code3" placeholder="ENTER TRADE CODE"><button class="unlock" style="background:#9333EA" onclick="unlock('trade','code3','t3','wa3','exp3','timer3')">🔓 UNLOCK TRADE ONLY</button><div id="t3" class="hidden"><div style="text-align:center;margin-top:10px"><span class="timer" id="timer3"></span></div><div class="teamRow"><b>⚽ Trade Team 1</b><span style="background:#F3E8FF;color:#6B21A8;padding:5px 10px;border-radius:99px;font-size:12px;font-weight:900">TRADE</span></div><div class="teamRow"><b>⚽ Trade Team 2</b><span style="background:#F3E8FF;color:#6B21A8;padding:5px 10px;border-radius:99px;font-size:12px;font-weight:900">TRADE</span></div><div id="wa3" class="hidden"><a class="wa" href="https://wa.me/27836846150">💬 Chat on WhatsApp - Trade</a></div></div><div id="exp3" class="hidden expired"><b>⏰ 30S CODE EXPIRED</b><br>Contact BANKY for new code<br><small>On Device Only</small><a class="wa" href="https://wa.me/27836846150">💬 Contact BANKY For New Code</a></div></div>
+<p style="text-align:center;font-size:12px;color:#CBD5E1">18+ • Play Responsibly • Device Only</p>
+</div>
 <script type="module">
-import { db } from "./lib/firebase.js";
-import { ref, get, set } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
-
+let db=null, ref=null, get=null, set=null;
+async function loadFirebase(){
+  try{
+    let m=null;
+    try{ m = await import("./lib/firebase.js"); }
+    catch(e){ m = await import("../lib/firebase.js"); }
+    db = m.db;
+    const fb = await import("https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js");
+    ref = fb.ref; get = fb.get; set = fb.set;
+  }catch(e){ console.log("Firebase offline", e); }
+}
+loadFirebase();
 window.unlock = async function(type, codeId, boxId, waId, expId, timerId){
   let code = document.getElementById(codeId).value.trim().toUpperCase();
   if(code.length < 3){ alert('Enter your CODE first'); return; }
-
-  // 1 = BANKER, 2 = STANDARD, 3 = TRADE
+  if(!db){ alert('❌ DATABASE NOT CONNECTED - Refresh page'); return; }
   let wantTicket = type === 'banker' ? 1 : type === 'standard' ? 2 : 3;
-
   try{
-    // CHECK FIREBASE - does this code exist?
     let snap = await get(ref(db, 'validCodes/' + code));
     if(!snap.exists()){ alert('❌ Wrong CODE! Contact BANKY'); return; }
     let data = snap.val();
-
-    // CHECK TICKET - is this code for THIS ticket?
     if(Number(data.ticket) !== wantTicket){
-      if(Number(data.ticket) === 1) alert('❌ This is a BANKER code! Put it in BANKER box, not here.');
-      if(Number(data.ticket) === 2) alert('❌ This is a STANDARD code! Put it in STANDARD box, not here.');
-      if(Number(data.ticket) === 3) alert('❌ This is a TRADE code! Put it in TRADE box, not here.');
+      if(Number(data.ticket) === 1) alert('❌ This is a BANKER code! Put it in BANKER box.');
+      if(Number(data.ticket) === 2) alert('❌ This is a STANDARD code! Put it in STANDARD box.');
+      if(Number(data.ticket) === 3) alert('❌ This is a TRADE code! Put it in TRADE box.');
       return;
     }
-
-    // CHECK IF ALREADY USED - 1 code = 1 phone
-    let usedSnap = await get(ref(db, 'usedCodes/' + code));
     let firstSnap = await get(ref(db, 'premiumFirstUse/' + code));
     let limit = (type === 'standard') ? 14*24*60*60*1000 : 30*1000;
     let first = firstSnap.val() ? (firstSnap.val().firstUsedMs || new Date(firstSnap.val().firstUsedAt).getTime()) : null;
@@ -34,8 +62,6 @@ window.unlock = async function(type, codeId, boxId, waId, expId, timerId){
       await set(ref(db, 'usedCodes/' + code), { usedAt: new Date(first).toISOString() });
     }
     if(limit - (Date.now() - first) <= 0){ showExpired(boxId, expId); return; }
-
-    // OPEN ONLY THIS ONE TICKET
     ['t1','t2','t3'].forEach(id=>{ if(id!==boxId) document.getElementById(id).classList.add('hidden'); });
     ['exp1','exp2','exp3'].forEach(id=>{ if(id!==expId) document.getElementById(id).classList.add('hidden'); });
     document.getElementById(boxId).classList.remove('hidden');
@@ -48,16 +74,13 @@ window.unlock = async function(type, codeId, boxId, waId, expId, timerId){
       if(type==='standard'){ document.getElementById(timerId).textContent='⏳ '+Math.floor(l/(1000*60*60*24))+' DAYS LEFT - Device Only'; }
       else{ document.getElementById(timerId).textContent='⏳ '+Math.ceil(l/1000)+' SECONDS LEFT - Device Only'; }
     },500);
-
   }catch(e){ alert('❌ DATABASE ERROR: '+e.message); }
 }
-
 window.showExpired = function(boxId,expId){
   document.getElementById(boxId).classList.add('hidden');
   document.getElementById(expId).classList.remove('hidden');
 }
-
 let p; const b=document.getElementById('install');
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();p=e;b.style.display='block';});
 b.onclick=async()=>{ if(p){ p.prompt(); await p.userChoice; p=null; } else{ alert('Chrome: 3 dots ⋮ > Add to Home Screen'); } };
-</script>
+</script></body></html>
