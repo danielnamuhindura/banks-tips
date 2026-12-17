@@ -1,76 +1,104 @@
 <!DOCTYPE html>
-<html><head><meta name="viewport" content="width=device-width, initial-scale=1"><title>ADMIN - BANKY ONLY</title>
+<html><head><meta name="viewport" content="width=device-width, initial-scale=1"><title>BANKS TIPS - Teams</title>
 <style>
-body{font-family:Arial;background:#0B1D3A;color:white;padding:12px;text-align:center}
-.box{background:white;color:black;max-width:650px;margin:12px auto;padding:18px;border-radius:18px;text-align:left}
-input,select{width:100%;padding:14px;margin:6px 0;font-size:18px;border:2px solid #E5E7EB;border-radius:12px;box-sizing:border-box}
-button{width:100%;padding:14px;margin:6px 0;border:none;border-radius:12px;font-size:18px;font-weight:bold;cursor:pointer;color:white}
-.addBtn{background:#0B1D3A}.logoutBtn{background:#CC0000}.refreshBtn{background:#0B1D3A}.clearBtn{background:#CC0000}
-.code-row{padding:14px;border-radius:14px;margin:10px 0}
-.code-row.banker{border:3px solid #FFC107;background:#FFFBEB}
-.code-row.standard{border:3px solid #2563EB;background:#EFF6FF}
-.code-row.trader{border:3px solid #9333EA;background:#F5F3FF}
-.code-row.expiredRow{opacity:.7;border:3px solid #DC2626 !important;background:#FEE2E2 !important}
-.btnRow{display:flex;gap:6px;flex-wrap:wrap}.btnRow button{padding:10px 5px;font-size:15px;margin:0;flex:1}
-.showBtn{background:#0B1D3A}.copyBtn{background:#333}.resetBtn{background:#E67E00}.deleteBtn{background:#CC0000}
-.small{font-size:14px;text-align:center;font-weight:bold}
-.badge{display:inline-block;padding:4px 10px;border-radius:99px;font-size:12px;font-weight:900}
-</style></head>
-<body>
-<h1 style="color:#FFD700">🦁 BANKY ADMIN - PRIVATE</h1>
-<p><span class="badge" style="background:#FFC107;color:#111">🟡 1 = BANKER - GOLD</span> <span class="badge" style="background:#2563EB;color:#fff">🔵 2 = STANDARD - BLUE</span> <span class="badge" style="background:#9333EA;color:#fff">🟣 3 = TRADE - PURPLE</span></p>
-<div id="loginBox" class="box"><h2>🔒 ENTER PIN</h2><input type="password" id="adminPass" placeholder="ENTER PIN" autocomplete="off"><button class="addBtn" onclick="login()">🔒 UNLOCK ADMIN</button><p class="small" id="dbStatus" style="color:#CC0000">Checking Database...</p></div>
-<div id="adminBox" class="box" style="display:none">
-<button class="logoutBtn" onclick="logout()">🔒 LOGOUT</button>
-<h2>➕ ADD CODE</h2>
-<input id="newCode" placeholder="TYPE CODE - e.g. DEK, DAN, 083" style="text-transform:uppercase">
-<select id="newTicket"><option value="1">🟡 1 = BANKER - GOLD - 30 SECONDS</option><option value="2">🔵 2 = STANDARD - BLUE - 2 WEEKS</option><option value="3">🟣 3 = TRADE - PURPLE - 30 SECONDS</option></select>
-<button class="addBtn" onclick="addCode()">✅ ADD CODE</button>
-<h2>📋 ALL CODES - <span id="totalCount">0</span></h2>
-<button class="refreshBtn" onclick="loadCodes()">REFRESH LIST</button>
-<div id="list">Loading...</div>
-<h2>🧹 CLEAN UP</h2>
-<button class="clearBtn" onclick="clearUsed()">RESET ALL USED - MAKE THEM WORK AGAIN</button>
+body{font-family:Arial;margin:0;background:#0B1D3A;padding:12px;color:#fff}
+.topBanner{background:#DC2626;color:#fff;padding:16px 12px;border-radius:14px;max-width:520px;margin:0 auto 12px;text-align:center;border:3px solid #FFC107;font-weight:900;font-size:16px;line-height:1.5;position:sticky;top:8px;z-index:999}
+.top{background:#fff;color:#0B1D3A;padding:20px;border-radius:20px;max-width:520px;margin:auto;text-align:center}
+.world{background:#FFC107;color:#111;padding:8px 14px;border-radius:99px;font-size:11px;font-weight:900}
+.backBtn{display:block;background:#FFD700;color:#0B1D3A;padding:14px;border-radius:12px;text-decoration:none;font-weight:900;margin-top:12px}
+.wrap{max-width:520px;margin:14px auto}
+.card{background:#fff;color:#222;border-radius:20px;padding:18px;margin:14px 0}
+input{width:100%;padding:14px;margin-top:12px;text-align:center;border:2px solid #E5E7EB;border-radius:12px;font-weight:800}
+.unlock{width:100%;padding:14px;margin-top:10px;border:none;border-radius:12px;font-weight:900;color:#fff}
+.teamRow{background:#F8FAFC;padding:14px;border-radius:12px;margin:10px 0;display:flex;justify-content:space-between}
+.leg{background:#F5F3FF;padding:10px 12px;border-radius:10px;margin:6px 0;display:flex;justify-content:space-between;align-items:center;font-size:14px;text-align:left}
+.leg b{flex:1}
+.leg span{background:#9333EA;color:#fff;padding:4px 8px;border-radius:99px;font-size:12px;font-weight:900;margin-left:6px;white-space:nowrap}
+.totalBox{background:#9333EA;color:#fff;padding:14px;border-radius:12px;text-align:center;margin-top:10px}
+.wa{display:block;background:#22C55E;color:#fff;padding:13px;border-radius:12px;text-decoration:none;font-weight:900;text-align:center;margin-top:12px}
+.hidden{display:none}
+#install{display:none;background:#0B1D3A;color:#fff;border:none;width:100%;padding:13px;border-radius:12px;font-weight:900;margin-top:10px}
+.expired{background:#FEE2E2;border:2px solid #DC2626;padding:16px;border-radius:12px;text-align:center;color:#991B1B;margin-top:12px}
+.timer{background:#111;color:#FFC107;padding:6px 12px;border-radius:99px;font-size:13px;font-weight:900;display:inline-block}
+</style></head><body>
+<div class="topBanner">⏰ 30 SECONDS ONLY!<br>📱 1 PHONE ONLY - 1 CODE = 1 TEAM ONLY<br>📸 SCREENSHOT FAST!</div>
+<div class="top"><h1 style="margin:0">🦁 BANKS TIPS ⭐</h1><div class="world">🌍 CODES WORKING WORLDWIDE</div><p><b>Hi, I'm BANKY!</b></p><button id="install">📱 INSTALL APP</button><a href="index.html" class="backBtn">⬅️ BACK TO HOME</a></div>
+<div class="wrap">
+<div class="card" style="border-top:6px solid #2563EB"><h2 style="color:#1E40AF">🔵 STANDARD TICKET</h2><input type="password" id="code1" placeholder="ENTER STANDARD CODE" autocomplete="off"><button class="unlock" style="background:#2563EB" onclick="unlock('standard','code1','t1','wa1','exp1','timer1')">🔓 UNLOCK STANDARD ONLY</button><div id="t1" class="hidden"><div style="text-align:center;margin-top:10px"><span class="timer" id="timer1"></span></div><div class="teamRow"><b>⚽ Standard Team 1</b><span style="background:#DBEAFE;color:#1E40AF;padding:5px 10px;border-radius:99px;font-size:12px;font-weight:900">STANDARD</span></div><div class="teamRow"><b>⚽ Standard Team 2</b><span style="background:#DBEAFE;color:#1E40AF;padding:5px 10px;border-radius:99px;font-size:12px;font-weight:900">STANDARD</span></div><div id="wa1" class="hidden"><a class="wa" href="https://wa.me/27836846150">💬 Chat on WhatsApp - Standard</a></div></div><div id="exp1" class="hidden expired"><b>⏰ 30S CODE EXPIRED</b><br>Contact BANKY for new code<br><small>On Device Only</small><a class="wa" href="https://wa.me/27836846150">💬 Contact BANKY For New Code</a></div></div>
+<div class="card" style="border:3px solid #FFC107;background:#FFFBEB"><h2 style="color:#92400E">🟡 BANKER TICKET ⭐</h2><input type="password" id="code2" placeholder="ENTER BANKER CODE" autocomplete="off"><button class="unlock" style="background:#FFC107;color:#111" onclick="unlock('banker','code2','t2','wa2','exp2','timer2')">🔓 UNLOCK BANKER ONLY</button><div id="t2" class="hidden"><div style="text-align:center;margin-top:10px"><span class="timer" id="timer2"></span></div><div class="teamRow"><b>⚽ Banker Team 1</b><span style="background:#FEF3C7;color:#92400E;padding:5px 10px;border-radius:99px;font-size:12px;font-weight:900">BANKER</span></div><div class="teamRow"><b>⚽ Banker Team 2</b><span style="background:#FEF3C7;color:#92400E;padding:5px 10px;border-radius:99px;font-size:12px;font-weight:900">BANKER</span></div><div id="wa2" class="hidden"><a class="wa" href="https://wa.me/27836846150">💬 Chat on WhatsApp - Banker</a></div></div><div id="exp2" class="hidden expired"><b>⏰ 30S CODE EXPIRED</b><br>Contact BANKY for new code<br><small>On Device Only</small><a class="wa" href="https://wa.me/27836846150">💬 Contact BANKY For New Code</a></div></div>
+<div class="card" style="border-top:6px solid #9333EA"><h2 style="color:#6B21A8">🟣 TRADE TICKET</h2><input type="password" id="code3" placeholder="ENTER TRADE CODE" autocomplete="off"><button class="unlock" style="background:#9333EA" onclick="unlock('trade','code3','t3','wa3','exp3','timer3')">🔓 UNLOCK TRADE ONLY</button><div id="t3" class="hidden"><div style="text-align:center;margin-top:10px"><span class="timer" id="timer3"></span></div>
+<div style="background:#F5F3FF;padding:14px;border-radius:14px;border:2px solid #9333EA;margin-top:10px;text-align:left">
+<b style="color:#6B21A8;font-size:16px">🟣 TRADE TEAM 1 - UEFA CONFERENCE LEAGUE</b><br><small>📅 TODAY 22:00 • Over 10.5 Total Corners • 7 Legs</small>
+<div class="leg"><b>⚽ Atalanta vs Mjallby<br><small>Over 10.5 Corners</small></b><span>2.24</span></div>
+<div class="leg"><b>⚽ Ajax vs Getafe<br><small>Over 10.5 Corners</small></b><span>2.16</span></div>
+<div class="leg"><b>⚽ Braga vs Egnatia<br><small>Over 10.5 Corners</small></b><span>2.47</span></div>
+<div class="leg"><b>⚽ Pafos vs Hearts<br><small>Over 10.5 Corners</small></b><span>2.21</span></div>
+<div class="leg"><b>⚽ Gent vs Brann<br><small>Over 10.5 Corners</small></b><span>1.87</span></div>
+<div class="leg"><b>⚽ Crvena Zvezda vs Trabzonspor<br><small>Over 10.5 Corners</small></b><span>2.21</span></div>
+<div class="leg"><b>⚽ Midtjylland vs Hajduk Split<br><small>Over 10.5 Corners</small></b><span>2.38</span></div>
+<div class="totalBox"><b>TOTAL ODDS: 259.77</b><br>R50 ➡️ R14,417.66<br><small>⚠️ TRADE = HIGH RISK / HIGH RETURN • 18+ Play Responsibly</small></div>
+</div>
+<div class="teamRow"><b>⚽ Trade Team 2 - Coming Soon</b><span style="background:#F3E8FF;color:#6B21A8;padding:5px 10px;border-radius:99px;font-size:12px;font-weight:900">TRADE</span></div>
+<div id="wa3" class="hidden"><a class="wa" href="https://wa.me/27836846150">💬 Chat on WhatsApp - Trade</a></div></div><div id="exp3" class="hidden expired"><b>⏰ 30S CODE EXPIRED</b><br>Contact BANKY for new code<br><small>On Device Only</small><a class="wa" href="https://wa.me/27836846150">💬 Contact BANKY For New Code</a></div></div>
+<p style="text-align:center;font-size:12px;color:#CBD5E1">18+ • Play Responsibly • Device Only</p>
 </div>
 <script type="module">
-let db=null,ref=null,get=null,set=null,remove=null,useLocal=false;
-async function loadFirebase(){try{let m=null;try{m=await import("./lib/firebase.js")}catch(e){m=await import("../lib/firebase.js")}db=m.db;const fb=await import("https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js");ref=fb.ref;get=fb.get;set=fb.set;remove=fb.remove;document.getElementById('dbStatus').textContent='✅ DATABASE CONNECTED!';document.getElementById('dbStatus').style.color='#008000';}catch(e){useLocal=true;document.getElementById('dbStatus').textContent='⚠️ DATABASE OFFLINE - Phone Storage - UNLOCK STILL WORKS';document.getElementById('dbStatus').style.color='#E67E00';}}
-loadFirebase();
-window.loadCodes=loadCodes;window.addCode=addCode;window.clearUsed=clearUsed;window.login=login;window.logout=logout;window.deleteCode=deleteCode;window.resetUsed=resetUsed;window.toggleCode=toggleCode;window.copyCode=copyCode;
-const _p=String.fromCharCode(66,65,78,75,89,49,50,51);
-function login(){let p=document.getElementById('adminPass').value.trim();if(p===_p){document.getElementById('loginBox').style.display='none';document.getElementById('adminBox').style.display='block';document.getElementById('adminPass').value='';loadCodes();}else{alert('Wrong PIN!');}}
-function logout(){document.getElementById('adminBox').style.display='none';document.getElementById('loginBox').style.display='block';}
-function maskCode(c){return c.substring(0,3)+'••••';}
-function toggleCode(code,btn){let el=document.getElementById('code-'+code);if(el.textContent.includes('•')){el.textContent=code;btn.textContent='HIDE';}else{el.textContent=maskCode(code);btn.textContent='SHOW';}}
-async function copyCode(code){try{await navigator.clipboard.writeText(code);alert('Copied: '+code);}catch(e){alert('Code: '+code);}}
-function getName(t){if(t==1)return '🟡 1 = BANKER - GOLD';if(t==2)return '🔵 2 = STANDARD - BLUE';if(t==3)return '🟣 3 = TRADE - PURPLE';return 'CODE';}
-function getLocal(){try{return JSON.parse(localStorage.getItem('bankyCodes')||'{}')}catch(e){return {}}}
-function saveLocal(o){localStorage.setItem('bankyCodes',JSON.stringify(o))}
-function isExpired(c,used,first){
-  if(c.ticket==2){ if(!first) return false; let ft=first.firstUsedMs||new Date(first.firstUsedAt).getTime(); return (Date.now()-ft) > 14*24*60*60*1000; }
-  if(!used) return false;
-  return (Date.now()-new Date(used.usedAt).getTime()) > 30*1000;
-}
-async function loadCodes(){
-  let el=document.getElementById('list');
-  if(useLocal||!db){let valid=getLocal();let codes=Object.keys(valid);document.getElementById('totalCount').textContent=codes.length;if(!codes.length){el.innerHTML='<p class="small">No codes yet.</p>';return;}let h='';codes.forEach(code=>{let c=valid[code];let used=c.used;let exp=used?true:false;let rowCls=(c.ticket==1?'banker':c.ticket==2?'standard':'trader')+(exp?' expiredRow':'');h+='<div class="code-row '+rowCls+'"><b id="code-'+code+'">'+maskCode(code)+'</b> ['+(exp?'🔒 EXPIRED ALREADY - CLICK RESET':'✅ READY')+']<br>'+getName(c.ticket)+'<br><b>'+(exp?'⏰ 30S CODE EXPIRED - Contact BANKY':'Ready to use')+'</b><div class="btnRow"><button class="showBtn" onclick="toggleCode(\''+code+'\',this)">SHOW</button><button class="copyBtn" onclick="copyCode(\''+code+'\')">COPY</button><button class="resetBtn" onclick="resetUsed(\''+code+'\')">RESET</button><button class="deleteBtn" onclick="deleteCode(\''+code+'\')">DELETE</button></div></div>';});el.innerHTML=h;return;}
-  el.innerHTML='Loading...';
+let db=null, ref=null, get=null, set=null;
+async function loadFirebase(){
   try{
-    let [v,u,f]=await Promise.all([get(ref(db,'validCodes')),get(ref(db,'usedCodes')),get(ref(db,'premiumFirstUse'))]);
-    let valid=v.val()||{},used=u.val()||{},first=f.val()||{};let codes=Object.keys(valid);
-    document.getElementById('totalCount').textContent=codes.length;
-    if(!codes.length){el.innerHTML='<p class="small">No codes yet.</p>';return;}
-    let h='';codes.forEach(code=>{let c=valid[code]||{};let exp=isExpired(c,used[code],first[code]);let rowCls=(Number(c.ticket)==1?'banker':Number(c.ticket)==2?'standard':'trader')+(exp?' expiredRow':'');h+='<div class="code-row '+rowCls+'"><b id="code-'+code+'">'+maskCode(code)+'</b> ['+(exp?'🔒 EXPIRED ALREADY':'✅ READY')+']<br>'+getName(c.ticket)+'<br><b>'+(exp?'⏰ 30S CODE EXPIRED - Click RESET to make it work again':'Ready to use')+'</b><div class="btnRow"><button class="showBtn" onclick="toggleCode(\''+code+'\',this)">SHOW</button><button class="copyBtn" onclick="copyCode(\''+code+'\')">COPY</button><button class="resetBtn" onclick="resetUsed(\''+code+'\')">RESET</button><button class="deleteBtn" onclick="deleteCode(\''+code+'\')">DELETE</button></div></div>';});
-    el.innerHTML=h;
-  }catch(e){el.innerHTML='❌ ERROR: '+e.message;}
+    let m=null;
+    try{ m = await import("./lib/firebase.js"); }
+    catch(e){ m = await import("../lib/firebase.js"); }
+    db = m.db;
+    const fb = await import("https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js");
+    ref = fb.ref; get = fb.get; set = fb.set;
+  }catch(e){ console.log("Firebase offline", e); }
 }
-async function addCode(){
-  let inp=document.getElementById('newCode');let code=inp.value.trim().toUpperCase().replace(/\s/g,'');let t=document.getElementById('newTicket').value;
-  if(!code){alert('Type code!');return;}
-  if(useLocal||!db){let o=getLocal();o[code]={ticket:Number(t),used:false};saveLocal(o);alert('✅ SAVED: '+code);inp.value='';loadCodes();return;}
-  try{await set(ref(db,'validCodes/'+code),{ticket:Number(t),createdAt:new Date().toISOString()});await remove(ref(db,'usedCodes/'+code));await remove(ref(db,'premiumFirstUse/'+code));alert('✅ SAVED: '+code);inp.value='';loadCodes();}catch(e){alert('❌ Save failed: '+e.message);}
+loadFirebase();
+window.unlock = async function(type, codeId, boxId, waId, expId, timerId){
+  let code = document.getElementById(codeId).value.trim().toUpperCase();
+  if(code.length < 3){ alert('Enter your CODE first'); return; }
+  if(!db){ alert('❌ DATABASE NOT CONNECTED - Refresh page'); return; }
+  let wantTicket = type === 'banker' ? 1 : type === 'standard' ? 2 : 3;
+  try{
+    let snap = await get(ref(db, 'validCodes/' + code));
+    if(!snap.exists()){ alert('❌ Wrong CODE! Contact BANKY'); return; }
+    let data = snap.val();
+    if(Number(data.ticket) !== wantTicket){
+      if(Number(data.ticket) === 1) alert('❌ This is a BANKER code! Put it in BANKER box.');
+      if(Number(data.ticket) === 2) alert('❌ This is a STANDARD code! Put it in STANDARD box.');
+      if(Number(data.ticket) === 3) alert('❌ This is a TRADE code! Put it in TRADE box.');
+      return;
+    }
+    let firstSnap = await get(ref(db, 'premiumFirstUse/' + code));
+    let limit = (type === 'standard') ? 14*24*60*60*1000 : 30*1000;
+    let first = firstSnap.val() ? (firstSnap.val().firstUsedMs || new Date(firstSnap.val().firstUsedAt).getTime()) : null;
+    if(!first){
+      first = Date.now();
+      await set(ref(db, 'premiumFirstUse/' + code), { firstUsedAt: new Date(first).toISOString(), firstUsedMs: first });
+      await set(ref(db, 'usedCodes/' + code), { usedAt: new Date(first).toISOString() });
+    }
+    if(limit - (Date.now() - first) <= 0){ showExpired(boxId, expId); return; }
+    ['t1','t2','t3'].forEach(id=>{ if(id!==boxId) document.getElementById(id).classList.add('hidden'); });
+    ['exp1','exp2','exp3'].forEach(id=>{ if(id!==expId) document.getElementById(id).classList.add('hidden'); });
+    document.getElementById(boxId).classList.remove('hidden');
+    document.getElementById(waId).classList.remove('hidden');
+    document.getElementById(expId).classList.add('hidden');
+    document.getElementById(codeId).value = '';
+    clearInterval(window['iv_'+type]);
+    window['iv_'+type]=setInterval(()=>{
+      let l=limit-(Date.now()-first);
+      if(l<=0){ clearInterval(window['iv_'+type]); showExpired(boxId,expId); return; }
+      if(type==='standard'){ document.getElementById(timerId).textContent='⏳ '+Math.floor(l/(1000*60*60*24))+' DAYS LEFT - Device Only'; }
+      else{ document.getElementById(timerId).textContent='⏳ '+Math.ceil(l/1000)+' SECONDS LEFT - Device Only'; }
+    },500);
+  }catch(e){ alert('❌ DATABASE ERROR: '+e.message); }
 }
-async function deleteCode(code){if(!confirm('Delete '+code+'?'))return;if(useLocal||!db){let o=getLocal();delete o[code];saveLocal(o);loadCodes();return;}await Promise.all([remove(ref(db,'validCodes/'+code)),remove(ref(db,'usedCodes/'+code)),remove(ref(db,'premiumFirstUse/'+code))]);loadCodes();}
-async function resetUsed(code){if(useLocal||!db){let o=getLocal();if(o[code])o[code].used=false;saveLocal(o);alert('✅ RESET: '+code+' will work again!');loadCodes();return;}await Promise.all([remove(ref(db,'usedCodes/'+code)),remove(ref(db,'premiumFirstUse/'+code))]);alert('✅ RESET: '+code+' will work again!');loadCodes();}
-async function clearUsed(){if(!confirm('Reset ALL USED?'))return;if(useLocal||!db){let o=getLocal();Object.keys(o).forEach(k=>o[k].used=false);saveLocal(o);loadCodes();return;}let u=await get(ref(db,'usedCodes'));let used=u.val()||{};for(const c of Object.keys(used)){await remove(ref(db,'usedCodes/'+c));}let f=await get(ref(db,'premiumFirstUse'));let first=f.val()||{};for(const c of Object.keys(first)){await remove(ref(db,'premiumFirstUse/'+c));}alert('✅ All reset!');loadCodes();}
+window.showExpired = function(boxId,expId){
+  document.getElementById(boxId).classList.add('hidden');
+  document.getElementById(expId).classList.remove('hidden');
+}
+let p; const b=document.getElementById('install');
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();p=e;b.style.display='block';});
+b.onclick=async()=>{ if(p){ p.prompt(); await p.userChoice; p=null; } else{ alert('Chrome: 3 dots ⋮ > Add to Home Screen'); } };
 </script></body></html>
